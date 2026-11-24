@@ -197,6 +197,15 @@ try {
     if (!(await p.$('[role=dialog]'))) fail('links', `${hash} did not open its entry`);
   }
 
+  /* links: the landing's essay tile opens the article, and closing it returns to the landing */
+  await p.goto(`${U}#home`); await settle(p);
+  await p.tap('button[aria-label^="Read the essay"]'); await settle(p);
+  const feature = await p.evaluate(() => ({ open: !!document.querySelector('[role=dialog]'), hash: location.hash }));
+  if (!feature.open || feature.hash !== '#writing/many-heads') fail('links', `essay tile opened ${feature.hash}, open ${feature.open}`);
+  await p.tap('button[aria-label=Close]'); await settle(p);
+  const home = await p.evaluate(() => ({ open: !!document.querySelector('[role=dialog]'), hash: location.hash }));
+  if (home.open || home.hash !== '#home') fail('links', `closing the essay from the landing left ${home.hash}, open ${home.open}`);
+
   /* links: closing a linked entry leaves the section, not the site */
   await p.goto(`${U}#writing/ai-and-crypto`); await p.reload(); await settle(p);
   await p.tap('button[aria-label=Close]'); await settle(p);

@@ -94,9 +94,11 @@ seconds, then the landing page shows; a scroll, click or key press ends it
 early. The clip is the film's first 2.45 seconds with the fade-up played at
 double speed and nothing after the fade-out.
 
-The **sizzle**, the film's 39 second cut, is the top left tile of the landing
-grid and heads the essay's article in Writing, with three stills from it among
-the paragraphs. It is only downloaded when someone presses play. The full 93
+The **sizzle**, the film's 39 second cut, heads the essay's article in Writing,
+with three stills from it among the paragraphs. Its poster is the top left tile
+of the landing grid, which opens the article (`#writing/many-heads`); closing
+the article returns to the landing. The film is only downloaded when someone
+presses play in the article. The full 93
 second film stays hosted as the Video Production Tool's evidence in Built.
 
 The files are cut from the toolkit's renders, `Vista-Many-Heads-v3.mp4` and

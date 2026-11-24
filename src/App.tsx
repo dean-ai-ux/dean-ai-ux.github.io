@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, Play, X } from 'lucide-react';
+import { ArrowUpRight, BookOpen, Play, X } from 'lucide-react';
 import { SectionDock, type DockItem } from '@/components/ui/section-dock';
 import { RidgeFooter } from '@/components/ui/ridge-footer';
 import { SqueezeCarousel, type SqueezeSlide } from '@/components/ui/carousel-squeeze';
@@ -419,11 +419,10 @@ function LandingTile({
 }
 
 /**
- * The Many Heads sizzle, the 39 second cut of the film of Dean's essay
- * "Software isn't losing its head. It's growing thousands." The first tile on
- * the landing page, and nothing else in it: no portrait, no arc. The full
- * film's wordmark opens the site (see intro.tsx); this plays, with its score,
- * on request. The essay's article uses the same tile at its head.
+ * A piece's film, at the head of its article: the Many Heads sizzle by default,
+ * the 39 second cut of the film of Dean's essay "Software isn't losing its
+ * head. It's growing thousands." The full film's wordmark opens the site (see
+ * intro.tsx); this plays, with its score, on request.
  *
  * A poster and a play control until someone asks for it, so nobody downloads
  * four megabytes of film to read a resume. The <video> mounts on the click, and
@@ -473,7 +472,36 @@ function FilmTile({
   );
 }
 
-function Home({ setTab }: { setTab: (t: string) => void }) {
+/**
+ * The landing's first tile: the Many Heads essay, on its film's poster. It opens
+ * the article rather than playing the film, which plays at the article's head.
+ */
+function FeatureTile({ onOpen }: { onOpen: () => void }) {
+  const piece = WRITING.find((w) => w.id === 'many-heads')!;
+  return (
+    /* Capped below lg, where the tile is the full width: on a phone held
+       sideways 16:9 of 800px is taller than the screen. */
+    <button
+      type="button"
+      onClick={onOpen}
+      aria-label={`Read the essay ${piece.title}`}
+      className="group/film relative aspect-video max-h-[75svh] w-full overflow-hidden rounded-2xl bg-[#0D0D0D] outline-none ring-offset-background focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 lg:max-h-none"
+    >
+      <img
+        src={piece.film!.poster}
+        alt=""
+        className="size-full object-cover transition-transform duration-500 ease-out group-hover/film:scale-[1.03] group-focus-visible/film:scale-[1.03] motion-reduce:transform-none motion-reduce:transition-none"
+      />
+      {/* In the corner, not the centre: the poster's title sits mid-left. */}
+      <span className="absolute bottom-4 left-4 flex items-center gap-2 rounded-full border border-white/30 bg-black/55 py-2 pl-3 pr-4 text-white backdrop-blur transition group-hover/film:bg-black/75 motion-reduce:transition-none">
+        <BookOpen aria-hidden className="size-4" />
+        <span className="t-label">Read the essay</span>
+      </span>
+    </button>
+  );
+}
+
+function Home({ setTab, onFeature }: { setTab: (t: string) => void; onFeature: () => void }) {
   const by = (key: string) => {
     const i = TILES.findIndex((t) => t.key === key);
     return { tile: TILES[i], index: i };
@@ -508,7 +536,7 @@ function Home({ setTab }: { setTab: (t: string) => void }) {
           {/* The statement is the way into the about panel now. The contact link
               it used to carry has moved up beside the name in the bar, where it
               is on every screen rather than only this one. */}
-          <FilmTile />
+          <FeatureTile onOpen={onFeature} />
           {/* Education alone across the row, now that Volunteering is gone. */}
           <LandingTile {...education} setTab={setTab} />
         </div>
@@ -1288,6 +1316,14 @@ export default function App() {
     if (t !== tab) setTabState(t);
     setOpen(ITEMS[t].findIndex((x) => x.id === id));
   };
+  /* The landing's essay tile: one step, so closing the article returns to the
+     landing, where you were on it. */
+  const openFeature = () => {
+    const i = ITEMS.writing.findIndex((x) => x.id === 'many-heads');
+    window.history.pushState({ panel: true }, '', entryHash('writing', i));
+    setTabState('writing');
+    setOpen(i);
+  };
   const openAbout = () => {
     window.history.pushState({ panel: true }, '', '#about');
     setAbout(true);
@@ -1367,7 +1403,7 @@ export default function App() {
           site stands on, so it must not remount as you move between screens. */}
       <RidgeFooter />
 
-      {onHome ? <Home setTab={setTab} /> : <SectionGrid section={tab} onOpen={openDetail} />}
+      {onHome ? <Home setTab={setTab} onFeature={openFeature} /> : <SectionGrid section={tab} onOpen={openDetail} />}
 
       {/* One item, so the arrow keys have nowhere to page to — which is right:
           there is one of these, and the same panel a writing piece opens. */}
