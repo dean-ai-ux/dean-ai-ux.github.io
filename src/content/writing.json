@@ -2,7 +2,7 @@
   {
     "id": "many-heads",
     "title": "Software Isn’t Losing Its Head. It’s Growing Thousands.",
-    "subtitle": "Essay · with film",
+    "subtitle": "Article · with film",
     "summary": "Why AI finally lets strategy firms codify the method and keep the thinking personal.",
     "film": {
       "src": "media/many-heads-sizzle-v4.mp4",
@@ -21,7 +21,7 @@
       },
       {
         "label": "Kind",
-        "value": "Essay"
+        "value": "Article"
       },
       {
         "label": "Film",
@@ -110,7 +110,7 @@
   {
     "id": "institutional-memory",
     "title": "Institutional Memory Is King",
-    "subtitle": "Essay · with film",
+    "subtitle": "Article · with film",
     "summary": "Why the next step after context engineering is a firm that remembers what it learns, and keeps it up to date.",
     "film": {
       "src": "media/institutional-memory-sizzle-v4.mp4",
@@ -129,7 +129,7 @@
       },
       {
         "label": "Kind",
-        "value": "Essay"
+        "value": "Article"
       },
       {
         "label": "Film",

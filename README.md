@@ -106,14 +106,14 @@ are named in `NOT_A_LIST` inside the script.
 ### The landing films
 
 The landing page opens on the Vista intro: the VISTA wordmark that opens
-**Vista: Many Heads**, the brand film of Dean's essay "Software isn't losing its
+**Vista: Many Heads**, the brand film of Dean's article "Software isn't losing its
 head. It's growing thousands.", made with his Vista video toolkit (a separate,
 private repo). It plays silently over the page on a first visit, about two
 seconds, then the landing page shows; a scroll, click or key press ends it
 early. The clip is the film's first 2.45 seconds with the fade-up played at
 double speed and nothing after the fade-out.
 
-The **sizzle**, the film's 39 second cut, heads the essay's article in Writing,
+The **sizzle**, the film's 39 second cut, heads its article in Writing,
 with three stills from it among the paragraphs. Its poster is the top left tile
 of the landing grid, which opens the article (`#writing/many-heads`); closing
 the article returns to the landing. The film is only downloaded when someone

@@ -27,7 +27,7 @@ npm run lint                   # oxlint
 - `check:copy` must pass before a push. When it trips, fix the copy, never the check.
 - Entries marked `"verbatim": true` quote their source word for word: the two Prophet case studies (copied from prophet.com and labeled "Published by Prophet") and the paper's excerpts. Never edit their essay text.
 - Prophet work shows only what Prophet has published: no product interface, no unsourced numbers. Prophet is named as where the work happened.
-- Every Writing piece opens as an article. Its figures are two or three stills from the piece's own film.
+- Every Writing piece opens as an article, and Dean's own pieces are labeled "Article", never "Essay" (subtitle, Kind fact, buttons and blurbs). The paper and the case studies keep their own labels. Its figures are two or three stills from the piece's own film.
 - Films are made in `~/vista-video-toolkit`, and each film's `film.json` there says which cut is current and what is waiting on Dean. The site plays only a cut Dean has approved.
 - A media file carries its version in its name (`-v4`). GitHub Pages lets browsers cache media for 10 minutes, so a new cut gets a new name.
 - Another session also works in the toolkit repo. Expect changes there that are not this session's, and leave them alone.

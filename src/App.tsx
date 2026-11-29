@@ -491,7 +491,7 @@ function FilmTile({
 }
 
 /**
- * The landing's first tile: the Many Heads essay, on its film's poster. It opens
+ * The landing's first tile: the Many Heads article, on its film's poster. It opens
  * the article rather than playing the film, which plays at the article's head.
  */
 function FeatureTile({ onOpen }: { onOpen: () => void }) {
@@ -502,7 +502,7 @@ function FeatureTile({ onOpen }: { onOpen: () => void }) {
     <button
       type="button"
       onClick={onOpen}
-      aria-label={`Read the essay ${piece.title}`}
+      aria-label={`Read the article ${piece.title}`}
       className="group/film relative aspect-video max-h-[75svh] w-full overflow-hidden rounded-2xl bg-[#0D0D0D] outline-none ring-offset-background focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 lg:max-h-none"
     >
       <img
@@ -513,7 +513,7 @@ function FeatureTile({ onOpen }: { onOpen: () => void }) {
       {/* In the corner, not the centre: the poster's title sits mid-left. */}
       <span className="absolute bottom-4 left-4 flex items-center gap-2 rounded-full border border-white/30 bg-black/55 py-2 pl-3 pr-4 text-white backdrop-blur transition group-hover/film:bg-black/75 motion-reduce:transition-none">
         <BookOpen aria-hidden className="size-4" />
-        <span className="t-label">Read the essay</span>
+        <span className="t-label">Read the article</span>
       </span>
     </button>
   );
@@ -994,8 +994,8 @@ function Article({ item }: { item: Item }) {
           <p className="t-body-md text-muted-foreground">{item.subtitle}</p>
           <h2 className="t-headline-lg sm:t-display-md mt-2 text-balance">{item.title}</h2>
           {item.summary && <p className="mt-4 text-[20px] leading-[30px] text-muted-foreground sm:text-[24px] sm:leading-[34px]">{item.summary}</p>}
-          {/* The facts line, without what the label above already says: "Essay"
-              over "Essay", "Draft" over "Draft". */}
+          {/* The facts line, without what the label above already says: "Article"
+              over "Article", "Draft" over "Draft". */}
           {(() => {
             const facts = (item.meta ?? []).map((m) => m.value).filter((v) => !item.subtitle.includes(v));
             return facts.length ? <p className="t-body-sm mt-5 text-muted-foreground">{facts.join('  ·  ')}</p> : null;
