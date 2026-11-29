@@ -3,7 +3,7 @@
 Dean Dowling's living resume. Vite, React, TypeScript and Tailwind, built on the
 Verde design system.
 
-Live at <https://dean-ai-ux.github.io/>. Pushing to `main` builds and deploys it
+Live at <https://deandowling.com/> (dean-ai-ux.github.io redirects there). Pushing to `main` builds and deploys it
 through `.github/workflows/deploy.yml`.
 
 ```

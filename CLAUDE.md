@@ -1,4 +1,4 @@
-# verdevista (dean-ai-ux.github.io)
+# verdevista (deandowling.com)
 
 ## STATUS (updated 2026-11-29)
 - State: Pushed and live on Sunday November 29th, 2026: aligned with Dean's Ways of Working, copy follows the voice rules with no Oxford commas, and `check:copy` runs in CI. Many Heads plays v4 of the sizzle (0:39). AI and Crypto is off the site for now (Dean, 2026-11-29): `"hidden": true` in writing.json keeps its entry, and its media stay in public/media, unlinked.
@@ -9,7 +9,7 @@
 
 ## What this is
 
-Dean Dowling's living résumé, live at <https://dean-ai-ux.github.io/>. Pushing to `main` builds, checks and deploys it through `.github/workflows/deploy.yml`. The repository is public, so this file is published with it: keep anything private out.
+Dean Dowling's living résumé, live at <https://deandowling.com/> (the GitHub Pages address, dean-ai-ux.github.io, redirects there). Pushing to `main` builds, checks and deploys it through `.github/workflows/deploy.yml`. The repository is public, so this file is published with it: keep anything private out.
 
 ## Commands
 
