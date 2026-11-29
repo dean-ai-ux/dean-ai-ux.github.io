@@ -1,9 +1,9 @@
 # verdevista (dean-ai-ux.github.io)
 
 ## STATUS (updated 2026-11-29)
-- State: Aligned with Dean's Ways of Working on Sunday November 29th, 2026. Many Heads plays v4 of the full film and the sizzle, the copy follows the voice rules with no Oxford commas, and `check:copy` runs in CI.
-- Next: Rework "AI and Crypto" as an essay about AI wrapper startups. The draft goes to Dean as a commentable doc first, and the site changes only after Dean approves it. Then swap in Many Heads sizzle v5 if Dean approves that cut.
-- Blocked on: Dean's review of sizzle v5 and of the AI and Crypto draft.
+- State: Aligned with Dean's Ways of Working on Sunday November 29th, 2026, and committed locally. Many Heads plays v4 of the full film and the sizzle, the copy follows the voice rules with no Oxford commas, and `check:copy` runs in CI. The push to `main` has not happened yet: it needs Dean's permission in Claude Code.
+- Next: Push. Then act on Dean's verdicts: the AI and Crypto rework ("What Does the Wrapper Hold?", a commentable Claude doc) and three films in review (Many Heads sizzle v5, MAIA v1, Synthetic Survey v1, on a Claude review page whose verdicts Claude reads back).
+- Blocked on: Dean's push permission, and Dean's review of the draft and the three films.
 
 <!-- Everything below is durable. Edit a fact in place; do not layer dated corrections. -->
 
