@@ -31,7 +31,7 @@
         "id": "many-heads-film-ds",
         "type": "video",
         "title": "Watch the sizzle",
-        "url": "assets/many-heads-sizzle.mp4",
+        "url": "assets/many-heads-sizzle-v4.mp4",
         "note": "A 39 second sizzle set entirely in Vista. Hosted here."
       }
     ],
@@ -44,7 +44,7 @@
     ],
     "icon": {
       "file": "assets/icon-vista-design-system.jpg",
-      "alt": "The Vista specimen page, showing the colour tokens from ink and bone to the haze and ember accents."
+      "alt": "The Vista specimen page, showing the color tokens from ink and bone to the haze and ember accents."
     }
   },
   {
@@ -54,13 +54,13 @@
     "start": "2026-10",
     "end": null,
     "summary": "A Claude Code plugin that makes brand films and app demo videos in the Vista design system, built as code and rendered entirely on your own machine.",
-    "context": "A short film usually means a timeline editor, stock assets and a look that drifts from everything else the studio makes. Building films as HTML on the design system's own tokens makes every frame reproducible, keeps the look in step with the site, and lets each film pass measured checks before anyone watches it.",
+    "context": "A short film usually means a timeline editor, stock assets and a look that drifts from everything else the studio makes. Building films as HTML on the design system's own tokens makes every frame reproducible, keeps the look in step with the site and lets each film pass measured checks before anyone watches it.",
     "actions": [
       "Rebuilt an existing video toolkit around Vista: a new design system, the film kit's look, the templates and the documentation.",
       "Brand films: a storyline traced line by line to its sources, a look check before the build, then the film built on a shared kit and rendered locally with HyperFrames, with a composed score.",
-      "Demo videos: records a real walkthrough of a web app with Playwright, logs every click, and cuts a titled teaser whose zooms follow the work, in a choice of five tones, with a voiceover or a music version.",
-      "Keeps everything local: telemetry off, no cloud rendering, and fonts shipped with each film so nothing is fetched at render time.",
-      "Checks every film before it ships: contrast, fonts, audio levels, and motion with no jumps or flashes."
+      "Demo videos: records a real walkthrough of a web app with Playwright, logs every click and cuts a titled teaser whose zooms follow the work. Five tones, with a voiceover or a music version.",
+      "Keeps everything local: telemetry off, no cloud rendering and fonts shipped with each film so nothing is fetched at render time.",
+      "Checks every film before it ships: contrast, fonts, audio levels and motion with no jumps or flashes."
     ],
     "outcomes": [
       {
@@ -81,7 +81,7 @@
         "id": "many-heads-film",
         "type": "video",
         "title": "Watch Vista: Many Heads",
-        "url": "assets/many-heads.mp4",
+        "url": "assets/many-heads-v4.mp4",
         "note": "Made with the tool. Hosted here."
       },
       {
@@ -112,9 +112,9 @@
     "start": "2025-08",
     "end": null,
     "summary": "A single-file browser game that puts you on the FOMC for a year: set the policy rate, watch inflation, unemployment and the Sahm Rule respond.",
-    "context": "Monetary policy is taught as a set of rules and explained as a set of tradeoffs, but neither conveys what it feels like to make the call with incomplete data and a lag before anything responds. A simulator does.",
+    "context": "Monetary policy is taught as a set of rules and explained as a set of tradeoffs. Neither conveys what it feels like to make the call with incomplete data and a lag before anything responds. A simulator does.",
     "actions": [
-      "Built the whole thing as one self-contained HTML file: no build step, no dependencies, and no external requests, so it runs from a file:// URL forever.",
+      "Built the whole thing as one self-contained HTML file: no build step, no dependencies and no external requests, so it runs from a file:// URL forever.",
       "Modeled headline PCE, U3 unemployment, the Sahm Rule and the policy rate midpoint, with a news and events feed driving shocks.",
       "Drew the charts on canvas and kept a history panel so a player can see how their own path compares with where they started."
     ],
@@ -159,8 +159,8 @@
     "role": "Agentic AI platform, contributor",
     "start": "2024-08",
     "end": null,
-    "summary": "Prophet's agentic AI platform, now live firm-wide. I built multi-agent orchestrations, prototyped the UI, and worked the bug and feature queue from concept to launch.",
-    "context": "MAIA combines multiple LLMs and delivers Prophet's proprietary methods through a growing library of AI agents. Building it was mostly an exercise in translation: between what the technology could do and what teams actually needed, between models that could strengthen each other, and between 'agentic AI' as an abstraction and concrete everyday tools.",
+    "summary": "Prophet's agentic AI platform, now live firm-wide. I built multi-agent orchestrations, prototyped the UI and worked the bug and feature queue from concept to launch.",
+    "context": "MAIA combines multiple LLMs and delivers Prophet's proprietary methods through a growing library of AI agents. Building it was mostly an exercise in translation. It meant translating between what the technology could do and what teams actually needed, between models that could strengthen each other and between 'agentic AI' as an abstraction and concrete everyday tools.",
     "actions": [
       "Built multi-agent orchestrations tailored to Prophet's frameworks.",
       "Prototyped the user interface.",
@@ -175,7 +175,7 @@
         ]
       },
       {
-        "claim": "Built the multi-agent orchestrations tailored to Prophet's frameworks, prototyped the interface, and worked the bug and feature queue from concept through firm-wide launch.",
+        "claim": "Built the multi-agent orchestrations tailored to Prophet's frameworks, prototyped the interface and worked the bug and feature queue from concept through firm-wide launch.",
         "evidence": [
           "maia-post"
         ]
@@ -185,7 +185,7 @@
         "evidence": []
       },
       {
-        "claim": "The work was largely translation: between what the technology could do and what teams actually needed, between models that could strengthen each other, and between “agentic AI” as an abstraction and concrete everyday tools.",
+        "claim": "The work was largely translation: between what the technology could do and what teams actually needed, between models that could strengthen each other and between “agentic AI” as an abstraction and concrete everyday tools.",
         "evidence": [
           "maia-post"
         ]
@@ -266,11 +266,11 @@
     "start": "2025-04",
     "end": "2025-05",
     "summary": "A custom-built AI assistant that helps Davidson students assemble conflict-free four-course schedules for a semester.",
-    "context": "Course registration at Davidson means satisfying major and minor requirements, the Ways of Knowing distribution, prerequisite chains and registration restrictions, then fitting four courses into a week without collisions. The information needed to do that is spread across a catalog PDF, the WebTree selection flowchart, and whatever a student can find out about instructors. Built as a class project.",
+    "context": "Course registration at Davidson means satisfying major and minor requirements, the Ways of Knowing distribution, prerequisite chains and registration restrictions, then fitting four courses into a week without collisions. The information needed to do that is spread across a catalog PDF, the WebTree selection flowchart and whatever a student can find out about instructors. Built as a class project.",
     "actions": [
-      "Grounded the assistant in four sources: the official Fall 2025 course catalog, the WebTree 2.0 selection logic, RateMyProfessor instructor ratings, and the student's own answers gathered conversationally.",
+      "Grounded the assistant in four sources: the official Fall 2025 course catalog, the WebTree 2.0 selection logic, RateMyProfessor instructor ratings and the student's own answers gathered conversationally.",
       "Encoded the rules that make a schedule invalid (prerequisite chains, registration restrictions, time conflicts and credit overloads) so the assistant checks rather than suggests.",
-      "Wrote and shipped the tool's limitations alongside it rather than in a footnote."
+      "Wrote the tool's limitations and shipped them alongside it."
     ],
     "outcomes": [
       {
@@ -280,13 +280,13 @@
         ]
       },
       {
-        "claim": "Integrated four separate sources into one conversational interface: course catalog, WebTree selection logic, instructor ratings, and live student input.",
+        "claim": "Integrated four separate sources into one conversational interface: course catalog, WebTree selection logic, instructor ratings and live student input.",
         "evidence": [
           "compass-flyer"
         ]
       },
       {
-        "claim": "Published the tool's own limits with it: that a language model can hallucinate, that it advises rather than registers, and that RateMyProfessor ratings come from small self-selecting samples and should be one factor among many.",
+        "claim": "Published the tool's own limits with it: that a language model can hallucinate, that it advises rather than registers and that RateMyProfessor ratings come from small self-selecting samples and should be one factor among many.",
         "evidence": [
           "compass-flyer"
         ]
@@ -296,7 +296,7 @@
       {
         "id": "compass-flyer",
         "type": "doc",
-        "title": "Davidson Course Compass: what it is, what it was trained on, and what it cannot do",
+        "title": "Davidson Course Compass: what it is, what it was trained on and what it cannot do",
         "url": "assets/davidson-course-compass.pdf",
         "note": "The tool's own documentation. Hosted here. Open it."
       }
@@ -320,7 +320,7 @@
     "start": "2024-09",
     "end": "2024-09",
     "summary": "An AI assistant for Rusk Eating House that answers on the bylaws, the handbook, the weekly menu and the cleanup rota, with a touch of southern charm.",
-    "context": "Rusk is a Davidson eating house, established 1977. Everything it runs on lives in four separate documents: a bylaws file, a handbook, a weekly menu and a cleanup schedule. Answering an ordinary question (whose week is it, what is the rule on this, what is for dinner) means knowing which of the four to open, so mostly nobody bothered and the same questions got asked out loud instead.",
+    "context": "Rusk is a Davidson eating house, established 1977. Everything it runs on lives in four separate documents: a bylaws file, a handbook, a weekly menu and a cleanup schedule. Answering an ordinary question (whose week is it, what is the rule on this, what is for dinner) means knowing which of the four to open. Mostly nobody bothered, and the same questions got asked out loud.",
     "actions": [
       "Grounded the assistant in the house's own documents: the bylaws, the handbook, the weekly menu and the cleanup schedule.",
       "Gave it a voice that fits the house rather than a neutral corporate one, so people would actually use it.",
@@ -329,7 +329,7 @@
     ],
     "outcomes": [
       {
-        "claim": "Collapsed four scattered house documents into one place anyone can ask, instead of four files nobody opens.",
+        "claim": "Collapsed four scattered house documents into one place anyone can ask.",
         "evidence": []
       },
       {

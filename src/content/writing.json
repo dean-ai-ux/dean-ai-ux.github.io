@@ -5,8 +5,8 @@
     "subtitle": "Essay · with film",
     "summary": "Why AI finally lets strategy firms codify the method and keep the thinking personal.",
     "film": {
-      "src": "media/many-heads-sizzle.mp4",
-      "poster": "media/many-heads-sizzle-poster.jpg",
+      "src": "media/many-heads-sizzle-v4.mp4",
+      "poster": "media/many-heads-sizzle-v4-poster.jpg",
       "title": "Vista: Many Heads, the sizzle",
       "duration": "0:39"
     },
@@ -36,28 +36,28 @@
         "text": "The software built to deliver that methodology comes in two shapes."
       },
       {
-        "text": "The first gives the software a fixed head: a branded dashboard or a bespoke client tool with one polished interface. It demos well, and it gets one thing right: it keeps people on the methodology. But it does that by sending everyone down the same path, every time. Strategists don’t all work the same way, and what the work needs keeps changing. The same project can call for a diagram one week, a spreadsheet the next, and a write-up after that. A tool holding the firm’s information should let people organize their thinking in whatever form the moment needs. A fixed head offers one."
+        "text": "The first gives the software a fixed head: a branded dashboard or a bespoke client tool with one polished interface. It demos well, and it gets one thing right: it keeps people on the methodology. But it does that by sending everyone down the same path, every time. Strategists don’t all work the same way, and what the work needs keeps changing. The same project can call for a diagram one week, a spreadsheet the next and a write-up after that. A tool holding the firm’s information should let people organize their thinking in whatever form the moment needs. A fixed head offers one."
       },
       {
-        "text": "The second shape cuts the head off entirely. It wraps the firm’s knowledge in a connector and puts it behind a chat window. This is the “headless” future many expect to replace SaaS: no interface, only a prompt. It is flexible, cheap, and technically impressive. Then a strategist opens it, stares at the blinking cursor, and has no idea what to ask. A blank box isn’t an interface."
+        "text": "The second shape cuts the head off entirely. It wraps the firm’s knowledge in a connector and puts it behind a chat window. This is the “headless” future many expect to replace SaaS: no interface, only a prompt. It is flexible, cheap and technically impressive. Then a strategist opens it, stares at the blinking cursor and has no idea what to ask. A blank box isn’t an interface."
       },
       {
         "text": "Both camps look like progress. Both augment the implementation. Neither augments the thinking."
       },
       {
-        "text": "The 1999 article is worth going back to. Its authors, Morten Hansen, Nitin Nohria, and Thomas Tierney, found two answers across the industry. Implementation firms codified knowledge into databases built for reuse. Strategy firms kept it in their people. The authors’ advice was to lean hard one way, roughly 80/20, and never straddle the two."
+        "text": "The 1999 article is worth going back to. Its authors, Morten Hansen, Nitin Nohria and Thomas Tierney, found two answers across the industry. Implementation firms codified knowledge into databases built for reuse. Strategy firms kept it in their people. The authors’ advice was to lean hard one way, roughly 80/20, and never straddle the two."
       },
       {
         "text": "Today’s two camps are both codification bets with different front doors. The fixed head packages the methodology into a product. The chat window lets you talk to it. Both assume the hard part is getting knowledge to the strategist. In strategy work, the hard part is what the strategist does with it."
       },
       {
-        "text": "That hard part is becoming most of the work. In 1999, strategy and implementation were separate disciplines, practiced by separate kinds of firms. AI is pulling them together, and it pulls them toward strategy. A model can now build the tool, run the analysis, and draft the deliverable, so implementation keeps getting easier. Both camps are racing to automate. What they miss is that when software becomes easy, everything becomes judgment."
+        "text": "That hard part is becoming most of the work. In 1999, strategy and implementation were separate disciplines, practiced by separate kinds of firms. AI is pulling them together, and it pulls them toward strategy. A model can now build the tool, run the analysis and draft the deliverable, so implementation keeps getting easier. Both camps are racing to automate. What they miss is that when software becomes easy, everything becomes judgment."
       },
       {
-        "text": "Strategy isn’t retrieval. Nobody walks into a growth problem knowing the answer and needing a faster way to type it. You find the answer by working through it: framing the question, weighing the trade-offs, and making the call. Clients don’t pay for the data. They pay for what an experienced person decides it means.",
+        "text": "Strategy isn’t retrieval. Nobody walks into a growth problem knowing the answer and needing a faster way to type it. You find the answer by working through it: framing the question, weighing the trade-offs and making the call. Clients don’t pay for the data. They pay for what an experienced person decides it means.",
         "figure": {
-          "src": "media/sizzle-fig-1.jpg",
-          "alt": "Three hairline diagrams: points gathered inside a frame, a balance weighing two options, and many lines converging on one point.",
+          "src": "media/sizzle-v4-fig-1.jpg",
+          "alt": "Three hairline diagrams: points gathered inside a frame, a balance weighing two options and many lines converging on one point.",
           "caption": "Strategy isn’t retrieval: frame the question, weigh the trade-offs, make the call."
         }
       },
@@ -72,11 +72,11 @@
         "pull": true
       },
       {
-        "text": "Many-headed software keeps a single engine underneath, built on the firm’s institutional memory: its data, frameworks, quality bar, and point of view. On top, it grows a new head for each person and each moment. The form follows the thinking. Every option stays open until the strategist decides what the work needs, and the head takes shape around that decision.",
+        "text": "Many-headed software keeps a single engine underneath, built on the firm’s institutional memory: its data, frameworks, quality bar and point of view. On top, it grows a new head for each person and each moment. The form follows the thinking. Every option stays open until the strategist decides what the work needs, and the head takes shape around that decision.",
         "figure": {
-          "src": "media/sizzle-fig-2.jpg",
-          "alt": "One engine at the centre, labelled data, frameworks, quality bar and point of view, with windows growing from it on drawn lines.",
-          "caption": "The answer is more heads: one engine, a new head for every person and every moment."
+          "src": "media/sizzle-v4-fig-2.jpg",
+          "alt": "One engine at the center, labeled frameworks, quality bar and point of view, with windows growing from it on drawn lines.",
+          "caption": "Codify the engine. Keep the head personal. One engine, a new head for every person and every moment."
         },
         "link": {
           "phrase": "institutional memory",
@@ -84,10 +84,10 @@
         }
       },
       {
-        "text": "Hansen and his co-authors warned that firms trying to excel at both strategies risk failing at both, because each comes with its own clients, economics, people, and incentives. AI doesn’t repeal that, but it changes what codified knowledge is. In 1999, that knowledge reached consultants as documents to search, and one Bain partner described the firm’s library as “a picture of a cake without giving out the recipe.” Many heads put the firm’s knowledge into the shape of the work."
+        "text": "Hansen and his co-authors warned that firms trying to excel at both strategies risk failing at both, because each comes with its own clients, economics, people and incentives. AI doesn’t repeal that, but it changes what codified knowledge is. In 1999, that knowledge reached consultants as documents to search, and one Bain partner described the firm’s library as “a picture of a cake without giving out the recipe.” Many heads put the firm’s knowledge into the shape of the work."
       },
       {
-        "text": "A partner preparing for a client’s board meeting doesn’t search a library. She works on a canvas already assembled from the firm’s record of past engagements, the client’s data, current market evidence, the firm’s frameworks, and its standards for presenting to a board. She builds her argument there. The codified part does the assembling. The judgment about what the board should hear stays with her. The firm still leans on its people, as Hansen advised. Its codified knowledge now reaches into the analysis and the presentation, and it finally bends to how its people think."
+        "text": "A partner preparing for a client’s board meeting doesn’t search a library. She works on a canvas already assembled from the firm’s record of past engagements, the client’s data, current market evidence, the firm’s frameworks and its standards for presenting to a board. She builds her argument there. The codified part does the assembling. The judgment about what the board should hear stays with her. The firm still leans on its people, as Hansen advised. Its codified knowledge now reaches into the analysis and the presentation, and it finally bends to how its people think."
       },
       {
         "text": "Through MAIA’s development, I’ve learned that an AI platform is an exercise in translation: between what the technology can do and what a team actually needs. A head is that translation, made for one person at one moment."
@@ -100,7 +100,7 @@
       },
       {
         "figure": {
-          "src": "media/sizzle-fig-3.jpg",
+          "src": "media/sizzle-v4-fig-3.jpg",
           "alt": "Two curves over time: tools rise and then fall away, while methodology keeps climbing.",
           "caption": "Tools expire. Methodology compounds. An illustration, not data."
         }
@@ -163,10 +163,10 @@
         "text": "For two years, the skill everyone was told to learn was prompt engineering: phrasing a question so the model answers it well. In June 2025, Shopify’s chief executive, Tobi Lütke, backed a better name. “I really like the term ‘context engineering’ over prompt engineering,” he wrote. He described it as “the art of providing all the context for the task to be plausibly solvable by the LLM.” Andrej Karpathy, one of OpenAI’s founders, agreed."
       },
       {
-        "text": "It was a real step forward. Ask a model to draft the update for Thursday’s client call, and you get something polite and generic. Ask again with the last three meeting notes, what was promised, and how the client talks, and the draft is usable. Within months, “context is king” had become conventional wisdom."
+        "text": "It was a real step forward. Ask a model to draft the update for Thursday’s client call, and you get something polite and generic. Ask again with the last three meeting notes, what was promised and how the client talks, and the draft is usable. Within months, “context is king” had become conventional wisdom."
       },
       {
-        "text": "However, context engineering is usually built for a single task. Context is gathered for one job, the job gets done, and the next one starts from scratch. It is usually gathered by one person, for one person. When a colleague picks up the account next week, little of it goes with them."
+        "text": "However, context engineering is usually built for a single task. Context is gathered for one job, the job gets done and the next one starts from scratch. It is usually gathered by one person, for one person. When a colleague picks up the account next week, little of it goes with them."
       },
       {
         "text": "So in most firms, each new project starts from whatever one person happens to remember. The next step is institutional memory: what a firm learns, kept up to date and carried from one person and one project to the next.",
@@ -180,10 +180,10 @@
         "text": "Institutional memory takes two kinds of brain, connected, and both live outside any model."
       },
       {
-        "text": "A second brain belongs to one person. It contains what they know, what they have decided, and how they like to work. Their AI reads it before it answers and adds to it after."
+        "text": "A second brain belongs to one person. It contains what they know, what they have decided and how they like to work. Their AI reads it before it answers and adds to it after."
       },
       {
-        "text": "A company brain belongs to the firm. It contains what the firm knows as connections. This client links to that project, the project to the person who led it, the approach to the result, and the decision to the reason behind it."
+        "text": "A company brain belongs to the firm. It contains what the firm knows as connections. This client links to that project, the project to the person who led it, the approach to the result and the decision to the reason behind it."
       },
       {
         "text": "Neither works alone. If everyone builds a second brain on their own, the work multiplies and every newcomer starts cold. A company brain lets shared knowledge grow, and it makes passing knowledge on part of the work itself."
@@ -198,7 +198,7 @@
         "text": "The company brain gives every person’s AI the firm’s context from the first day. Every engagement adds connections, so the firm gets smarter as its people work. That loop is what sets a firm apart, and it can only be built from the firm’s own work."
       },
       {
-        "text": "Picture a strategist starting with a new client. Her AI has already drafted a brief from the company brain: what the firm has learned in that industry, who to ask, which approaches worked, and a correction a colleague made last month. Her second brain adds how she works. She starts where the firm left off."
+        "text": "Picture a strategist starting with a new client. Her AI has already drafted a brief from the company brain: what the firm has learned in that industry, who to ask, which approaches worked and a correction a colleague made last month. Her second brain adds how she works. She starts where the firm left off."
       },
       {
         "text": "Some context never moves up. Personal notes stay private. Client material stays inside its engagement. What moves up is what the firm learned, with the client’s data taken out."
@@ -234,7 +234,7 @@
         "text": "Some firms will want to keep all of this inside a model of their own. The reasoning is usually privacy. If the firm’s knowledge is the asset, train it into a model the firm owns, and the knowledge never leaves."
       },
       {
-        "text": "Privacy comes from contracts and controls. Enterprise terms keep a firm’s data out of model training. Rules on where data sits, how long it is kept, and what each client allows do the rest. None of that requires owning the model."
+        "text": "Privacy comes from contracts and controls. Enterprise terms keep a firm’s data out of model training. Rules on where data sits, how long it is kept and what each client allows do the rest. None of that requires owning the model."
       },
       {
         "text": "Hosting a frontier model privately can settle where data goes, and tuning a model for a narrow task or a house style can pay off. A company brain works with both. What fails is training the firm’s knowledge into the weights, where it stops learning on the day training ends."
@@ -255,6 +255,7 @@
   },
   {
     "id": "rules-in-a-crisis",
+    "verbatim": true,
     "title": "Challenges of Adapting a Rules Based Monetary Policy Approach to Crisis Intervention",
     "subtitle": "Paper · with Zuber Chawla",
     "href": "media/rules-based-monetary-policy-crisis-intervention.pdf",
@@ -280,7 +281,7 @@
         "value": "Rules in a Crisis, 1:46"
       }
     ],
-    "summary": "Excerpts from the paper: its abstract, what worked, what went wrong, and the playbook it proposes.",
+    "summary": "Excerpts from the paper: its abstract, what worked, what went wrong and the playbook it proposes.",
     "hrefLabel": "Read the full paper (PDF)",
     "essay": [
       {
@@ -335,8 +336,8 @@
         ],
         "figure": {
           "src": "media/rules-fig-3.jpg",
-          "alt": "Three panels: liquidity with an end date, fiscal and monetary policy moving together, and an intervention tied to an exit threshold.",
-          "caption": "The playbook: deliver liquidity fast with clear end dates, coordinate with fiscal policy, and tie every intervention to its exit."
+          "alt": "Three panels: liquidity with an end date, fiscal and monetary policy moving together and an intervention tied to an exit threshold.",
+          "caption": "The playbook: deliver liquidity fast with clear end dates, coordinate with fiscal policy and tie every intervention to its exit."
         }
       },
       {
@@ -356,6 +357,7 @@
   },
   {
     "id": "ai-personas",
+    "verbatim": true,
     "title": "Turning Turbulence into Opportunity with AI Personas",
     "subtitle": "Case study · Prophet",
     "href": "https://prophet.com/case-studies/men-boys-footwear-client/",
@@ -403,6 +405,7 @@
   },
   {
     "id": "supply-wisdom",
+    "verbatim": true,
     "title": "Driving TPRM revenue by decoding a niche audience at speed",
     "subtitle": "Case study · Prophet",
     "href": "https://prophet.com/case-studies/supply-wisdom/",
@@ -450,11 +453,11 @@
   {
     "id": "ai-and-crypto",
     "title": "AI and Crypto: Same Story, Different Technology",
-    "subtitle": "Essay",
+    "subtitle": "Article",
     "meta": [
       {
         "label": "Kind",
-        "value": "Essay"
+        "value": "Article"
       },
       {
         "label": "Film",
@@ -464,7 +467,7 @@
     "essay": [
       {
         "heading": "The Parallel",
-        "text": "Crypto and AI share a structural similarity that gets overlooked: in both cases, the underlying technology is real, but the value assigned to companies is driven largely by narrative, presentation, and trust rather than by what the technology actually does. Understanding how that played out in crypto offers a useful lens for evaluating AI companies today."
+        "text": "Crypto and AI share a structural similarity that gets overlooked. In both cases the underlying technology is real, but the value assigned to companies is driven largely by narrative, presentation and trust rather than by what the technology actually does. Understanding how that played out in crypto offers a useful lens for evaluating AI companies today."
       },
       {
         "heading": "How Crypto Lost the Plot",
@@ -476,7 +479,7 @@
           },
           {
             "lead": "Unverified claims.",
-            "text": "Exchanges made confident assertions about reserves, safety, and backing that were never independently audited. When reality diverged from the claims, the damage was catastrophic."
+            "text": "Exchanges made confident assertions about reserves, safety and backing that were never independently audited. When reality diverged from the claims, the damage was catastrophic."
           },
           {
             "lead": "Technology conflated with business model.",
@@ -485,7 +488,7 @@
         ],
         "figure": {
           "src": "media/ai-crypto-fig-1.jpg",
-          "alt": "A mesh of points joined by faint dotted links, the network as pitched, with every point wired by a solid line to one centre, the network as operated.",
+          "alt": "A mesh of points joined by faint dotted links, the network as pitched, with every point wired by a solid line to one center, the network as operated.",
           "caption": "Ideology masking reality: decentralized in the pitch, centralized inside."
         }
       },
@@ -495,7 +498,7 @@
         "points": [
           {
             "lead": "The black box problem.",
-            "text": "Companies can’t reveal what’s actually inside their tools without destroying their competitive advantage. So trust gets built the same way crypto built it, through marketing, UI polish, and storytelling rather than transparency."
+            "text": "Companies can’t reveal what’s actually inside their tools without destroying their competitive advantage. So trust gets built the same way crypto built it, through marketing, UI polish and storytelling rather than transparency."
           },
           {
             "lead": "The wrapper economy.",
@@ -503,12 +506,12 @@
           },
           {
             "lead": "Unverifiable output quality.",
-            "text": "If an AI tool claims to simulate customer behavior or generate strategic insight, how do you validate that? Companies run internal tests, tune results, and present favorable outcomes. There’s no external standard for what “good output” actually means, which makes it easy to tell a compelling story that’s hard to falsify."
+            "text": "If an AI tool claims to simulate customer behavior or generate strategic insight, how do you validate that? Companies run internal tests, tune results and present favorable outcomes. There’s no external standard for what “good output” actually means, which makes it easy to tell a compelling story that’s hard to falsify."
           }
         ],
         "figure": {
           "src": "media/ai-crypto-fig-2.jpg",
-          "alt": "Five interface windows, each wired down to one shared bar labelled foundation model.",
+          "alt": "Five interface windows, each wired down to one shared bar labeled foundation model.",
           "caption": "The wrapper economy: the model is a commodity, and the UI is the marketing."
         }
       },

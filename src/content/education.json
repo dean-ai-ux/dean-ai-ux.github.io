@@ -6,8 +6,8 @@
     "location": "Davidson, NC",
     "start": "2021-08",
     "end": "2025-05",
-    "summary": "Economics and data science, with monetary policy as the throughline: coursework, a co-authored paper, and founding the college's Fed Challenge team.",
-    "context": "Davidson is a liberal arts college, and the economics work here was deliberately paired with that: the argument of the Fed Challenge team was that an economics education is stronger read through a liberal arts perspective, not narrower.",
+    "summary": "Economics and data science, with monetary policy as the throughline: coursework, a co-authored paper and founding the college's Fed Challenge team.",
+    "context": "Davidson is a liberal arts college, and the economics work here was deliberately paired with that. The Fed Challenge team argued that an economics education is stronger read through a liberal arts perspective, not narrower.",
     "actions": [
       "Co-authored a paper on adapting rules-based monetary policy to crisis intervention for ECO 495, What's Wrong With Economics?, under Dr. Jaya Jha.",
       "Founded and organized the college's first Fed Challenge team as an independent study with Prof. Caleb Stroup.",
@@ -15,7 +15,7 @@
     ],
     "outcomes": [
       {
-        "claim": "Co-authored a paper on the Federal Reserve's COVID-19 response, concluding with a three-pronged crisis playbook: deliver liquidity quickly, coordinate with fiscal policy, and tie every intervention to transparent, data-linked exit criteria.",
+        "claim": "Co-authored a paper on the Federal Reserve's COVID-19 response, concluding with a three-pronged crisis playbook: deliver liquidity quickly, coordinate with fiscal policy and tie every intervention to transparent, data-linked exit criteria.",
         "evidence": [
           "crisis-paper"
         ]

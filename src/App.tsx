@@ -45,8 +45,8 @@ const asset = (url?: string) => (url?.startsWith('assets/') ? url.replace('asset
 /**
  * How long a role ran, in words.
  *
- * Handles a start in the future — Senior Associate begins next month — which a
- * plain subtraction would render as a negative month count.
+ * Handles a start in the future (a role added before it begins), which a plain
+ * subtraction would render as a negative month count.
  */
 const started = (start: string) => {
   const [y, m] = start.split('-').map(Number);
@@ -144,7 +144,7 @@ const ENTRY_ART: Record<string, string> = {
   'vista-video-toolkit': 'media/icon-vista-video-toolkit.jpg',
   'fed-chair-for-a-year': 'media/icon-fed-chair-for-a-year.jpg',
   maia: 'media/maia.jpg',
-  'many-heads': 'media/many-heads-sizzle-poster.jpg',
+  'many-heads': 'media/many-heads-sizzle-v4-poster.jpg',
   'institutional-memory': 'media/institutional-memory-poster.jpg',
   'rules-in-a-crisis': 'media/rules-in-a-crisis-poster.jpg',
   'ai-personas': 'media/footwear.jpg',
@@ -217,7 +217,7 @@ function TileArt({ item, size = 'tile', index, label = true }:
     return <img src={photo} alt="" className="absolute inset-0 size-full object-cover" />;
   }
   /* Sequential where the caller knows the position, because hashing put both
-     current Prophet roles on slate side by side, and both of Education's lower
+     latest Prophet roles on slate side by side, and both of Education's lower
      tiles on slate too. Consecutive indices cannot collide. */
   const tone = index === undefined ? toneOf(item.id) : TONES[index % TONES.length];
   return (
@@ -429,8 +429,8 @@ function LandingTile({
  * because the click is a user gesture the browser lets it play with sound.
  */
 function FilmTile({
-  src = 'media/many-heads-sizzle.mp4',
-  poster = 'media/many-heads-sizzle-poster.jpg',
+  src = 'media/many-heads-sizzle-v4.mp4',
+  poster = 'media/many-heads-sizzle-v4-poster.jpg',
   title = "Software isn't losing its head, the sizzle",
   duration = '0:39',
   className = 'rounded-2xl max-h-[75svh] lg:max-h-none',

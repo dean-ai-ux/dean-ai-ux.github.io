@@ -7,10 +7,10 @@
     "start": "2026-10",
     "end": null,
     "summary": "Product builder on AI engagements, managing the Foundry’s contractors and building end-to-end tools that augment and reimagine client workflows.",
-    "context": "On AI engagements the title is product builder rather than a consulting grade, and the difference is not cosmetic: the deliverable is a working tool, not a recommendation about one. That changes the unit of work: scoping what to build, directing the contractors who build it, and owning whether it survives contact with how the client actually works.",
+    "context": "On AI engagements the title is product builder rather than a consulting grade. The deliverable is a working tool, not a recommendation about one. That changes the unit of work: scoping what to build, directing the contractors who build it and owning whether it survives contact with how the client actually works.",
     "actions": [
-      "Carry the product builder title on AI engagements, where what ships is a working tool rather than a recommendation.",
-      "Manage the Foundry’s contractors: scoping the work, briefing it, and reviewing what comes back.",
+      "Carry the product builder title on AI engagements, where what ships is a working tool.",
+      "Manage the Foundry’s contractors: scoping the work, briefing it and reviewing what comes back.",
       "Build end-to-end AI tools that augment and reimagine how client teams work, from first scoping through deployment."
     ],
     "outcomes": [],
@@ -30,7 +30,7 @@
     "role": "Associate, AI Foundry",
     "location": "New York, NY",
     "start": "2025-12",
-    "end": null,
+    "end": "2026-10",
     "summary": "Founding member of the AI Foundry, owning internal AI product development and the deployment pipeline behind it.",
     "context": "The Foundry develops applied AI systems for Prophet's Digital and Strategy practices. Its flagship platform, MAIA, connects specialized tools, data sources and reasoning systems through a single interface. Building it is largely an exercise in translation, between what the technology can do and what consulting teams actually need.",
     "actions": [

@@ -466,11 +466,11 @@ function renderState(){
   const month1 = S.t + 1;
   const meeting = meetingMonths.includes(month1);
   $("#meeting_hint").innerHTML = meeting
-    ? "This is an <strong>FOMC month</strong> — your selection will be <strong>applied now</strong>."
-    : "No FOMC this month — your selection is <strong>queued</strong> for the next meeting.";
+    ? "This is an <strong>FOMC month</strong>: your selection will be <strong>applied now</strong>."
+    : "No FOMC this month, so your selection is <strong>queued</strong> for the next meeting.";
   $("#queued_badge").style.display = meeting ? "none" : "inline-block";
 
-  // Never disable rate inputs — allow pre-selection for next meeting
+  // Never disable rate inputs: allow pre-selection for next meeting
   document.querySelectorAll('#rate_opts input').forEach(inp => { inp.disabled = false; });
 
   $("#fg_row").style.display = (month1 === jacksonHoleMonth && S.fgMonths === 0) ? "block" : "none";
@@ -524,7 +524,7 @@ function closeModal(){ $("#modal").style.display = "none"; }
 // --- Initialize immediately (no dependency on DOMContentLoaded) ---
 (function init(){
   renderState(); renderCharts(); renderTable();
-  $("#log").innerHTML = "<div>Welcome! You can select a rate any time — it's <em>queued</em> and only applied in FOMC months. In August, choose forward guidance for the next 4 months. Goal: bring headline PCE back to 2% without pushing unemployment up so fast that the Sahm Rule triggers.</div>";
+  $("#log").innerHTML = "<div>Welcome! You can select a rate any time. It's <em>queued</em> and only applied in FOMC months. In August, choose forward guidance for the next 4 months. Goal: bring headline PCE back to 2% without pushing unemployment up so fast that the Sahm Rule triggers.</div>";
   $("#vintage").textContent = START.vintage;
 })();
 </script>

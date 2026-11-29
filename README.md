@@ -7,9 +7,10 @@ Live at <https://dean-ai-ux.github.io/>. Pushing to `main` builds and deploys it
 through `.github/workflows/deploy.yml`.
 
 ```
-npm run dev      # local dev server
-npm run build    # tsc -b && vite build
-npm run lint     # oxlint
+npm run dev         # local dev server
+npm run build       # tsc -b && vite build
+npm run lint        # oxlint
+npm run check:copy  # the word rules, on the build (runs in CI)
 ```
 
 ## Content
@@ -84,6 +85,24 @@ off screen, from a tile or the menu; Back to the landing not returning to where
 you were; a Work swipe that does not settle on a card; a detail panel that lets
 the page behind scroll, or that Back does not close. It is not run in CI.
 
+### Checking the copy
+
+```
+npm run build && npm run check:copy
+```
+
+`scripts/check-copy.mjs` holds the site to Dean's word rules. It reads the
+built files for em dashes, and `src/content` for "the room", the land family,
+British spellings, sentences over 35 words and serial (Oxford) commas. A Work,
+Built or Education entry may carry at most two "this, not that" contrasts.
+Deploys stop when it finds anything. Fix the copy, never the check.
+
+A Writing entry marked `"verbatim": true` quotes its source (the Prophet case
+studies, the paper's excerpts), so its essay text is skipped. Its title,
+summary, facts line and captions are still checked, because the site wrote
+those. The few commas the serial-comma pattern catches that do not end a list
+are named in `NOT_A_LIST` inside the script.
+
 ### The landing films
 
 The landing page opens on the Vista intro: the VISTA wordmark that opens
@@ -101,24 +120,32 @@ the article returns to the landing. The film is only downloaded when someone
 presses play in the article. The full 93
 second film stays hosted as the Video Production Tool's evidence in Built.
 
-The files are cut from the toolkit's renders, `Vista-Many-Heads-v3.mp4` and
-`Vista-Many-Heads-Sizzle-v3.mp4`:
+The files are cut from the toolkit's renders, `Vista-Many-Heads-v4.mp4` and
+`Vista-Many-Heads-Sizzle-v4.mp4`. The intro was cut from v3; its first 2.45
+seconds are frame for frame the same in v4, so it was not cut again.
+
+Each file carries its version in its name. GitHub Pages lets browsers cache
+media for 10 minutes, so a new cut gets a new name, never the old one.
 
 ```
 # the intro, from the full film
-ffmpeg -i Vista-Many-Heads-v3.mp4 -filter_complex \
+ffmpeg -i Vista-Many-Heads-v4.mp4 -filter_complex \
   "[0:v]trim=0:0.9,setpts=0.5*(PTS-STARTPTS)[a];[0:v]trim=0.9:2.45,setpts=PTS-STARTPTS[b];[a][b]concat=n=2:v=1,fps=30[v]" \
   -map "[v]" -an -c:v libx264 -preset slow -crf 24 -pix_fmt yuv420p -movflags +faststart public/media/vista-intro.mp4
-ffmpeg -ss 0.3 -i Vista-Many-Heads-v3.mp4 -frames:v 1 -q:v 3 public/media/vista-intro-poster.jpg
-ffmpeg -i Vista-Many-Heads-v3.mp4 -c:v libx264 -preset slow -crf 26 -pix_fmt yuv420p \
-  -c:a aac -b:a 128k -movflags +faststart public/media/many-heads.mp4
+ffmpeg -ss 0.3 -i Vista-Many-Heads-v4.mp4 -frames:v 1 -q:v 3 public/media/vista-intro-poster.jpg
+ffmpeg -i Vista-Many-Heads-v4.mp4 -c:v libx264 -preset slow -crf 26 -pix_fmt yuv420p \
+  -c:a aac -b:a 128k -movflags +faststart public/media/many-heads-v4.mp4
 
-# the sizzle, its poster, and the article's three stills (17.2s, 27s, 34s)
-ffmpeg -i Vista-Many-Heads-Sizzle-v3.mp4 -c:v libx264 -preset slow -crf 26 -pix_fmt yuv420p \
-  -c:a aac -b:a 128k -movflags +faststart public/media/many-heads-sizzle.mp4
-ffmpeg -ss 7 -i Vista-Many-Heads-Sizzle-v3.mp4 -frames:v 1 -vf scale=960:-1 -q:v 3 public/media/many-heads-sizzle-poster.jpg
-ffmpeg -ss 17.2 -i Vista-Many-Heads-Sizzle-v3.mp4 -frames:v 1 -vf scale=1600:-1 -q:v 3 public/media/sizzle-fig-1.jpg
+# the sizzle, its poster and the article's three stills (21.6s, 27s, 34s)
+ffmpeg -i Vista-Many-Heads-Sizzle-v4.mp4 -c:v libx264 -preset slow -crf 26 -pix_fmt yuv420p \
+  -c:a aac -b:a 128k -movflags +faststart public/media/many-heads-sizzle-v4.mp4
+ffmpeg -ss 7 -i Vista-Many-Heads-Sizzle-v4.mp4 -frames:v 1 -vf scale=960:-1 -q:v 3 public/media/many-heads-sizzle-v4-poster.jpg
+ffmpeg -ss 21.6 -i Vista-Many-Heads-Sizzle-v4.mp4 -frames:v 1 -vf scale=1600:-1 -q:v 3 public/media/sizzle-v4-fig-1.jpg
 ```
+
+Both films pass the toolkit's music level check (no drop of more than 8 LU in
+0.6 seconds, no jump of more than 6 LU in 0.3 seconds) as published here.
+Sizzle v5, with a voiceover, is waiting on Dean's listen before it replaces v4.
 
 ### The Remotion film (not in use)
 

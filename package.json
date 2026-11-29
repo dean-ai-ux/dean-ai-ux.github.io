@@ -14,7 +14,8 @@
     "video:captures": "node scripts/gen-film-captures.mjs",
     "video:render:portrait": "remotion render remotion/index.ts IntroPortrait public/media/intro-portrait.mp4 --codec=h264 --crf=28 --timeout=120000",
     "video:all": "npm run video:render && npm run video:render:portrait && npm run video:poster",
-    "check:mobile": "node scripts/check-mobile.mjs"
+    "check:mobile": "node scripts/check-mobile.mjs",
+    "check:copy": "node scripts/check-copy.mjs"
   },
   "dependencies": {
     "clsx": "^2.1.1",
