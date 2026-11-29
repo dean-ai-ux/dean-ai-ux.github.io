@@ -538,6 +538,7 @@
         }
       }
     ],
+    "hidden": true,
     "film": {
       "src": "media/ai-and-crypto.mp4",
       "poster": "media/ai-and-crypto-poster.jpg",

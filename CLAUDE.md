@@ -1,8 +1,8 @@
 # verdevista (dean-ai-ux.github.io)
 
 ## STATUS (updated 2026-11-29)
-- State: Pushed and live on Sunday November 29th, 2026: aligned with Dean's Ways of Working, copy follows the voice rules with no Oxford commas, and `check:copy` runs in CI. Many Heads plays v4 of the sizzle (0:39).
-- Next: Act on Dean's verdicts. The AI and Crypto rework ("What Does the Wrapper Hold?", Claude doc https://claude.ai/artifact/2A8Gk5swnLuWrGzf1N4avJ) waits on Dean's comments and its five closing questions. The Many Heads sizzle is being recut in the toolkit as v6 (shorter, a voice in its own words); swap the essay's film to it once Dean approves. MAIA v1 and Synthetic Survey v1 are still in review.
+- State: Pushed and live on Sunday November 29th, 2026: aligned with Dean's Ways of Working, copy follows the voice rules with no Oxford commas, and `check:copy` runs in CI. Many Heads plays v4 of the sizzle (0:39). AI and Crypto is off the site for now (Dean, 2026-11-29): `"hidden": true` in writing.json keeps its entry, and its media stay in public/media, unlinked.
+- Next: Act on Dean's verdicts. The AI and Crypto rework ("What Does the Wrapper Hold?", Claude doc https://claude.ai/artifact/2A8Gk5swnLuWrGzf1N4avJ) is paused while the piece is off the site; it still has five open questions. The Many Heads sizzle is being recut in the toolkit as v6 (shorter, a voice in its own words); swap the essay's film to it once Dean approves. MAIA v1 and Synthetic Survey v1 are still in review.
 - Blocked on: Dean's review of the draft and the films.
 
 <!-- Everything below is durable. Edit a fact in place; do not layer dated corrections. -->
