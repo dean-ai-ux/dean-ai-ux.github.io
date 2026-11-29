@@ -2,6 +2,7 @@
 
 import * as React from 'react';
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 export interface TrackEntry {
   id: string;
@@ -46,6 +47,25 @@ export function WorkTrack({
   const settled = useSpring(scrollXProgress, { stiffness: 260, damping: 40, mass: 0.3 });
   const fill = useTransform(reduced ? scrollXProgress : settled, [0, 1], ['0%', '100%']);
 
+  /* Previous and next, for a mouse without a sideways wheel: a card's width a
+     press, and each one off at its own end of the row. */
+  const [ends, setEnds] = React.useState({ start: true, end: false });
+  React.useEffect(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const update = () => setEnds({ start: el.scrollLeft < 4, end: el.scrollLeft + el.clientWidth > el.scrollWidth - 4 });
+    update();
+    el.addEventListener('scroll', update, { passive: true });
+    const observer = new ResizeObserver(update);
+    observer.observe(el);
+    return () => { el.removeEventListener('scroll', update); observer.disconnect(); };
+  }, []);
+  const page = (dir: 1 | -1) => {
+    const el = scrollRef.current, card = el?.querySelector<HTMLElement>('[data-track-card]');
+    if (!el || !card) return;
+    el.scrollBy({ left: dir * (card.offsetWidth + 24), behavior: reduced ? 'auto' : 'smooth' });
+  };
+
   /* Half the gap reclaimed on each inner edge, so segments drawn per card meet
      across it. Without this the rule reads as seven dashes and the band as five
      — gap-6 is 24px, so 12px a side closes it exactly. */
@@ -54,6 +74,20 @@ export function WorkTrack({
 
   return (
     <div>
+      <div className="mb-4 hidden justify-end gap-2 sm:flex">
+        {([[-1, 'Earlier roles', ends.start], [1, 'Later roles', ends.end]] as const).map(([dir, label, off]) => (
+          <button
+            key={dir}
+            type="button"
+            aria-label={label}
+            disabled={off}
+            onClick={() => page(dir)}
+            className="grid size-10 place-items-center rounded-full border bg-background transition hover:bg-muted disabled:cursor-default disabled:opacity-35 disabled:hover:bg-background outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ring-offset-background"
+          >
+            {dir < 0 ? <ChevronLeft aria-hidden className="size-4" /> : <ChevronRight aria-hidden className="size-4" />}
+          </button>
+        ))}
+      </div>
       <div
         ref={scrollRef}
         tabIndex={0}
@@ -70,7 +104,7 @@ export function WorkTrack({
             stopped wherever the finger left off, cards cut in half. */}
         <div className="flex w-max gap-6 pb-3">
           {entries.map((entry, i) => (
-            <div key={entry.id} className="flex w-[clamp(240px,19vw,320px)] shrink-0 snap-start flex-col">
+            <div key={entry.id} data-track-card className="flex w-[clamp(240px,19vw,320px)] shrink-0 snap-start flex-col">
               <button
                 type="button"
                 onClick={() => onOpen(i)}

@@ -21,7 +21,7 @@ type Entry = {
   start: string; end: string | null; summary: string; context?: string;
   actions?: string[];
   outcomes?: { claim: string; evidence?: string[] }[];
-  evidence?: { id: string; type?: string; title: string; url?: string; note?: string; restricted?: { reason?: string } }[];
+  evidence?: { id: string; type?: string; title: string; url?: string; note?: string; restricted?: { reason?: string }; label?: string; poster?: string; duration?: string }[];
   skills?: string[]; placeholder?: boolean;
   icon?: { file: string; alt?: string };
 };
@@ -76,6 +76,10 @@ const openLink = (e: Entry) => asset(openEvidence(e)?.url);
    always known the difference. */
 const ACTION_VERB: Record<string, string> = { app: 'Play', doc: 'Open', repo: 'Code', link: 'Read', video: 'Watch' };
 
+/* Set by a card's Watch button, so the panel it opens starts the film rather
+   than asking for a second click; read once when that panel mounts. */
+const PLAY_ON_OPEN = { current: false };
+
 /**
  * A claim's proof.
  *
@@ -85,7 +89,7 @@ const ACTION_VERB: Record<string, string> = { app: 'Play', doc: 'Open', repo: 'C
  * it is what keeps a claim from looking unsupported when in fact it is
  * supported by something the reader cannot be shown.
  */
-type Proof = { id: string; title: string; url?: string; note?: string; withheld?: string };
+type Proof = { id: string; title: string; url?: string; note?: string; withheld?: string; inPanel?: boolean };
 
 const toProof = (ev: NonNullable<Entry['evidence']>[number]): Proof => ({
   id: ev.id,
@@ -186,6 +190,8 @@ type Item = {
   href?: string;
   /** The evidence type behind `href`, so the action can name itself. */
   hrefKind?: string;
+  /** What the card's action says, when the content names where it goes ("Prophet’s announcement"). */
+  actionLabel?: string;
   meta?: { label: string; value: string }[];
   /* A written piece, as it was written: headed sections, each either a run of
      prose, a list of points, or both. The role-shaped fields above (actions,
@@ -277,13 +283,22 @@ function AppIcon({ item }: { item: Item }) {
  */
 const fromEntry = (e: Entry, lead: 'org' | 'role' = 'org'): Item => {
   const byId = new Map((e.evidence ?? []).map((ev) => [ev.id, ev]));
-  const cited = new Set<string>();
+  /* A project's film plays in the site's own player, across the top of its
+     panel, rather than as a bare .mp4 in a new tab. Its proof says so instead
+     of linking the file again. */
+  const open = openEvidence(e);
+  const film = open?.type === 'video' && open.poster
+    ? { id: open.id, src: asset(open.url)!, poster: asset(open.poster)!, title: open.title, duration: open.duration ?? '' }
+    : undefined;
+  const proofOf = (ev: NonNullable<Entry['evidence']>[number]): Proof =>
+    ev.id === film?.id ? { ...toProof(ev), url: undefined, inPanel: true } : toProof(ev);
+  const cited = new Set<string>(film ? [film.id] : []);
   const outcomes = (e.outcomes ?? []).map((o) => {
     const proof = (o.evidence ?? []).flatMap((id) => {
       const ev = byId.get(id);
       if (!ev) return [];
       cited.add(id);
-      return [toProof(ev)];
+      return [proofOf(ev)];
     });
     return { claim: o.claim, proof };
   });
@@ -301,7 +316,9 @@ const fromEntry = (e: Entry, lead: 'org' | 'role' = 'org'): Item => {
     extraProof: (e.evidence ?? []).filter((ev) => !cited.has(ev.id)).map(toProof),
     skills: e.skills,
     href: openLink(e),
-    hrefKind: openEvidence(e)?.type,
+    hrefKind: open?.type,
+    actionLabel: open?.label,
+    film: film && { src: film.src, poster: film.poster, title: film.title, duration: film.duration },
   };
 };
 
@@ -434,8 +451,9 @@ function FilmTile({
   title = "Software isn't losing its head, the sizzle",
   duration = '0:39',
   className = 'rounded-2xl max-h-[75svh] lg:max-h-none',
-}: { src?: string; poster?: string; title?: string; duration?: string; className?: string } = {}) {
-  const [playing, setPlaying] = React.useState(false);
+  start = false,
+}: { src?: string; poster?: string; title?: string; duration?: string; className?: string; start?: boolean } = {}) {
+  const [playing, setPlaying] = React.useState(start);
   return (
     /* Capped below lg, where the tile is the full width: on a phone held
        sideways 16:9 of 800px is taller than the screen, and the landing was
@@ -657,7 +675,16 @@ function SectionGrid({ section, onOpen }: { section: string; onOpen: (i: number)
                         the card's own handler fires too and the detail panel
                         opens behind the new tab. 44px tall on a phone, the size
                         of a thumb, and the usual 32 with a mouse. */}
-                    {item.href && verb && (
+                    {item.film ? (
+                      /* A film plays here, in the panel, not as a bare file in a new tab. */
+                      <button
+                        type="button"
+                        onClick={(event) => { event.stopPropagation(); PLAY_ON_OPEN.current = true; onOpen(i); }}
+                        className="t-label mt-auto inline-flex min-h-11 w-fit items-center gap-1.5 pt-3 underline underline-offset-4 transition hover:opacity-70 fine:min-h-0"
+                      >
+                        <Play aria-hidden className="size-3.5 fill-current" /> {item.actionLabel ?? verb}
+                      </button>
+                    ) : item.href && verb && (
                       <a
                         href={item.href}
                         target="_blank"
@@ -665,7 +692,7 @@ function SectionGrid({ section, onOpen }: { section: string; onOpen: (i: number)
                         onClick={(event) => event.stopPropagation()}
                         className="t-label mt-auto inline-flex min-h-11 w-fit items-center gap-1.5 pt-3 underline underline-offset-4 transition hover:opacity-70 fine:min-h-0"
                       >
-                        {verb} <ArrowUpRight aria-hidden className="size-3.5" />
+                        {item.actionLabel ?? verb} <ArrowUpRight aria-hidden className="size-3.5" />
                       </a>
                     )}
                   </div>
@@ -745,7 +772,9 @@ function SectionGrid({ section, onOpen }: { section: string; onOpen: (i: number)
                           the text block is a third of the tile's height, so it
                           reaches up into the photograph: a date sat on bright
                           sky and a card on a page of handwriting. */}
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/60 to-black/5" />
+                      {/* Near opaque through the lower half: the film stills carry their own
+                          title text, which showed through behind the label. */}
+                      <div className="absolute inset-0 bg-gradient-to-t from-black from-35% via-black/85 via-60% to-black/10" />
                       <div className="absolute inset-x-0 bottom-0 p-3">
                         <p className="t-caption text-white/75">{item.subtitle}</p>
                         <p className="t-title-md text-white">{item.title}</p>
@@ -819,6 +848,9 @@ function SectionGrid({ section, onOpen }: { section: string; onOpen: (i: number)
  * shown, not to find a way to show it.
  */
 function ProofLink({ proof }: { proof: Proof }) {
+  if (proof.inPanel) {
+    return <span className="t-caption text-muted-foreground">{proof.title}, at the top of this panel</span>;
+  }
   if (proof.url) {
     return (
       <a
@@ -938,6 +970,8 @@ function Prose({ text, link }: { text: string; link?: { phrase: string; to: stri
   );
 }
 
+const CONTACT = (profile.contact.links || [])[0];
+
 function Article({ item }: { item: Item }) {
   const film = item.film;
   const photo = ENTRY_ART[item.id];
@@ -1014,6 +1048,18 @@ function Article({ item }: { item: Item }) {
             </React.Fragment>
           ))}
         </div>
+        {/* The piece ends on a way to talk about it, not on the last paragraph. */}
+        <footer className="mx-auto mt-14 w-full max-w-[780px] border-t pt-8">
+          <p className="t-headline-md">Want to discuss?</p>
+          <a
+            href={CONTACT.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="t-label mt-4 inline-flex min-h-11 items-center gap-2 rounded-full border px-5 transition hover:bg-muted"
+          >
+            Message me on LinkedIn <ArrowUpRight aria-hidden className="size-4" />
+          </a>
+        </footer>
       </div>
     </article>
   );
@@ -1044,13 +1090,52 @@ function EntryOverlay({
      reads as one publication; the work and education entries keep the card. */
   const isArticle = WRITING.includes(item);
   const ref = React.useRef<HTMLDivElement>(null);
+  const shell = React.useRef<HTMLDivElement>(null);
+  const [autoStart] = React.useState(() => PLAY_ON_OPEN.current);
+  const [openedAt] = React.useState(index);
+  React.useEffect(() => { PLAY_ON_OPEN.current = false; }, []);
+
+  /* Focus goes back where it came from. Whatever held focus when the panel
+     opened (the card, the tile, the nav link) gets it again on close, so a
+     keyboard reader keeps their place in a row of nine cards. A panel opened
+     from an address had nothing focused, and leaves nothing to restore. */
+  React.useEffect(() => {
+    const opener = document.activeElement as HTMLElement | null;
+    return () => {
+      if (!opener || opener === document.body || !opener.isConnected) return;
+      requestAnimationFrame(() => {
+        opener.focus({ preventScroll: true });
+        opener.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      });
+    };
+  }, []);
 
   React.useEffect(() => {
     ref.current?.focus();
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') { onClose(); return; }
+      /* Tab stays inside the panel: from the last control back to the first,
+         and the other way with Shift. The page behind is blurred and inert. */
+      if (e.key === 'Tab') {
+        const box = shell.current;
+        if (!box) return;
+        const stops = [...box.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), video[controls], input, select, textarea, [tabindex]:not([tabindex="-1"])')]
+          .filter((el) => el.getClientRects().length > 0);
+        if (!stops.length) { e.preventDefault(); return; }
+        const first = stops[0], last = stops[stops.length - 1], at = document.activeElement as HTMLElement | null;
+        const inside = !!at && box.contains(at) && at !== ref.current;
+        if (e.shiftKey && (!inside || at === first)) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && (!inside || at === last)) { e.preventDefault(); first.focus(); }
+        return;
+      }
+      /* The arrows page between entries, unless something in the panel uses
+         them: a film's seek, a field, or a key another handler already took. */
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      const t = e.target as HTMLElement | null;
+      if (e.defaultPrevented || e.altKey || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      if (t?.closest('video, audio, input, textarea, select, [contenteditable="true"]')) return;
       if (e.key === 'ArrowRight') onIndex((index + 1) % items.length);
-      if (e.key === 'ArrowLeft') onIndex((index - 1 + items.length) % items.length);
+      else onIndex((index - 1 + items.length) % items.length);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
@@ -1081,7 +1166,10 @@ function EntryOverlay({
   }, []);
 
   return (
-    <div className="fixed inset-0 z-[60]">
+    /* The dialog is the whole layer, so its Close button is inside it: a screen
+       reader that honours aria-modal could not reach the button when the dialog
+       was only the scrolling panel beside it. */
+    <div ref={shell} className="fixed inset-0 z-[60]" role="dialog" aria-modal="true" aria-label={item.title}>
       <motion.div
         className="absolute inset-0 bg-background/85 backdrop-blur-lg"
         initial={{ opacity: 0 }} animate={{ opacity: 1 }} onClick={onClose}
@@ -1089,9 +1177,7 @@ function EntryOverlay({
       <motion.div
         ref={ref}
         tabIndex={-1}
-        role="dialog"
-        aria-modal="true"
-        aria-label={item.title}
+        data-panel-scroll
         initial={{ opacity: 0, y: 16, scale: 0.985 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ type: 'spring', stiffness: 400, damping: 32 }}
@@ -1105,6 +1191,17 @@ function EntryOverlay({
               followed a link or paged to, and that film started on its own. */}
           {body ?? (isArticle ? <Article key={item.id} item={item} /> : (
             <div className="grid gap-6 rounded-2xl border bg-card p-5 sm:p-8 lg:grid-cols-[minmax(0,320px)_minmax(0,1fr)]">
+              {item.film && (
+                <FilmTile
+                  key={item.id}
+                  src={item.film.src}
+                  poster={item.film.poster}
+                  title={item.film.title}
+                  duration={item.film.duration}
+                  start={autoStart && index === openedAt}
+                  className="rounded-xl lg:col-span-2"
+                />
+              )}
               <div className="relative aspect-[4/3] overflow-hidden rounded-xl lg:aspect-square">
                 <TileArt item={item} size="large" />
               </div>
@@ -1310,7 +1407,7 @@ export default function App() {
   const followLink = (id: string) => {
     const t = Object.keys(ITEMS).find((k) => ITEMS[k].some((x) => x.id === id));
     if (!t) return;
-    const s = window.history.state, box = document.querySelector<HTMLElement>('[role="dialog"]');
+    const s = window.history.state, box = document.querySelector<HTMLElement>('[data-panel-scroll]');
     window.history.replaceState({ ...s, y: box?.scrollTop ?? 0 }, '');
     window.history.pushState({ panel: true, back: (s?.panel ? (s.back ?? 1) : 0) + 1, below: s?.panel ? (s.below ?? 'closed') : 'open' }, '', entryHash(t, ITEMS[t].findIndex((x) => x.id === id)));
     if (t !== tab) setTabState(t);

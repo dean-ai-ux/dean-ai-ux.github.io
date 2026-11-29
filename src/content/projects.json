@@ -32,7 +32,10 @@
         "type": "video",
         "title": "Watch the sizzle",
         "url": "assets/many-heads-sizzle-v4.mp4",
-        "note": "A 39 second sizzle set entirely in Vista. Hosted here."
+        "note": "A 39 second sizzle set entirely in Vista. Plays here.",
+        "label": "Watch the sizzle · 0:39",
+        "poster": "assets/many-heads-sizzle-v4-poster.jpg",
+        "duration": "0:39"
       }
     ],
     "attestations": [],
@@ -82,7 +85,10 @@
         "type": "video",
         "title": "Watch Vista: Many Heads",
         "url": "assets/many-heads-v4.mp4",
-        "note": "Made with the tool. Hosted here."
+        "note": "Made with the tool. Plays here.",
+        "label": "Watch the film · 1:33",
+        "poster": "assets/many-heads-v4-poster.jpg",
+        "duration": "1:33"
       },
       {
         "id": "toolkit-repo",
@@ -138,7 +144,8 @@
         "type": "app",
         "title": "Play Fed Chair for a Year",
         "url": "assets/fed-chair-for-a-year.html",
-        "note": "Single file, v4.2. Hosted here. Opens in a new tab."
+        "note": "Single file, v4.2. Hosted here. Opens in a new tab.",
+        "label": "Play the game"
       }
     ],
     "attestations": [],
@@ -196,8 +203,9 @@
         "id": "maia-announcement",
         "type": "link",
         "title": "Prophet: introducing MAIA",
-        "url": "https://okt.to/dwySXc",
-        "note": "Prophet's public announcement."
+        "url": "https://prophet.com/news-press/prophet-launches-agentic-ai-platform-maia/",
+        "note": "Prophet's public announcement.",
+        "label": "Prophet’s announcement"
       },
       {
         "id": "maia-post",
@@ -297,8 +305,9 @@
         "id": "compass-flyer",
         "type": "doc",
         "title": "Davidson Course Compass: what it is, what it was trained on and what it cannot do",
-        "url": "assets/davidson-course-compass.pdf",
-        "note": "The tool's own documentation. Hosted here. Open it."
+        "url": "assets/davidson-course-compass-v2.pdf",
+        "note": "The tool's own documentation. Hosted here. Open it.",
+        "label": "Open the flyer (PDF)"
       }
     ],
     "attestations": [],
