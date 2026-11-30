@@ -17,6 +17,17 @@
       rel="stylesheet"
     />
     <title>Dean Dowling</title>
+    <!-- The theme, before the first paint, so a visitor whose system is dark
+         never sees the page flash white. A choice made with the site's own
+         toggle wins; otherwise the system setting. App.tsx keeps it in step. -->
+    <script>
+      (function () {
+        var t = null;
+        try { t = localStorage.getItem('theme'); } catch (e) {}
+        if (t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches)
+          document.documentElement.classList.add('dark');
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

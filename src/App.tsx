@@ -1342,6 +1342,9 @@ function readRoute(): Route {
   const i = id && ITEMS[tab] ? ITEMS[tab].findIndex((x) => x.id === id) : -1;
   return { tab, open: i >= 0 ? i : null, about: false };
 }
+const SYSTEM_DARK = '(prefers-color-scheme: dark)';
+const storedTheme = () => { try { return localStorage.getItem('theme'); } catch { return null; } };
+
 const entryHash = (tab: string, i: number) => `#${tab}/${ITEMS[tab][i].id}`;
 
 export default function App() {
@@ -1468,10 +1471,30 @@ export default function App() {
     document.title = name ? `${name} · Dean Dowling` : 'Dean Dowling';
   }, [tab, open, about]);
 
-  const [dark, setDark] = React.useState(false);
+  /* Dark when the visitor's system is, unless they chose otherwise with the
+     toggle. index.html applies it before the first paint; this starts from what
+     that script decided. With no choice of their own, the site follows the
+     system live, so switching the system at dusk switches the site too. A choice
+     is remembered in this browser, and a choice that matches the system is
+     forgotten, so toggling back hands control back to the system. */
+  const [dark, setDark] = React.useState(() => document.documentElement.classList.contains('dark'));
   React.useEffect(() => {
     document.documentElement.classList.toggle('dark', dark);
   }, [dark]);
+  React.useEffect(() => {
+    const mq = window.matchMedia(SYSTEM_DARK);
+    const onChange = (e: MediaQueryListEvent) => { if (!storedTheme()) setDark(e.matches); };
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+  const toggleTheme = () => {
+    const next = !dark;
+    setDark(next);
+    try {
+      if (next === window.matchMedia(SYSTEM_DARK).matches) localStorage.removeItem('theme');
+      else localStorage.setItem('theme', next ? 'dark' : 'light');
+    } catch { /* storage blocked: the choice lasts this visit */ }
+  };
 
   const dockItems: DockItem[] = NAV_ORDER.map((key) => {
     const t = TILES.find((x) => x.key === key)!;
@@ -1493,7 +1516,7 @@ export default function App() {
         onSelect={setTab}
         contact={(profile.contact.links || [])[0]}
         dark={dark}
-        onToggleTheme={() => setDark(!dark)}
+        onToggleTheme={toggleTheme}
         onAbout={openAbout}
       />
       {/* Mounted once, outside the tab switch: the range is the ground the whole

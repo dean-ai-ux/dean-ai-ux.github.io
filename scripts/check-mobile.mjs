@@ -22,6 +22,8 @@
  *               left edge. The snap was on an element that does not scroll.
  *   panel       an open panel holds the page behind still, and Back closes it
  *               without leaving the section.
+ *   theme       a phone set to dark opens the site dark, and one set to
+ *               light opens it light.
  *   links       every entry has an address. Opening one writes it, loading it
  *               opens that entry, and closing a linked entry leaves the section.
  *               A link to a writing piece used to open Writing and stop there.
@@ -118,6 +120,16 @@ try {
   const ctx = await browser.newContext(phone(390, 844));
   const p = await ctx.newPage();
 
+  /* theme: the system setting decides */
+  for (const scheme of ['dark', 'light']) {
+    const c = await browser.newContext({ ...phone(390, 844), colorScheme: scheme });
+    const q = await c.newPage();
+    await q.goto(`${U}#work`); await settle(q, 300);
+    const isDark = await q.evaluate(() => document.documentElement.classList.contains('dark'));
+    if (isDark !== (scheme === 'dark')) fail('theme', `system ${scheme}, site ${isDark ? 'dark' : 'light'}`);
+    await c.close();
+  }
+
   /* landing: from a tile, after scrolling to it */
   for (const t of ['Work', 'Education', 'Built', 'Writing']) {
     await p.goto(`${U}#home`); await settle(p);
@@ -199,7 +211,7 @@ try {
 
   /* links: the landing's essay tile opens the article, and closing it returns to the landing */
   await p.goto(`${U}#home`); await settle(p);
-  await p.tap('button[aria-label^="Read the essay"]'); await settle(p);
+  await p.tap('button[aria-label^="Read the article"]'); await settle(p);
   const feature = await p.evaluate(() => ({ open: !!document.querySelector('[role=dialog]'), hash: location.hash }));
   if (!feature.open || feature.hash !== '#writing/many-heads') fail('links', `essay tile opened ${feature.hash}, open ${feature.open}`);
   await p.tap('button[aria-label=Close]'); await settle(p);
@@ -207,7 +219,8 @@ try {
   if (home.open || home.hash !== '#home') fail('links', `closing the essay from the landing left ${home.hash}, open ${home.open}`);
 
   /* links: closing a linked entry leaves the section, not the site */
-  await p.goto(`${U}#writing/ai-and-crypto`); await p.reload(); await settle(p);
+  const linked = content('writing.json').filter((e) => !e.hidden).at(-1).id;
+  await p.goto(`${U}#writing/${linked}`); await p.reload(); await settle(p);
   await p.tap('button[aria-label=Close]'); await settle(p);
   const closed = await p.evaluate(() => ({ open: !!document.querySelector('[role=dialog]'), hash: location.hash }));
   if (closed.open || closed.hash !== '#writing') fail('links', `closing a linked piece left ${closed.hash}, open ${closed.open}`);
@@ -223,4 +236,4 @@ if (failures.length) {
   for (const f of failures) console.error(`  ${f}`);
   process.exit(1);
 }
-console.log('check:mobile passed: layout at 4 sizes, landing, back, swipe, panel, links');
+console.log('check:mobile passed: layout at 4 sizes, landing, back, swipe, panel, theme, links');

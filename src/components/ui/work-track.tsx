@@ -82,7 +82,7 @@ export function WorkTrack({
             aria-label={label}
             disabled={off}
             onClick={() => page(dir)}
-            className="grid size-10 place-items-center rounded-full border bg-background transition hover:bg-muted disabled:cursor-default disabled:opacity-35 disabled:hover:bg-background outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ring-offset-background"
+            className="grid size-11 fine:size-10 place-items-center rounded-full border bg-background transition hover:bg-muted disabled:cursor-default disabled:opacity-35 disabled:hover:bg-background outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ring-offset-background"
           >
             {dir < 0 ? <ChevronLeft aria-hidden className="size-4" /> : <ChevronRight aria-hidden className="size-4" />}
           </button>
