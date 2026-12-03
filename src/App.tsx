@@ -1322,38 +1322,60 @@ function EntryOverlay({
 const TABS = ['home', 'work', 'education', 'built', 'writing'];
 
 /**
- * Every section, every entry in it, and the about panel has an address:
- * #writing, #writing/many-heads, #work/prophet-senior-associate, #about. The
+ * Every section, every entry in it, and the about panel has a real address:
+ * /writing/, /writing/many-heads/, /work/prophet-senior-associate/, /about/. The
  * address is the source of truth. Opening, paging and closing write it, and
  * loading, Back and Forward read it, so a copied link opens what was on screen.
  * The about panel keeps whatever section is behind it, or the landing on a
  * fresh load.
+ *
+ * Real paths rather than #fragments because a crawler never sees a fragment:
+ * to a search engine or an AI agent, every #address was the home page. Each
+ * path has its own prerendered HTML (scripts/prerender.mjs), which this app
+ * replaces when it loads. They end in a slash, which is how GitHub Pages serves
+ * a folder's index.html without a redirect.
  */
 type Route = { tab: string | null; open: number | null; about: boolean };
-/* Old addresses of renamed entries, so a link shared before the rename still opens the piece; the address bar is
-   rewritten to the new one. */
+/* Old addresses of renamed entries, so a link shared before the rename still opens the piece. */
 const RENAMED: Record<string, string> = { 'company-brain': 'institutional-memory' };
+const pathOf = (tab: string, id?: string) => (tab === 'home' ? '/' : `/${tab}/${id ? `${id}/` : ''}`);
 function readRoute(): Route {
-  const [t, raw] = decodeURIComponent(window.location.hash.slice(1)).split('/');
-  let id = raw;
-  if (id && RENAMED[id]) { id = RENAMED[id]; window.history.replaceState(window.history.state, '', `#${t}/${id}`); }
-  if (t === 'about') return { tab: null, open: null, about: true };
+  /* A link from before real addresses (/#writing/many-heads) still works. #intro
+     is not an address: it asks for the intro film, see intro.tsx. */
+  const hash = window.location.hash.slice(1);
+  const legacy = !!hash && hash !== 'intro' && window.location.pathname === '/';
+  const parts = decodeURIComponent(legacy ? hash : window.location.pathname).split('/').filter(Boolean);
+  const t = parts[0] ?? 'home';
+  let id = parts[1];
+  if (id && RENAMED[id]) id = RENAMED[id];
+  const about = t === 'about';
   const tab = TABS.includes(t) ? t : 'home';
-  const i = id && ITEMS[tab] ? ITEMS[tab].findIndex((x) => x.id === id) : -1;
+  const i = !about && id && ITEMS[tab] ? ITEMS[tab].findIndex((x) => x.id === id) : -1;
+  /* The address bar always shows the canonical address: an old #link, a renamed
+     id, a missing slash or an unknown path is rewritten in place. */
+  const canonical = about ? '/about/' : pathOf(tab, i >= 0 ? ITEMS[tab][i].id : undefined);
+  if (canonical !== window.location.pathname || legacy) {
+    window.history.replaceState(window.history.state, '', canonical + (hash === 'intro' ? '#intro' : ''));
+  }
+  if (about) return { tab: null, open: null, about: true };
   return { tab, open: i >= 0 ? i : null, about: false };
 }
 const SYSTEM_DARK = '(prefers-color-scheme: dark)';
 const storedTheme = () => { try { return localStorage.getItem('theme'); } catch { return null; } };
 
-const entryHash = (tab: string, i: number) => `#${tab}/${ITEMS[tab][i].id}`;
+const entryPath = (tab: string, i: number) => pathOf(tab, ITEMS[tab][i].id);
 
 export default function App() {
-  const first = React.useMemo(readRoute, []);
+  const first = React.useMemo(() => readRoute(), []);
   const [about, setAbout] = React.useState(first.about);
   const [tab, setTabState] = React.useState(first.tab ?? 'home');
   const [open, setOpen] = React.useState<number | null>(first.open);
 
-  const setTab = (t: string) => { setOpen(null); setAbout(false); window.location.hash = t; setTabState(t); };
+  const setTab = (t: string) => {
+    setOpen(null); setAbout(false);
+    if (window.location.pathname !== pathOf(t)) window.history.pushState(null, '', pathOf(t));
+    setTabState(t);
+  };
 
   /* Every section opens at its top. The landing's scroll position used to carry
      over, so a tile tapped halfway down the landing opened its section halfway
@@ -1398,8 +1420,8 @@ export default function App() {
      and rewrites the address in place. A panel that came from a link has no
      step behind it, so closing it rewrites the address to the section. */
   const openDetail = (i: number) => {
-    if (open === null) window.history.pushState({ panel: true }, '', entryHash(tab, i));
-    else window.history.replaceState({ ...window.history.state, y: undefined }, '', entryHash(tab, i));
+    if (open === null) window.history.pushState({ panel: true }, '', entryPath(tab, i));
+    else window.history.replaceState({ ...window.history.state, y: undefined }, '', entryPath(tab, i));
     setOpen(i);
   };
   /* Following a link from one piece to another is a step too, as on a newspaper's site: Back returns to the piece you
@@ -1412,7 +1434,7 @@ export default function App() {
     if (!t) return;
     const s = window.history.state, box = document.querySelector<HTMLElement>('[data-panel-scroll]');
     window.history.replaceState({ ...s, y: box?.scrollTop ?? 0 }, '');
-    window.history.pushState({ panel: true, back: (s?.panel ? (s.back ?? 1) : 0) + 1, below: s?.panel ? (s.below ?? 'closed') : 'open' }, '', entryHash(t, ITEMS[t].findIndex((x) => x.id === id)));
+    window.history.pushState({ panel: true, back: (s?.panel ? (s.back ?? 1) : 0) + 1, below: s?.panel ? (s.below ?? 'closed') : 'open' }, '', entryPath(t, ITEMS[t].findIndex((x) => x.id === id)));
     if (t !== tab) setTabState(t);
     setOpen(ITEMS[t].findIndex((x) => x.id === id));
   };
@@ -1420,12 +1442,12 @@ export default function App() {
      landing, where you were on it. */
   const openFeature = () => {
     const i = ITEMS.writing.findIndex((x) => x.id === 'many-heads');
-    window.history.pushState({ panel: true }, '', entryHash('writing', i));
+    window.history.pushState({ panel: true }, '', entryPath('writing', i));
     setTabState('writing');
     setOpen(i);
   };
   const openAbout = () => {
-    window.history.pushState({ panel: true }, '', '#about');
+    window.history.pushState({ panel: true }, '', '/about/');
     setAbout(true);
   };
   const closePanel = () => {
@@ -1435,18 +1457,18 @@ export default function App() {
       if (s.below === 'open') closing.current = true;
       window.history.go(-(s.back ?? 1));
     } else {
-      window.history.replaceState(null, '', `#${tab}`);
+      window.history.replaceState(null, '', pathOf(tab));
       setOpen(null); setAbout(false);
     }
   };
-  /* Back, Forward and an edited address all land here. Both events fire on some
-     steps; reading the address is the same either way. */
+  /* Back and Forward land here, and so does an old #link typed into a page
+     that is already open. Reading the address is the same either way. */
   React.useEffect(() => {
     const apply = () => {
       const r = readRoute();
       if (closing.current) {
         closing.current = false;
-        window.history.replaceState(null, '', `#${r.tab ?? 'home'}`);
+        window.history.replaceState(null, '', pathOf(r.tab ?? 'home'));
         setAbout(false); setOpen(null);
         if (r.tab) setTabState(r.tab);
         return;

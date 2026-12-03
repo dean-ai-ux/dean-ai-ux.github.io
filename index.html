@@ -2,6 +2,10 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <!-- Every address resolves media/ from the site's root. Content and code
+         say media/x.jpg, which on /writing/many-heads/ would otherwise look in
+         /writing/many-heads/media/. -->
+    <base href="/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
@@ -22,12 +26,32 @@
          toggle wins; otherwise the system setting. App.tsx keeps it in step. -->
     <script>
       (function () {
+        document.documentElement.classList.add('js');
         var t = null;
         try { t = localStorage.getItem('theme'); } catch (e) {}
         if (t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches)
           document.documentElement.classList.add('dark');
       })();
     </script>
+    <!-- Each address ships its own text inside #root (scripts/prerender.mjs),
+         for crawlers, AI agents and anyone reading without JavaScript. With
+         JavaScript the app replaces it as it loads, so it is kept out of sight
+         meanwhile. If the app has not arrived after four seconds, the text
+         shows, so a failed script never leaves a blank page. -->
+    <style>
+      .js [data-static] { visibility: hidden; animation: static-reveal 0s 4s forwards; }
+      @keyframes static-reveal { to { visibility: visible; } }
+      [data-static] { max-width: 44rem; margin: 0 auto; padding: 2rem 1rem 4rem; font: 18px/1.6 Archivo, system-ui, sans-serif; }
+      [data-static] nav ul { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; list-style: none; padding: 0; }
+      [data-static] h1 { font-size: 2rem; line-height: 1.2; margin: 2rem 0 1rem; }
+      [data-static] h2 { font-size: 1.35rem; margin: 2rem 0 0.75rem; }
+      [data-static] h3 { font-size: 1.05rem; margin: 1.25rem 0 0.25rem; }
+      [data-static] p, [data-static] ul, [data-static] figure, [data-static] blockquote { margin: 0 0 1rem; }
+      [data-static] ul { padding-left: 1.25rem; list-style: disc; }
+      [data-static] a { text-decoration: underline; }
+      [data-static] img { max-width: 100%; height: auto; }
+      [data-static] blockquote { font-size: 1.25rem; border-left: 2px solid currentColor; padding-left: 1rem; }
+    </style>
   </head>
   <body>
     <div id="root"></div>

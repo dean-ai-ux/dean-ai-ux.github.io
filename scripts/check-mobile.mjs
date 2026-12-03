@@ -24,6 +24,7 @@
  *               without leaving the section.
  *   theme       a phone set to dark opens the site dark, and one set to
  *               light opens it light.
+ *   static      the app replaces each page's prerendered text when it loads.
  *   links       every entry has an address. Opening one writes it, loading it
  *               opens that entry, and closing a linked entry leaves the section.
  *               A link to a writing piece used to open Writing and stop there.
@@ -47,9 +48,13 @@ const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/cs
   '.pdf': 'application/pdf', '.woff2': 'font/woff2', '.ico': 'image/x-icon' };
 const server = http.createServer((req, res) => {
   const url = decodeURIComponent(req.url.split('?')[0]);
-  let file = path.join(root, url === '/' ? 'index.html' : url);
-  if (!file.startsWith(root) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) file = path.join(root, 'index.html');
+  /* As GitHub Pages serves it: a folder's index.html, else 404.html with a 404. */
+  let file = path.join(root, url);
+  if (file.startsWith(root) && fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, 'index.html');
+  const missing = !file.startsWith(root) || !fs.existsSync(file);
+  if (missing) file = path.join(root, '404.html');
   const data = fs.readFileSync(file);
+  if (missing) { res.writeHead(404, { 'Content-Type': 'text/html' }); return res.end(data); }
   const range = req.headers.range?.match(/bytes=(\d*)-(\d*)/);
   if (range) {
     const start = Number(range[1] || 0), end = range[2] ? Number(range[2]) : data.length - 1;
@@ -64,6 +69,7 @@ await new Promise((r) => server.listen(0, r));
 const U = `http://localhost:${server.address().port}/`;
 
 const SECTIONS = ['home', 'work', 'education', 'built', 'writing'];
+const at = (s) => (s === 'home' ? U : `${U}${s}/`);
 const failures = [];
 const fail = (where, what) => failures.push(`${where}: ${what}`);
 const phone = (width, height) => ({ viewport: { width, height }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, reducedMotion: 'reduce' });
@@ -106,7 +112,7 @@ try {
     const ctx = await browser.newContext(phone(w, h));
     const p = await ctx.newPage();
     for (const s of SECTIONS) {
-      await p.goto(`${U}#${s}`); await settle(p);
+      await p.goto(at(s)); await settle(p);
       const r = await p.evaluate(probe);
       const where = `layout ${name} #${s}`;
       if (r.scrollWidth > w) fail(where, `page is ${r.scrollWidth}px wide`);
@@ -124,7 +130,7 @@ try {
   for (const scheme of ['dark', 'light']) {
     const c = await browser.newContext({ ...phone(390, 844), colorScheme: scheme });
     const q = await c.newPage();
-    await q.goto(`${U}#work`); await settle(q, 300);
+    await q.goto(at('work')); await settle(q, 300);
     const isDark = await q.evaluate(() => document.documentElement.classList.contains('dark'));
     if (isDark !== (scheme === 'dark')) fail('theme', `system ${scheme}, site ${isDark ? 'dark' : 'light'}`);
     await c.close();
@@ -132,7 +138,7 @@ try {
 
   /* landing: from a tile, after scrolling to it */
   for (const t of ['Work', 'Education', 'Built', 'Writing']) {
-    await p.goto(`${U}#home`); await settle(p);
+    await p.goto(at('home')); await settle(p);
     await p.evaluate(() => scrollTo(0, document.documentElement.scrollHeight)); await settle(p, 300);
     const tile = p.locator(`button[aria-label="${t}"]`).first();
     await tile.scrollIntoViewIfNeeded(); await settle(p, 200);
@@ -147,14 +153,14 @@ try {
   }
 
   /* landing: from the menu, scrolled down another section */
-  await p.goto(`${U}#built`); await settle(p);
+  await p.goto(at('built')); await settle(p);
   await p.evaluate(() => scrollTo(0, 1500)); await settle(p, 300);
   await p.tap('button[aria-label=Menu]'); await settle(p, 300);
   await p.tap('#site-menu >> text=Work'); await settle(p);
   if (!(await headerOnScreen(p))) fail('landing menu', 'Work from the menu, header not on screen');
 
   /* swipe */
-  await p.goto(`${U}#work`); await settle(p, 1200);
+  await p.goto(at('work')); await settle(p, 1200);
   const cdp = await ctx.newCDPSession(p);
   const card = await p.evaluate(() => {
     const row = document.querySelector('[aria-label^="Work history"] > div');
@@ -178,52 +184,68 @@ try {
   }
 
   /* panel */
-  await p.goto(`${U}#education`); await settle(p);
+  await p.goto(at('education')); await settle(p);
   await p.getByText('Spanish Teaching Assistant').first().tap(); await settle(p);
   if (!(await p.$('[role=dialog]'))) fail('panel', 'did not open');
   const behind = await p.evaluate(() => { const y = scrollY; scrollTo(0, y + 300); return [y, scrollY, document.body.style.overflow]; });
   if (behind[2] !== 'hidden') fail('panel', 'page behind is not locked');
   await p.goBack(); await settle(p);
-  const after = await p.evaluate(() => ({ open: !!document.querySelector('[role=dialog]'), hash: location.hash, locked: document.body.style.overflow }));
+  const after = await p.evaluate(() => ({ open: !!document.querySelector('[role=dialog]'), path: location.pathname, locked: document.body.style.overflow }));
   if (after.open) fail('panel', 'Back did not close it');
-  if (after.hash !== '#education') fail('panel', `Back left the section, now at ${after.hash}`);
+  if (after.path !== '/education/') fail('panel', `Back left the section, now at ${after.path}`);
   if (after.locked === 'hidden') fail('panel', 'page still locked after closing');
 
   /* links: opening writes the address */
-  await p.goto(`${U}#writing`); await settle(p);
+  await p.goto(at('writing')); await settle(p);
   await p.locator('main button, section button').filter({ hasText: 'Software Isn' }).first().tap(); await settle(p);
-  const opened = await p.evaluate(() => location.hash);
-  if (opened !== '#writing/many-heads') fail('links', `opening Many Heads wrote ${opened}`);
+  const opened = await p.evaluate(() => location.pathname);
+  if (opened !== '/writing/many-heads/') fail('links', `opening Many Heads wrote ${opened}`);
 
   /* links: loading an address opens it, for every entry in every section */
   const content = (f) => JSON.parse(fs.readFileSync(path.join(root, '..', 'src', 'content', f), 'utf8'));
   const links = [
-    ...content('work.json').map((e) => `#work/${e.id}`),
-    ...content('education.json').map((e) => `#education/${e.id}`),
-    ...content('projects.json').filter((e) => !e.placeholder).map((e) => `#built/${e.id}`),
-    ...content('writing.json').filter((e) => !e.hidden).map((e) => `#writing/${e.id}`),
-    '#about',
+    ...content('work.json').map((e) => `work/${e.id}/`),
+    ...content('education.json').map((e) => `education/${e.id}/`),
+    ...content('projects.json').filter((e) => !e.placeholder).map((e) => `built/${e.id}/`),
+    ...content('writing.json').filter((e) => !e.hidden).map((e) => `writing/${e.id}/`),
+    'about/',
   ];
   for (const hash of links) {
-    await p.goto(`${U}${hash}`); await p.reload(); await settle(p, 500);
+    await p.goto(`${U}${hash}`); await settle(p, 500);
     if (!(await p.$('[role=dialog]'))) fail('links', `${hash} did not open its entry`);
   }
 
   /* links: the landing's essay tile opens the article, and closing it returns to the landing */
-  await p.goto(`${U}#home`); await settle(p);
+  await p.goto(at('home')); await settle(p);
   await p.tap('button[aria-label^="Read the article"]'); await settle(p);
-  const feature = await p.evaluate(() => ({ open: !!document.querySelector('[role=dialog]'), hash: location.hash }));
-  if (!feature.open || feature.hash !== '#writing/many-heads') fail('links', `essay tile opened ${feature.hash}, open ${feature.open}`);
+  const feature = await p.evaluate(() => ({ open: !!document.querySelector('[role=dialog]'), path: location.pathname }));
+  if (!feature.open || feature.path !== '/writing/many-heads/') fail('links', `essay tile opened ${feature.path}, open ${feature.open}`);
   await p.tap('button[aria-label=Close]'); await settle(p);
-  const home = await p.evaluate(() => ({ open: !!document.querySelector('[role=dialog]'), hash: location.hash }));
-  if (home.open || home.hash !== '#home') fail('links', `closing the essay from the landing left ${home.hash}, open ${home.open}`);
+  const home = await p.evaluate(() => ({ open: !!document.querySelector('[role=dialog]'), path: location.pathname }));
+  if (home.open || home.path !== '/') fail('links', `closing the essay from the landing left ${home.path}, open ${home.open}`);
 
   /* links: closing a linked entry leaves the section, not the site */
   const linked = content('writing.json').filter((e) => !e.hidden).at(-1).id;
-  await p.goto(`${U}#writing/${linked}`); await p.reload(); await settle(p);
+  await p.goto(`${U}writing/${linked}/`); await settle(p);
   await p.tap('button[aria-label=Close]'); await settle(p);
-  const closed = await p.evaluate(() => ({ open: !!document.querySelector('[role=dialog]'), hash: location.hash }));
-  if (closed.open || closed.hash !== '#writing') fail('links', `closing a linked piece left ${closed.hash}, open ${closed.open}`);
+  const closed = await p.evaluate(() => ({ open: !!document.querySelector('[role=dialog]'), path: location.pathname }));
+  if (closed.open || closed.path !== '/writing/') fail('links', `closing a linked piece left ${closed.path}, open ${closed.open}`);
+
+  /* links: an old #address still opens its piece, at its new address */
+  await p.goto(`${U}#writing/many-heads`); await settle(p);
+  const old = await p.evaluate(() => ({ open: !!document.querySelector('[role=dialog]'), path: location.pathname, hash: location.hash }));
+  if (!old.open || old.path !== '/writing/many-heads/' || old.hash) fail('links', `old #writing/many-heads gave ${old.path}${old.hash}, open ${old.open}`);
+
+  /* links: an unknown address shows the landing at / */
+  await p.goto(`${U}no-such-page/`); await settle(p);
+  const lost = await p.evaluate(() => location.pathname);
+  if (lost !== '/') fail('links', `an unknown address stayed at ${lost}`);
+
+  /* the app replaces the prerendered text; it never shows under the app */
+  for (const s of SECTIONS) {
+    await p.goto(at(s)); await settle(p, 300);
+    if (await p.$('[data-static]')) fail('static', `${at(s)} still has the prerendered text after the app loaded`);
+  }
 
   await ctx.close();
 } finally {
@@ -236,4 +258,4 @@ if (failures.length) {
   for (const f of failures) console.error(`  ${f}`);
   process.exit(1);
 }
-console.log('check:mobile passed: layout at 4 sizes, landing, back, swipe, panel, theme, links');
+console.log('check:mobile passed: layout at 4 sizes, landing, back, swipe, panel, theme, links, static');

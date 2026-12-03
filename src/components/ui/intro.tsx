@@ -41,8 +41,9 @@ function shouldPlay(): boolean {
   if (typeof window === 'undefined') return false;
   /* #intro forces it back for development and for showing someone. */
   if (window.location.hash === '#intro') return true;
-  /* A deep link to a section is a request for that section, not for a film. */
-  if (window.location.hash && window.location.hash !== '#home') return false;
+  /* A link to a section or a piece is a request for that, not for a film. App
+     has already rewritten an old #link to its path by the time this runs. */
+  if (window.location.pathname !== '/' || window.location.hash) return false;
   if (seenThisSession()) return false;
   if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return false;
   const conn = (navigator as { connection?: { saveData?: boolean } }).connection;
@@ -55,7 +56,7 @@ function shouldPlay(): boolean {
  * film Dean made in his own Vista design system. The first three seconds of
  * the film, which is exactly the wordmark settling and fading, silent so it can
  * autoplay. Then the landing page. The whole film plays only on request, from
- * the first tile on the landing page (FilmTile in App.tsx).
+ * the head of the Many Heads article (FilmTile in App.tsx).
  *
  * The wordmark sits dead centre on an empty field, so the clip can cover any
  * screen, a phone included, without cropping anything that matters.

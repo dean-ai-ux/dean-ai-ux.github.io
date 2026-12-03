@@ -63,13 +63,43 @@ through `RENAMED` in `src/App.tsx` (`company-brain` is now `institutional-memory
 Every section, entry and the about panel has its own address, so a link opens
 exactly what was on screen:
 
-- `#writing`: a section
-- `#writing/many-heads`: an entry, by its `id` in `src/content/`
-- `#about`: the about panel
+- `/writing/`: a section
+- `/writing/many-heads/`: an entry, by its `id` in `src/content/`
+- `/about/`: the about panel
 
-The `id` is the link, so renaming one breaks links already shared. Pick a
-readable id when adding a piece. Opening, paging with the arrow keys and closing
-all update the address, and the browser tab shows the entry's title.
+The `id` is the link, so renaming one breaks links already shared; when one has
+to change, add the old id to `RENAMED` in `App.tsx`. Opening, paging with the
+arrow keys and closing all update the address, and the browser tab shows the
+entry's title. Links from before real addresses (`/#writing/many-heads`) still
+open their piece and are rewritten to the new address.
+
+### Readable without JavaScript: search engines and AI agents
+
+The app draws everything with JavaScript, and most AI crawlers do not run it.
+So `npm run build` ends with `scripts/prerender.mjs`, which writes a plain HTML
+page for every address from the same content files:
+
+- `dist/<address>/index.html`: the page's text as headings, paragraphs and
+  lists inside `#root`, which the app replaces as it loads (index.html keeps it
+  hidden meanwhile, and shows it after four seconds if the app never arrives).
+  Each also has a title, a description, the canonical address, link-preview
+  tags and structured data (Dean as a Person, each piece as an Article).
+- `sitemap.xml`, `llms.txt` (an index for AI agents) and `llms-full.txt` (all
+  the text as Markdown).
+- `404.html`, so an unknown address loads the app, which shows the landing.
+
+`robots.txt` lives in `public/`. It lets in search engines and the crawlers
+behind AI search answers, and blocks the ones that collect training data.
+
+The two Prophet case studies are Prophet's text, so their canonical address is
+Prophet's page and they are left out of the sitemap. The home page opens with
+`bio` from `profile.json`, the plain sentence an answer engine is most likely
+to quote. Keep it current.
+
+`npm run check:crawl` reads the build without JavaScript and fails on a page
+with no title, description, heading or text, a broken internal link, broken
+structured data, or a hidden draft, withheld link or email address anywhere a
+crawler can fetch. It runs in CI before every deploy.
 
 ### Checking it on a phone
 
@@ -115,7 +145,7 @@ double speed and nothing after the fade-out.
 
 The **sizzle**, the film's 39 second cut, heads its article in Writing,
 with three stills from it among the paragraphs. Its poster is the top left tile
-of the landing grid, which opens the article (`#writing/many-heads`); closing
+of the landing grid, which opens the article (`/writing/many-heads/`); closing
 the article returns to the landing. The film is only downloaded when someone
 presses play in the article. The full 93
 second film stays hosted as the Video Production Tool's evidence in Built.

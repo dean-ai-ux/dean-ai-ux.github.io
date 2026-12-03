@@ -46,6 +46,11 @@ jobs:
       # deploy: fix the copy, not the check.
       - run: npm run check:copy
 
+      # Every address readable without JavaScript, the way AI crawlers read it:
+      # titles, text, structured data, sitemap and robots.txt. Also stops the
+      # deploy on a hidden draft or withheld link in the prerendered pages.
+      - run: npm run check:crawl
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
