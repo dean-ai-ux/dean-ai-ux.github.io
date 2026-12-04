@@ -161,7 +161,7 @@ ${p(screen(sec).blurb)}
 const homeBody = () => `<section>
 <h1>Dean Dowling</h1>
 ${profile.bio.map(p).join('')}
-${p(profile.tagline)}
+${p(profile.statement)}
 <p>${a('/about/', 'More about Dean')} · <a href="${esc(LINKEDIN)}" rel="me noopener">LinkedIn</a></p>
 </section>
 ${SECTION_ORDER.map((sec) => `<section>
@@ -327,7 +327,7 @@ fs.writeFileSync(path.join(DIST, 'llms.txt'), `# Dean Dowling
 
 > ${profile.bio.join(' ')}
 
-${profile.tagline}
+${profile.statement}
 
 - [About Dean](${SITE}/about/): ${describe(about.essay[0].text)}
 - [LinkedIn](${LINKEDIN}): the way to get in touch
@@ -339,7 +339,7 @@ ${SECTIONS[sec].map((x) => `- [${x.title}${x.subtitle && sec !== 'writing' ? `, 
 `);
 
 fs.writeFileSync(path.join(DIST, 'llms-full.txt'), [
-  `# Dean Dowling\n\n${SITE}/\n\n${profile.bio.join(' ')}\n\n${profile.tagline}\n\nContact: ${LINKEDIN}`,
+  `# Dean Dowling\n\n${SITE}/\n\n${profile.bio.join(' ')}\n\n${profile.statement}\n\nContact: ${LINKEDIN}`,
   `# About\n\n${SITE}/about/\n\n${md(about.essay)}`,
   ...SECTION_ORDER.flatMap((sec) => SECTIONS[sec].map(entryMd)),
 ].join('\n\n---\n\n') + '\n');

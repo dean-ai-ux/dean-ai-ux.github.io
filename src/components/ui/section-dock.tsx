@@ -94,6 +94,18 @@ export function SectionDock({
           </button>
         ))}
 
+        {/* About was only in the phone menu and at its address, so a desktop
+            could not reach it. */}
+        {onAbout && (
+          <button
+            type="button"
+            onClick={onAbout}
+            className="t-body-sm min-h-11 min-w-11 shrink-0 whitespace-nowrap text-muted-foreground transition hover:text-foreground fine:min-h-0 fine:min-w-0"
+          >
+            About
+          </button>
+        )}
+
         <button
           type="button"
           onClick={onToggleTheme}

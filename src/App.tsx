@@ -331,8 +331,8 @@ const fromEntry = (e: Entry, lead: 'org' | 'role' = 'org'): Item => {
 const WRITING = (writing as (Item & { hidden?: boolean })[]).filter((w) => !w.hidden);
 
 /* The about panel, as one item, so it uses the same detail view every section
-   already opens. It opens on its own first paragraph — the tagline that used to
-   lead it is gone, and profile.tagline is now unused. */
+   already opens. Its first paragraph is also the statement on the home page
+   (profile.statement). */
 const ABOUT: Item = about as Item;
 
 const ITEMS: Record<string, Item[]> = {
@@ -519,7 +519,7 @@ function FeatureTile({ onOpen }: { onOpen: () => void }) {
   );
 }
 
-function Home({ setTab, onFeature }: { setTab: (t: string) => void; onFeature: () => void }) {
+function Home({ setTab, onFeature, onAbout }: { setTab: (t: string) => void; onFeature: () => void; onAbout: () => void }) {
   const by = (key: string) => {
     const i = TILES.findIndex((t) => t.key === key);
     return { tile: TILES[i], index: i };
@@ -533,6 +533,20 @@ function Home({ setTab, onFeature }: { setTab: (t: string) => void; onFeature: (
        and 380 left a phone a screen of blank white before it. pb-[280px] keeps
        the risen range (260px) clear of the last tiles. */
     <div className="min-h-[calc(100svh+120px)] px-4 pb-[280px] pt-20 sm:px-6 lg:min-h-[calc(100vh+380px)] lg:pb-28">
+      {/* Who Dean is, in his words, before any tile: the first sentence of his
+          About me. The grid of photographs said Work, Education, Built and
+          Writing and never said whose they were. One action beside it, About;
+          the walkthrough's button joins it when the walkthrough ships. */}
+      <div data-tour="home:statement" className="mb-5 flex flex-col items-start gap-3 sm:flex-row sm:items-end sm:justify-between sm:gap-8">
+        <p className="t-headline-md max-w-[60rem] text-balance text-[22px] leading-[30px] sm:text-[28px] sm:leading-9">{profile.statement}</p>
+        <button
+          type="button"
+          onClick={onAbout}
+          className="t-label inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border px-4 transition hover:bg-muted fine:min-h-0 fine:py-2"
+        >
+          About me <ArrowUpRight aria-hidden className="size-3.5" />
+        </button>
+      </div>
       {/* Sized to the screen. The reserve below is 200px rather than the 272 it
           was: that number was set when the range showed a sliver at rest, and it
           shows nothing now until you scroll, so 72px of it was held back for
@@ -541,19 +555,17 @@ function Home({ setTab, onFeature }: { setTab: (t: string) => void; onFeature: (
           The height only binds from lg. Below it the halves stack, and holding
           them to one screen would leave four tiles about 110px tall.
 
-          110px of reserve, not 200: the grid's top is fixed at 80 under a 64px
-          bar, so this lands it 30px above the fold instead of 120. The ceiling
-          moved with it — at 840 a tall screen simply re-opened the gap. */}
-      <div className="grid grid-cols-1 gap-4 lg:h-[clamp(440px,calc(100vh-110px),920px)] lg:grid-cols-2">
+          The reserve is 110px plus the statement above it (about 92px at lg),
+          so the grid still ends about 30px above the fold. The ceiling moved
+          with it: at 840 a tall screen simply re-opened the gap. */}
+      <div className="grid grid-cols-1 gap-4 lg:h-[clamp(420px,calc(100vh-202px),860px)] lg:grid-cols-2">
         {/* `auto` then `minmax(0,1fr)`, not two fr shares. An fr row is really
             minmax(auto, Nfr), and that auto floor is what let the statement grow
             its row and push the page down when the contact link was added. Here
             the statement is exactly as tall as it needs, and the photographs —
             which have no height of their own to insist on — absorb the rest. */}
         <div className="grid gap-4 lg:grid-rows-[auto_minmax(0,1fr)]">
-          {/* The statement is the way into the about panel now. The contact link
-              it used to carry has moved up beside the name in the bar, where it
-              is on every screen rather than only this one. */}
+          {/* The Many Heads article, on its film's poster. */}
           <FeatureTile onOpen={onFeature} />
           {/* Education alone across the row, now that Volunteering is gone. */}
           <LandingTile {...education} setTab={setTab} />
@@ -1545,7 +1557,7 @@ export default function App() {
           site stands on, so it must not remount as you move between screens. */}
       <RidgeFooter />
 
-      {onHome ? <Home setTab={setTab} onFeature={openFeature} /> : <SectionGrid section={tab} onOpen={openDetail} />}
+      {onHome ? <Home setTab={setTab} onFeature={openFeature} onAbout={openAbout} /> : <SectionGrid section={tab} onOpen={openDetail} />}
 
       {/* One item, so the arrow keys have nowhere to page to — which is right:
           there is one of these, and the same panel a writing piece opens. */}

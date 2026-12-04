@@ -4,22 +4,19 @@
   "subtitle": "Dean Dowling",
   "essay": [
     {
-      "text": "I’m a Senior Associate in Prophet’s Digital Discipline and a founding member of the AI Foundry, where I work across AI product development, client delivery and capability building."
+      "text": "I’m Dean, and the question I find most interesting in AI right now is what separates useful AI from merely impressive AI."
     },
     {
-      "text": "The Foundry develops applied AI systems for Prophet’s Digital and Strategy practices. Our flagship platform, MAIA, connects specialized tools, data sources and reasoning systems through a single interface. My work has included interface design, tool development and the delivery of reusable skills for client and partner workflows."
+      "text": "A general-purpose model makes it easy to generate an answer. Strategy work needs more than an answer, because clients pay for what an experienced person decides the data means."
     },
     {
-      "text": "As much as I enjoy building multi-agent tools, the part of my work I find most interesting is what separates useful AI from merely impressive AI."
+      "text": "Lately I’ve been writing about what a strategy firm should build to get there. I think it’s an engine: one layer underneath all of the firm’s AI work that holds what the firm knows and how its best people work. The models and platforms will keep changing, so that knowledge should live outside any one of them and be kept up to date. On top of the engine, each person should be able to shape the work around how they think, and what they learn should go back in for the next person."
     },
     {
-      "text": "General-purpose models make it easy to generate an answer. Professional work requires more: the right data, domain-specific tools, consistent methods, transparent reasoning and results that can be verified. The Foundry brings those elements together to create AI systems designed for real client workflows. That specialization makes the AI itself more capable, reliable and valuable for the work it is intended to perform."
+      "text": "That’s the problem I work on at Prophet, as a founding member of the AI Foundry."
     },
     {
-      "text": "It also changes what consulting can deliver. A presentation captures the best thinking available at a particular moment. AI-enabled deliverables can remain active: living artifacts, digital twins and production workbenches that clients can continue to use, test and improve."
-    },
-    {
-      "text": "Outside work, I enjoy following developments in monetary policy. I founded Davidson College’s Fed Challenge team, now a permanent economics course (ECO 386), and co-authored a paper on adapting rules-based policy to crisis intervention. On forward guidance, topical given Warsh’s communications task force, we argued that forward guidance works only when paired with explicit thresholds; without them, it can encourage complacency and weaken credibility."
+      "text": "Outside work, I enjoy following monetary policy."
     }
   ]
 }
