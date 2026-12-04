@@ -36,18 +36,18 @@
     "actions": [
       "Own internal AI product development: multi-agent, multi-interface tools and the deployment pipeline behind them.",
       "Serve as North America customer success lead for an AI partner, covering the relationship and internal enablement.",
-      "Shape the strategic approach and build the tooling for an end-to-end AI engagement with a $400B+ AUM firm.",
+      "Shaped the strategic approach and built the tooling for an AI engagement with a large asset manager.",
       "Manage four engineering interns as DTD manager, running standups and weekly demos."
     ],
     "outcomes": [
       {
-        "claim": "The methodology built for the $400B+ AUM engagement is now standard across multiple accounts.",
+        "claim": "The methodology built for that engagement is now standard across multiple accounts.",
         "evidence": [
           "aum-engagement"
         ]
       },
       {
-        "claim": "The AI partner relationship generated a seven-figure Prophet pipeline in its first year.",
+        "claim": "The AI partner relationship became a new source of pipeline for Prophet in its first year.",
         "evidence": [
           "partner-pipeline"
         ]
@@ -65,7 +65,7 @@
       {
         "id": "aum-engagement",
         "type": "doc",
-        "title": "End-to-end AI engagement, $400B+ AUM firm",
+        "title": "AI engagement, large asset manager",
         "restricted": {
           "reason": "Client confidential; the firm is deliberately unnamed."
         },
