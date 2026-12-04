@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, BookOpen, Play, X } from 'lucide-react';
+import { ArrowUpRight, BookOpen, Maximize2, Play, X } from 'lucide-react';
 import { SectionDock, type DockItem } from '@/components/ui/section-dock';
 import { RidgeFooter } from '@/components/ui/ridge-footer';
 import { SqueezeCarousel, type SqueezeSlide } from '@/components/ui/carousel-squeeze';
@@ -154,7 +154,12 @@ const ENTRY_ART: Record<string, string> = {
   'ai-personas': 'media/footwear.jpg',
   'supply-wisdom': 'media/supply-wisdom.jpg',
   'ai-and-crypto': 'media/ai-and-crypto-poster.jpg',
+  /* Its own figure, rendered from public/media/reorganize-fig-1.svg: the piece has no film. */
+  'reorganize-the-knowledge': 'media/reorganize-the-knowledge-poster.jpg',
 };
+/* Pieces whose picture is one of their own figures. Their article opens on
+   their tone, because the figure itself follows in full further down. */
+const ART_IS_A_FIGURE = new Set(['reorganize-the-knowledge']);
 
 /* Verde's six landscape tones. The foreground for each is Verde's own onFill
    pairing, already contrast-checked there (4.75:1 through 13.39:1), so the label
@@ -216,9 +221,9 @@ type Item = {
 };
 
 /** A tile's face: its photograph if it has one, otherwise its name on a tone. */
-function TileArt({ item, size = 'tile', index, label = true }:
-  { item: Item; size?: 'tile' | 'large'; index?: number; label?: boolean }) {
-  const photo = ENTRY_ART[item.id];
+function TileArt({ item, size = 'tile', index, label = true, noPhoto = false }:
+  { item: Item; size?: 'tile' | 'large'; index?: number; label?: boolean; noPhoto?: boolean }) {
+  const photo = noPhoto ? undefined : ENTRY_ART[item.id];
   if (photo) {
     return <img src={photo} alt="" className="absolute inset-0 size-full object-cover" />;
   }
@@ -996,9 +1001,9 @@ function Article({ item }: { item: Item }) {
         <FilmTile src={film.src} poster={film.poster} title={film.title} duration={film.duration} className="" />
       ) : (
         <div className="relative aspect-[21/9] w-full overflow-hidden">
-          {photo
+          {photo && !ART_IS_A_FIGURE.has(item.id)
             ? <img src={photo} alt="" className="absolute inset-0 size-full object-cover" />
-            : <TileArt item={item} size="large" label={false} />}
+            : <TileArt item={item} size="large" label={false} noPhoto />}
         </div>
       )}
       <div className="px-5 pb-12 pt-8 sm:px-12 sm:pb-16 sm:pt-12">
@@ -1046,12 +1051,27 @@ function Article({ item }: { item: Item }) {
               )}
               {section.figure && (
                 <figure className="mx-auto my-5 w-full">
-                  <img
-                    src={section.figure.src}
-                    alt={section.figure.alt}
-                    loading="lazy"
-                    className="aspect-video w-full rounded-lg border bg-[#0D0D0D] object-cover"
-                  />
+                  {/* Opens full size in a new tab. In a 358px phone column a
+                      diagram's labels are about 4px tall, and a still's chart
+                      labels are not much bigger; full size, they can be read
+                      and pinch-zoomed. */}
+                  <a
+                    href={section.figure.src}
+                    target="_blank"
+                    rel="noopener"
+                    aria-label={`Open the figure full size: ${section.figure.alt}`}
+                    className="group/fig relative block rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ring-offset-background"
+                  >
+                    <img
+                      src={section.figure.src}
+                      alt={section.figure.alt}
+                      loading="lazy"
+                      className="aspect-video w-full rounded-lg border bg-[#0D0D0D] object-cover"
+                    />
+                    <span aria-hidden className="absolute bottom-2 right-2 flex size-8 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur transition group-hover/fig:bg-black/75">
+                      <Maximize2 className="size-4" />
+                    </span>
+                  </a>
                   {section.figure.caption && (
                     <figcaption className="t-body-sm mt-3 text-muted-foreground">{section.figure.caption}</figcaption>
                   )}

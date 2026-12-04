@@ -204,7 +204,7 @@
         "text": "Some context never moves up. Personal notes stay private. Client material stays inside its engagement. What moves up is what the firm learned, with the client’s data taken out."
       },
       {
-        "text": "Software can now grow a new interface for each person, each one running on the same engine of the firm’s knowledge. The company brain is that engine. Second brains feed it. They also let each person shape the work to how they think, and that creativity inside the firm is what leads to innovation.",
+        "text": "Software can now grow a new interface for each person, each one running on the same engine of the firm’s knowledge. The company brain is what that engine knows. Second brains feed it. They also let each person shape the work to how they think, and that creativity inside the firm is what leads to innovation.",
         "figure": {
           "src": "media/memory-fig-2-v4.jpg",
           "alt": "Hub and spoke: the company brain, a ring holding the firm’s connections, with six second brains around it on spokes, passing information both ways: dots travel up each spoke into the hub and back out.",
@@ -250,6 +250,83 @@
       },
       {
         "text": "Every firm has access to the same models. What sets one apart is the brain behind them, and whether everyone’s work makes that brain smarter."
+      }
+    ]
+  },
+  {
+    "id": "reorganize-the-knowledge",
+    "title": "Reorganize the Knowledge, Not the Work",
+    "subtitle": "Article",
+    "summary": "What Anthropic’s study of its enterprise customers says about top-down and bottom-up AI adoption, and what I think a strategy firm should take from it.",
+    "href": "https://www.anthropic.com/research/working-with-ai",
+    "hrefLabel": "Read Anthropic’s study",
+    "meta": [
+      {
+        "label": "Author",
+        "value": "Dean Dowling"
+      },
+      {
+        "label": "Date",
+        "value": "December 2026"
+      },
+      {
+        "label": "Kind",
+        "value": "Article"
+      }
+    ],
+    "essay": [
+      {
+        "text": "Recently, Anthropic published a study of how its own enterprise customers are using AI."
+      },
+      {
+        "text": "It reads as an alarm, and it comes from the company that makes Claude. AI is delivering less than expected. Individual uses of AI mostly added value, but the gains often didn’t add up for the business. Anthropic warned that when one part of a business speeds up and the rest doesn’t, AI tools “deliver far less than model evaluations and capabilities would imply.” The companies that got the most had to reorganize around AI, and the study describes only some of them trying, and those as “experimenting.” In effect, Anthropic is telling its own customers that buying the tools is not enough. A seller rarely says that about the kind of product it sells."
+      },
+      {
+        "text": "In the interviews, power users are described lobbing “Claude grenades” at their colleagues, while skeptics answer, “Guys, I’m not reading your AI email.” Few of the companies blamed their customers or regulation. Most of the friction came from within. The tools can churn out content. Whether that content is useful is a different question."
+      },
+      {
+        "text": "The study finds limits in both of the usual ways to adopt AI. Top-down, leaders pick a workflow and roll out a system built for it. One law firm built an agent to check new clients for conflicts of interest. It left the conflict staff with harder work than they had before, they pushed back and the firm shelved it. Bottom-up, the company hands out the tools and waits, and the impact comes out uneven. A few power users build a great deal, their enthusiasm doesn’t reach their peers and what they build tends to solve a single task. An accountant built a prototype for an audit that used to take 80 hours, and months later it was “still not in active use.” The head of AI at one investment firm, looking at projects like these, put the problem this way: “Not ‘Claude, write the email,’ but, ‘Why are you even getting the email?’”"
+      },
+      {
+        "text": "I read those two limits as halves of one problem."
+      },
+      {
+        "text": "Top-down, people get a tool with little reason to want to use it. Bottom-up, what they invent rarely becomes the standard.",
+        "pull": true
+      },
+      {
+        "text": "Top-down reaches everyone, and bottom-up comes from the people doing the work. A firm needs both. The alternative Anthropic researchers describe is a third strategy, reorganizing. It has three parts: broadening roles so one person owns a whole piece of work, shifting employees toward the work AI can’t do yet and building shared infrastructure that everyone can use. I don’t think a strategy firm should go that far. Its business is human judgment."
+      },
+      {
+        "text": "The part a strategy firm does need is the shared infrastructure: one system with the reach of top-down and the invention of bottom-up. I’ve seen a version of both limits while helping build one. For one, people build. They fill an agent library with tools made for their own work. However, those agents rarely become how most of the firm works. For another, each agent is its own tool, so switching between them loses the context of the work."
+      },
+      {
+        "text": "Rather than a platform with a set of separate tools, I think a strategy firm needs an engine: a single layer underneath all the AI work done at the firm. It can connect to any platform, and it has two parts. A company brain holds the firm’s knowledge, kept up to date. The second part is muscle memory: the methods its best people follow without stopping to think, written as skills that an AI can follow. Each person then builds a personal engine on the company engine, with the same two parts of their own: a second brain for what they know, and the processes they’ve built for themselves. The interface on top can change with the person and the work.",
+        "figure": {
+          "src": "media/reorganize-fig-1.svg",
+          "alt": "The firm’s engine provides a company brain and company muscle memory. Each person builds a personal engine from it, with a second brain and their own processes. What they learn and build goes back to the firm. The work runs on any platform and takes any form.",
+          "caption": "Top-down provides the base. Bottom-up makes it personal and improves the base."
+        },
+        "link": {
+          "phrase": "a single layer underneath all the AI work done at the firm",
+          "to": "many-heads"
+        }
+      },
+      {
+        "text": "This is meant to answer both limits. The firm still sets the standard, because the methods and the knowledge come from its engine. Each person then builds their own way of working from it, so the tool is partly theirs. That gives people a reason to buy in."
+      },
+      {
+        "text": "What they build can also become the standard. Take a consultant who works out a better way to size a market. Today that method would live in her own files, or at best in a standalone agent. Within the engine, it is reviewed, refined and becomes the firm’s method for the next consultant."
+      },
+      {
+        "text": "Knowledge management programs have promised this before. They asked busy people to stop and write down what they knew, and most never did. Now an AI that works beside a person can record the method as the work happens, and that is how work starts to compound. Every AI tool has to be part of a strategy to improve how the firm operates. Otherwise each one becomes its own standalone tool. Kept in one shared space, what people learn becomes institutional memory, carried from one person and one project to the next.",
+        "link": {
+          "phrase": "institutional memory",
+          "to": "institutional-memory"
+        }
+      },
+      {
+        "text": "The study says the companies that reorganized “addressed the challenges associated with both top-down and bottom-up approaches.” Those companies reorganized their roles and workflows. A firm whose business is judgment needs to reorganize something else around AI: its knowledge management and retrieval. The firm provides the base. Its people make it their own, and that is how it can get better over time."
       }
     ]
   },
