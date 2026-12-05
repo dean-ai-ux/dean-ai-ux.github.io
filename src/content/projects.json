@@ -44,7 +44,7 @@
       "Typography"
     ],
     "icon": {
-      "file": "assets/icon-vista-design-system.jpg",
+      "file": "assets/icon-vista-design-system-v5.jpg",
       "alt": "The Vista specimen page, showing the color tokens from ink and bone to the haze and ember accents."
     }
   },
@@ -82,10 +82,10 @@
         "id": "many-heads-film",
         "type": "video",
         "title": "Watch Vista: Many Heads",
-        "url": "assets/many-heads-v4.mp4",
+        "url": "assets/many-heads-v5.mp4",
         "note": "Made with the tool. Plays here.",
         "label": "Watch the film · 1:33",
-        "poster": "assets/many-heads-v4-poster.jpg",
+        "poster": "assets/many-heads-v5-poster.jpg",
         "duration": "1:33"
       },
       {
