@@ -5,13 +5,11 @@
     "role": "Design system",
     "start": "2026-10",
     "end": null,
-    "summary": "Verde Vista's own design system, taken from verdevista.net and written down so films, pages and tools can share one look: ink and bone, Lato Light, spaced capitals and hairlines.",
-    "context": "verdevista.net had a clear look but no system behind it: the values lived in one stylesheet and the decisions in nobody's notes. A film or a tool that wanted to match the site had to guess. Vista writes the site down as tokens, and where the site is silent (a film needs accents, chapter fields and motion the site never uses) it derives the value from the site and records how.",
+    "summary": "The design system behind my films: ink and bone, Lato Light, spaced capitals and hairlines, written down as tokens so every film shares one look.",
     "actions": [
-      "Took every core value from the published site: its stylesheet, its four pages and its splash image.",
       "Made one file the source of truth. tokens.json generates the CSS and the video kit's tokens, so the site, the films and the tools cannot drift apart.",
-      "Set a floor for text at 60% bone. The site sets some labels at 50%, which measures 4.42:1 on ink, just under AA, so Vista keeps 50% out of the system.",
-      "Derived two accents, a cool haze and a warm ember, from the smoke in the splash image, so they belong to the same light as everything else.",
+      "Set a floor for text at 60% bone. At 50%, text measures 4.42:1 on ink, just under AA.",
+      "Added two accents, a cool haze and a warm ember.",
       "Shipped Lato Light and Regular in the repo under the SIL Open Font License, declared under a name of its own so a renderer uses the files beside the page instead of downloading a copy."
     ],
     "outcomes": [
@@ -20,7 +18,7 @@
         "evidence": []
       },
       {
-        "claim": "The Many Heads films on this site, the sizzle on the landing page and the full film, are built on it.",
+        "claim": "The Many Heads films on this site, the sizzle at the head of the article and the full film, are built on it.",
         "evidence": [
           "many-heads-film-ds"
         ]
