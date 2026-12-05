@@ -30,13 +30,13 @@
     ],
     "essay": [
       {
-        "text": "In 1999, Harvard Business Review asked consulting firms a simple question: what’s your strategy for managing knowledge? Strategy firms answered with their people. Knowledge lived in partners’ judgment and moved through conversation. Today, the same firms answer with their AI, and every launch promises the methodology, codified and on demand. What is missing from that answer is the thing clients actually pay for: how their people think."
+        "text": "In 1999, Harvard Business Review asked consulting firms a simple question: what’s your strategy for managing knowledge? Strategy firms answered with their people. Knowledge lived in partners’ judgment and moved through conversation. Today, the same firms answer with their AI, and every launch promises the methodology, codified and on demand. What is missing from that answer is the thing clients actually pay for: how the firm’s people think."
       },
       {
         "text": "The software built to deliver that methodology comes in two shapes."
       },
       {
-        "text": "The first gives the software a fixed head: a branded dashboard or a bespoke client tool with one polished interface. It demos well, and it gets one thing right: it keeps people on the methodology. But it does that by sending everyone down the same path, every time. Strategists don’t all work the same way, and what the work needs keeps changing. The same project can call for a diagram one week, a spreadsheet the next and a write-up after that. A tool holding the firm’s information should let people organize their thinking in whatever form the moment needs. A fixed head offers one."
+        "text": "The first gives the software a fixed head: a branded dashboard or a bespoke client tool with one polished interface. It demos well, and it gets one thing right: it keeps people on the methodology. However, it does that by sending everyone down the same path, every time. Strategists don’t all work the same way, and what the work needs keeps changing. The same project can call for a diagram one week, a spreadsheet the next and a write-up after that. A tool holding the firm’s information should let people organize their thinking in whatever form the moment needs. A fixed head offers one."
       },
       {
         "text": "The second shape cuts the head off entirely. It wraps the firm’s knowledge in a connector and puts it behind a chat window. This is the “headless” future many expect to replace SaaS: no interface, only a prompt. It is flexible, cheap and technically impressive. Then a strategist opens it, stares at the blinking cursor and has no idea what to ask. A blank box isn’t an interface."
@@ -90,7 +90,8 @@
         "text": "A partner preparing for a client’s board meeting doesn’t search a library. She works on a canvas already assembled from the firm’s record of past engagements, the client’s data, current market evidence, the firm’s frameworks and its standards for presenting to a board. She builds her argument there. The codified part does the assembling. The judgment about what the board should hear stays with her. The firm still leans on its people, as Hansen advised. Its codified knowledge now reaches into the analysis and the presentation, and it finally bends to how its people think."
       },
       {
-        "text": "Through MAIA’s development, I’ve learned that an AI platform is an exercise in translation: between what the technology can do and what a team actually needs. A head is that translation, made for one person at one moment."
+        "text": "Through MAIA’s development, I’ve learned that an AI platform is an exercise in translation: between what the technology can do and what a team actually needs. A head is that translation, made for one person at one moment.",
+        "link": { "phrase": "MAIA", "to": "maia" }
       },
       {
         "text": "The obvious objection is that generated interfaces will scatter the work. If everyone sees something different, what keeps the methodology intact? The answer is where the guardrails live. In a fixed head, they live in the screen, so following the method means following the path. In many-headed software, they live in the engine, with the frameworks and the quality bar. The method holds whatever the screen looks like, and the interface can be as flexible as the work requires. That flexibility is what makes creativity possible."
@@ -452,7 +453,7 @@
         "value": "Published by Prophet"
       }
     ],
-    "summary": "Turning tariff turbulence into opportunity with AI personas and rapid creative testing",
+    "summary": "How Prophet paired AI digital twins with rapid creative testing to help a heritage footwear brand win new customers as tariffs pushed prices up.",
     "essay": [
       {
         "heading": "Challenge",
@@ -485,6 +486,7 @@
     "verbatim": true,
     "title": "Driving TPRM revenue by decoding a niche audience at speed",
     "subtitle": "Case study · Prophet",
+    "summary": "How Prophet used about 20,000 simulated survey respondents to understand hard-to-reach risk buyers and give Supply Wisdom one message for marketing, sales and product.",
     "href": "https://prophet.com/case-studies/supply-wisdom/",
     "meta": [
       {

@@ -3,7 +3,6 @@ import { motion } from 'framer-motion';
 import { ArrowUpRight, BookOpen, Maximize2, Play, X } from 'lucide-react';
 import { SectionDock, type DockItem } from '@/components/ui/section-dock';
 import { RidgeFooter } from '@/components/ui/ridge-footer';
-import { SqueezeCarousel, type SqueezeSlide } from '@/components/ui/carousel-squeeze';
 import { WorkTrack } from '@/components/ui/work-track';
 import { Intro } from '@/components/ui/intro';
 import { APP_PHOTOS, APP_FIGURES } from '@/generated/app-icons';
@@ -722,53 +721,37 @@ function SectionGrid({ section, onOpen }: { section: string; onOpen: (i: number)
             {/* Two renderings, swapped on lg with display:none so only one is in
                 the tab order and the accessibility tree at a time.
 
-                The squeeze needs room it does not have on a phone: the four
-                columns share `100cqi - (16/9)h - 96px`, which at a 468px
-                container leaves them about 32 / 16 / 8 wide and stops being a
-                carousel at all. Below lg the pieces fall back to the same entry
-                tiles every other section shows at that width — and no layout
-                table is needed for it, because every span in SECTION_LAYOUT is
-                lg:-prefixed and GRID is one column until then. */}
-            <div className="hidden lg:block">
-              <SqueezeCarousel
-                slides={items.map((item, i): SqueezeSlide => {
-                  const photo = ENTRY_ART[item.id];
-                  const tone = toneOf(item.id);
-                  return {
-                    id: item.id,
-                    title: item.title,
-                    description: item.subtitle,
-                    image: photo,
-                    imageAlt: '',
-                    /* The four drafts have no photograph, so they take the tone
-                       they already wear as typographic tiles — the same seed, so
-                       a piece keeps one colour wherever it appears. */
-                    background: photo ? undefined : `var(--verde-viz-${tone})`,
-                    /* On the panel, bottom left — photographs included. The
-                       open panel names itself rather than depending on a line
-                       of copy below it that can sit under the fold. */
-                    overlay: <span className="t-title-lg text-white">{item.title}</span>,
-                    /* Into the article every time. A published original is the
-                       first thing in it, so a piece with a link loses nothing. */
-                    action: 'Read',
-                    onAction: () => onOpen(i),
-                  };
-                })}
-                height="clamp(240px, 33cqi, 520px)"
-                radius={12}
-                /* Clicking the open panel opens the article. It used to go
-                   straight out to a published original, when the panel had
-                   nothing but a title and a link; every piece now opens its own
-                   article, with the original linked at its head. */
-                onOpen={onOpen}
-                /* No arrow row. A slat is the control — click one and it opens —
-                   and the arrow keys still step both ways from the open panel.
-                   Worth knowing: without the arrows a pointer can only go
-                   forward, which is fine because the strip loops. */
-                controls={false}
-                label="Writing"
-              />
-            </div>
+                From lg, a list (Option A in the December 2026 plan). The squeeze
+                carousel it replaces showed one piece and four cropped slivers
+                with no readable title. Here every piece has a row: its picture,
+                its kind, its title and its summary, which is what tells a
+                stranger which piece to open. The whole row opens the article.
+                Below lg the pieces stay the entry tiles every other section
+                shows at that width. */}
+            <ul className="hidden border-t lg:block" aria-label="Writing">
+              {items.map((item, i) => (
+                <li key={item.id} className="border-b">
+                  <motion.button
+                    type="button"
+                    onClick={() => onOpen(i)}
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ type: 'spring', stiffness: 380, damping: 30, delay: 0.04 + i * 0.04 }}
+                    className="group grid w-full grid-cols-[260px_minmax(0,1fr)_auto] items-center gap-7 px-1 py-5 text-left outline-none ring-offset-background focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                  >
+                    <span className="relative block aspect-video overflow-hidden rounded-lg border bg-[#0D0D0D]">
+                      <TileArt item={item} label={false} />
+                    </span>
+                    <span className="min-w-0">
+                      <span className="t-body-sm block text-muted-foreground">{item.subtitle}</span>
+                      <span className="mt-1 block text-balance text-[24px] font-medium leading-[30px] tracking-[-0.2px] group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">{item.title}</span>
+                      {item.summary && <span className="t-body-md mt-2 block max-w-[46rem] text-muted-foreground">{item.summary}</span>}
+                    </span>
+                    <span aria-hidden className="t-label rounded-lg bg-primary px-3.5 py-2 text-primary-foreground transition group-hover:opacity-85">Read</span>
+                  </motion.button>
+                </li>
+              ))}
+            </ul>
 
             <div className={`${GRID} lg:hidden`}>
               {items.map((item, i) => (

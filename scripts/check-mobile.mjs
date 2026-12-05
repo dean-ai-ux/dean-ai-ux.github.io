@@ -197,7 +197,7 @@ try {
 
   /* links: opening writes the address */
   await p.goto(at('writing')); await settle(p);
-  await p.locator('main button, section button').filter({ hasText: 'Software Isn' }).first().tap(); await settle(p);
+  await p.locator('main button:visible, section button:visible').filter({ hasText: 'Software Isn' }).first().tap(); await settle(p);
   const opened = await p.evaluate(() => location.pathname);
   if (opened !== '/writing/many-heads/') fail('links', `opening Many Heads wrote ${opened}`);
 
