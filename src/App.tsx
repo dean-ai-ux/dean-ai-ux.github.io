@@ -137,12 +137,8 @@ const TILES: Tile[] = [
    - davidson-fed-challenge is cropped to the tile's 2.7:1 rather than left
      square: the original is a portrait phone photo, and a centred cover crop
      starts below the heads.
-   - reorganize-the-knowledge is its own figure, rendered from
-     public/media/reorganize-fig-1.svg: the piece has no film. */
+   - A piece with a film uses the film's poster, the frame its article opens on. */
 const ENTRY_ART: Record<string, string> = entryArt;
-/* Pieces whose picture is one of their own figures. Their article opens on
-   their tone, because the figure itself follows in full further down. */
-const ART_IS_A_FIGURE = new Set(['reorganize-the-knowledge']);
 
 /* Verde's six landscape tones. The foreground for each is Verde's own onFill
    pairing, already contrast-checked there (4.75:1 through 13.39:1), so the label
@@ -206,9 +202,9 @@ type Item = {
 };
 
 /** A tile's face: its photograph if it has one, otherwise its name on a tone. */
-function TileArt({ item, size = 'tile', index, label = true, noPhoto = false }:
-  { item: Item; size?: 'tile' | 'large'; index?: number; label?: boolean; noPhoto?: boolean }) {
-  const photo = noPhoto ? undefined : ENTRY_ART[item.id];
+function TileArt({ item, size = 'tile', index, label = true }:
+  { item: Item; size?: 'tile' | 'large'; index?: number; label?: boolean }) {
+  const photo = ENTRY_ART[item.id];
   if (photo) {
     /* Lazy: a strip of cards that scrolls sideways fetches the ones off to the
        right only as they come near, which is most of Work's first load. */
@@ -439,8 +435,8 @@ function LandingTile({
  * because the click is a user gesture the browser lets it play with sound.
  */
 function FilmTile({
-  src = 'media/many-heads-sizzle-v4.mp4',
-  poster = 'media/many-heads-sizzle-v4-poster.jpg',
+  src = 'media/many-heads-sizzle-v6.mp4',
+  poster = 'media/many-heads-sizzle-v6-poster.jpg',
   title = "Software isn't losing its head, the sizzle",
   duration = '0:39',
   className = 'rounded-2xl max-h-[75svh] lg:max-h-none',
@@ -973,9 +969,9 @@ function Article({ item }: { item: Item }) {
         <FilmTile src={film.src} poster={film.poster} title={film.title} duration={film.duration} className="" />
       ) : (
         <div className="relative aspect-[21/9] w-full overflow-hidden">
-          {photo && !ART_IS_A_FIGURE.has(item.id)
+          {photo
             ? <img src={photo} alt="" className="absolute inset-0 size-full object-cover" />
-            : <TileArt item={item} size="large" label={false} noPhoto />}
+            : <TileArt item={item} size="large" label={false} />}
         </div>
       )}
       <div className="px-5 pb-12 pt-8 sm:px-12 sm:pb-16 sm:pt-12">

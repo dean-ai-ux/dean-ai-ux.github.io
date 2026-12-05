@@ -5,8 +5,8 @@
     "subtitle": "Article · with film",
     "summary": "Why AI finally lets strategy firms codify the method and keep the thinking personal.",
     "film": {
-      "src": "media/many-heads-sizzle-v4.mp4",
-      "poster": "media/many-heads-sizzle-v4-poster.jpg",
+      "src": "media/many-heads-sizzle-v6.mp4",
+      "poster": "media/many-heads-sizzle-v6-poster.jpg",
       "title": "Vista: Many Heads, the sizzle",
       "duration": "0:39"
     },
@@ -56,7 +56,7 @@
       {
         "text": "Strategy isn’t retrieval. Nobody walks into a growth problem knowing the answer and needing a faster way to type it. You find the answer by working through it: framing the question, weighing the trade-offs and making the call. Clients don’t pay for the data. They pay for what an experienced person decides it means.",
         "figure": {
-          "src": "media/sizzle-v4-fig-1.jpg",
+          "src": "media/sizzle-v6-fig-1.jpg",
           "alt": "Three hairline diagrams: points gathered inside a frame, a balance weighing two options and many lines converging on one point.",
           "caption": "Strategy isn’t retrieval: frame the question, weigh the trade-offs, make the call."
         }
@@ -74,7 +74,7 @@
       {
         "text": "Many-headed software keeps a single engine underneath, built on the firm’s institutional memory: its data, frameworks, quality bar and point of view. On top, it grows a new head for each person and each moment. The form follows the thinking. Every option stays open until the strategist decides what the work needs, and the head takes shape around that decision.",
         "figure": {
-          "src": "media/sizzle-v4-fig-2.jpg",
+          "src": "media/sizzle-v6-fig-2.jpg",
           "alt": "One engine at the center, labeled frameworks, quality bar and point of view, with windows growing from it on drawn lines.",
           "caption": "Codify the engine. Keep the head personal. One engine, a new head for every person and every moment."
         },
@@ -101,7 +101,7 @@
       },
       {
         "figure": {
-          "src": "media/sizzle-v4-fig-3.jpg",
+          "src": "media/sizzle-v6-fig-3.jpg",
           "alt": "Two curves over time: tools rise and then fall away, while methodology keeps climbing.",
           "caption": "Tools expire. Methodology compounds. An illustration, not data."
         }
@@ -257,10 +257,16 @@
   {
     "id": "reorganize-the-knowledge",
     "title": "Reorganize the Knowledge, Not the Work",
-    "subtitle": "Article",
+    "subtitle": "Article · with film",
     "summary": "What Anthropic’s study of its enterprise customers says about top-down and bottom-up AI adoption, and what I think a strategy firm should take from it.",
     "href": "https://www.anthropic.com/research/working-with-ai",
     "hrefLabel": "Read Anthropic’s study",
+    "film": {
+      "src": "media/reorganize-the-knowledge-sizzle-v1.mp4",
+      "poster": "media/reorganize-the-knowledge-v1-poster.jpg",
+      "title": "Reorganize the Knowledge, the sizzle",
+      "duration": "0:51"
+    },
     "meta": [
       {
         "label": "Author",
@@ -273,6 +279,10 @@
       {
         "label": "Kind",
         "value": "Article"
+      },
+      {
+        "label": "Film",
+        "value": "Reorganize the Knowledge, the sizzle, 0:51"
       }
     ],
     "essay": [
@@ -296,7 +306,12 @@
         "pull": true
       },
       {
-        "text": "Top-down reaches everyone, and bottom-up comes from the people doing the work. A firm needs both. The alternative Anthropic researchers describe is a third strategy, reorganizing. It has three parts: broadening roles so one person owns a whole piece of work, shifting employees toward the work AI can’t do yet and building shared infrastructure that everyone can use. I don’t think a strategy firm should go that far. Its business is human judgment."
+        "text": "Top-down reaches everyone, and bottom-up comes from the people doing the work. A firm needs both. The alternative Anthropic researchers describe is a third strategy, reorganizing. It has three parts: broadening roles so one person owns a whole piece of work, shifting employees toward the work AI can’t do yet and building shared infrastructure that everyone can use. I don’t think a strategy firm should go that far. Its business is human judgment.",
+        "figure": {
+          "src": "media/reorganize-v1-fig-1.jpg",
+          "alt": "From the film: two arcs, top-down and bottom-up, close into one ring labeled reach and invention.",
+          "caption": "Two halves of one problem. A firm needs both."
+        }
       },
       {
         "text": "The part a strategy firm does need is the shared infrastructure: one system with the reach of top-down and the invention of bottom-up. I’ve seen a version of both limits while helping build one. For one, people build. They fill an agent library with tools made for their own work. However, those agents rarely become how most of the firm works. For another, each agent is its own tool, so switching between them loses the context of the work."
@@ -317,7 +332,12 @@
         "text": "This is meant to answer both limits. The firm still sets the standard, because the methods and the knowledge come from its engine. Each person then builds their own way of working from it, so the tool is partly theirs. That gives people a reason to buy in."
       },
       {
-        "text": "What they build can also become the standard. Take a consultant who works out a better way to size a market. Today that method would live in her own files, or at best in a standalone agent. Within the engine, it is reviewed, refined and becomes the firm’s method for the next consultant."
+        "text": "What they build can also become the standard. Take a consultant who works out a better way to size a market. Today that method would live in her own files, or at best in a standalone agent. Within the engine, it is reviewed, refined and becomes the firm’s method for the next consultant.",
+        "figure": {
+          "src": "media/reorganize-v1-fig-2.jpg",
+          "alt": "From the film: one person’s better way goes down into the firm’s engine and back out to everyone, who each take it up.",
+          "caption": "One person finds a better way. It becomes the firm’s method."
+        }
       },
       {
         "text": "Knowledge management programs have promised this before. They asked busy people to stop and write down what they knew, and most never did. Now an AI that works beside a person can record the method as the work happens, and that is how work starts to compound. Every AI tool has to be part of a strategy to improve how the firm operates. Otherwise each one becomes its own standalone tool. Kept in one shared space, what people learn becomes institutional memory, carried from one person and one project to the next.",
