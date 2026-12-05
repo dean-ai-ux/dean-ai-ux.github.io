@@ -14,6 +14,7 @@ import education from '@/content/education.json';
 import projects from '@/content/projects.json';
 import writing from '@/content/writing.json';
 import about from '@/content/about.json';
+import entryArt from '@/content/entry-art.json';
 
 type Entry = {
   id: string; org: string; role: string; location?: string;
@@ -126,36 +127,16 @@ const TILES: Tile[] = [
  * Everything absent from this table renders typographically, which is 18 of 27
  * tiles. That is the design, not a gap to hide.
  */
-const ENTRY_ART: Record<string, string> = {
-  about: 'media/portrait.jpg',
-  /* Five bands of one office, one per Prophet role — see
-     scripts/gen-work-crops.mjs for why these are files and not object-position. */
-  'prophet-senior-associate': 'media/work-1.jpg',
-  'prophet-ai-foundry': 'media/work-2.jpg',
-  'prophet-digital-transformation': 'media/work-3.jpg',
-  'prophet-ai-strategy-intern': 'media/work-4.jpg',
-  'prophet-associate-intern': 'media/work-5.jpg',
-  madrideasy: 'media/work-madrideasy.jpg',
-  'breakthrough-2020': 'media/breakthrough.jpeg',
-  'breakthrough-2019': 'media/breakthrough-austin.jpg',
-  'davidson-college': 'media/davidson-campus.jpg',
-  /* Cropped to the tile's 2.7:1 rather than left square: the original is a
-     portrait phone photo, and a centred cover crop starts below the heads. */
-  'davidson-fed-challenge': 'media/fed-challenge.jpg',
-  'davidson-spanish-ta': 'media/spanish-ta.jpg',
-  'vista-design-system': 'media/icon-vista-design-system.jpg',
-  'vista-video-toolkit': 'media/icon-vista-video-toolkit.jpg',
-  'fed-chair-for-a-year': 'media/icon-fed-chair-for-a-year.jpg',
-  maia: 'media/maia.jpg',
-  'many-heads': 'media/many-heads-sizzle-v4-poster.jpg',
-  'institutional-memory': 'media/institutional-memory-poster.jpg',
-  'rules-in-a-crisis': 'media/rules-in-a-crisis-poster.jpg',
-  'ai-personas': 'media/footwear.jpg',
-  'supply-wisdom': 'media/supply-wisdom.jpg',
-  'ai-and-crypto': 'media/ai-and-crypto-poster.jpg',
-  /* Its own figure, rendered from public/media/reorganize-fig-1.svg: the piece has no film. */
-  'reorganize-the-knowledge': 'media/reorganize-the-knowledge-poster.jpg',
-};
+/* Each entry's picture, by id. In src/content so prerender.mjs can give each
+   page its own share preview from the same map. Notes on particular pictures:
+   - The five Prophet roles are five rooms of one office; see
+     scripts/gen-work-crops.mjs for why they are files and not object-position.
+   - davidson-fed-challenge is cropped to the tile's 2.7:1 rather than left
+     square: the original is a portrait phone photo, and a centred cover crop
+     starts below the heads.
+   - reorganize-the-knowledge is its own figure, rendered from
+     public/media/reorganize-fig-1.svg: the piece has no film. */
+const ENTRY_ART: Record<string, string> = entryArt;
 /* Pieces whose picture is one of their own figures. Their article opens on
    their tone, because the figure itself follows in full further down. */
 const ART_IS_A_FIGURE = new Set(['reorganize-the-knowledge']);

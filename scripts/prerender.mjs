@@ -37,7 +37,13 @@ const profile = content('profile');
 const about = content('about');
 const screens = content('screens');
 const LINKEDIN = profile.contact.links[0].url;
-const DEFAULT_IMAGE = 'media/many-heads-sizzle-v4-poster.jpg';
+const entryArt = content('entry-art');
+/* Share previews (scripts/gen-share-images.mjs draws the cards, 1200 by 630):
+   Dean's card for the home page and About, a card per section, and for a piece
+   its film poster or its own picture, else its section's card. */
+const DEAN_CARD = 'media/share/dean.jpg';
+const sectionCard = (sec) => `media/share/${sec}.jpg`;
+const CARD_SIZE = { width: 1200, height: 630 };
 
 /* ── the items, built the way App.tsx builds them ─────────────── */
 
@@ -206,19 +212,19 @@ const describe = (t) => {
 
 const pages = [];
 pages.push({
-  path: '/', title: 'Dean Dowling', description: describe(profile.bio[0]), type: 'profile',
+  path: '/', title: 'Dean Dowling', description: describe(profile.statement), type: 'profile', image: DEAN_CARD,
   body: homeBody(),
   ld: [{ '@type': 'ProfilePage', url: `${SITE}/`, mainEntity: person }],
 });
 pages.push({
-  path: '/about/', title: 'About · Dean Dowling', description: describe(about.essay[0].text), type: 'profile',
+  path: '/about/', title: 'About · Dean Dowling', description: describe(about.essay[0].text), type: 'profile', image: DEAN_CARD,
   body: aboutBody(),
   ld: [{ '@type': 'ProfilePage', url: `${SITE}/about/`, mainEntity: person }],
 });
 for (const sec of SECTION_ORDER) {
   const s = screen(sec);
   pages.push({
-    path: pathOf(sec), title: `${s.title} · Dean Dowling`, description: describe(s.blurb), type: 'website',
+    path: pathOf(sec), title: `${s.title} · Dean Dowling`, description: describe(s.blurb), type: 'website', image: sectionCard(sec),
     body: sectionBody(sec),
     ld: [crumbs([['Dean Dowling', `${SITE}/`], [s.title, `${SITE}${pathOf(sec)}`]])],
   });
@@ -229,7 +235,7 @@ for (const sec of SECTION_ORDER) {
       path: pathOf(sec, x.id), title: `${x.title} · Dean Dowling`,
       description: describe(firstText ?? [x.subtitle, x.dates].filter(Boolean).join(', ')),
       type: sec === 'writing' ? 'article' : 'website',
-      image: x.film?.poster ?? x.essay?.find((b) => b.figure)?.figure.src,
+      image: x.film?.poster ?? entryArt[x.id] ?? sectionCard(sec),
       body: entryBody(x),
       ld: [crumbs([['Dean Dowling', `${SITE}/`], [s.title, `${SITE}${pathOf(sec)}`], [x.title, url]])],
     };
@@ -261,7 +267,8 @@ if (!template.includes('<div id="root"></div>') || !template.includes('<title>De
 
 const head = (pg) => {
   const canonical = pg.canonical ?? `${SITE}${pg.path}`;
-  const image = abs(pg.image ?? DEFAULT_IMAGE);
+  const image = abs(pg.image ?? DEAN_CARD);
+  const card = /^media\/share\//.test(pg.image ?? DEAN_CARD);
   const ld = { '@context': 'https://schema.org', '@graph': pg.ld };
   return [
     `<meta name="description" content="${esc(pg.description)}" />`,
@@ -272,6 +279,8 @@ const head = (pg) => {
     `<meta property="og:description" content="${esc(pg.description)}" />`,
     `<meta property="og:url" content="${esc(`${SITE}${pg.path}`)}" />`,
     `<meta property="og:image" content="${esc(image)}" />`,
+    ...(card ? [`<meta property="og:image:width" content="${CARD_SIZE.width}" />`, `<meta property="og:image:height" content="${CARD_SIZE.height}" />`] : []),
+    `<meta property="og:image:alt" content="${esc(pg.title)}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     /* JSON inside a script: only "</" can end it early, so that is escaped. */
     `<script type="application/ld+json">${JSON.stringify(ld).replace(/<\//g, '<\\/')}</script>`,
