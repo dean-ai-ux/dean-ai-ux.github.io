@@ -15,6 +15,7 @@ import projects from '@/content/projects.json';
 import writing from '@/content/writing.json';
 import about from '@/content/about.json';
 import entryArt from '@/content/entry-art.json';
+import redirects from '@/content/redirects.json';
 
 type Entry = {
   id: string; org: string; role: string; location?: string;
@@ -24,6 +25,8 @@ type Entry = {
   evidence?: { id: string; type?: string; title: string; url?: string; note?: string; restricted?: { reason?: string }; label?: string; poster?: string; duration?: string }[];
   skills?: string[]; placeholder?: boolean;
   icon?: { file: string; alt?: string };
+  /** Roles held at one employer, shown as one entry with a section per role. */
+  roles?: Entry[];
 };
 
 /* The order the sections read in the bar. Deliberately not TILES order: that
@@ -198,6 +201,8 @@ type Item = {
   film?: { src: string; poster: string; title: string; duration: string };
   /** What the link at the top of an article says. Defaults from the address. */
   hrefLabel?: string;
+  /** The roles inside a folded entry (Prophet), newest first. */
+  roles?: Item[];
 };
 
 /** A tile's face: its photograph if it has one, otherwise its name on a tone. */
@@ -205,7 +210,9 @@ function TileArt({ item, size = 'tile', index, label = true, noPhoto = false }:
   { item: Item; size?: 'tile' | 'large'; index?: number; label?: boolean; noPhoto?: boolean }) {
   const photo = noPhoto ? undefined : ENTRY_ART[item.id];
   if (photo) {
-    return <img src={photo} alt="" className="absolute inset-0 size-full object-cover" />;
+    /* Lazy: a strip of cards that scrolls sideways fetches the ones off to the
+       right only as they come near, which is most of Work's first load. */
+    return <img src={photo} alt="" loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover" />;
   }
   /* Sequential where the caller knows the position, because hashing put both
      latest Prophet roles on slate side by side, and both of Education's lower
@@ -304,6 +311,8 @@ const fromEntry = (e: Entry, lead: 'org' | 'role' = 'org'): Item => {
     hrefKind: open?.type,
     actionLabel: open?.label,
     film: film && { src: film.src, poster: film.poster, title: film.title, duration: film.duration },
+    /* Each role reads as its own entry would, under the one employer. */
+    roles: e.roles?.map((r) => fromEntry({ ...r, org: e.org }, 'role')),
   };
 };
 
@@ -353,11 +362,10 @@ const SECTION_LAYOUT: Record<string, string[]> = {
     'lg:col-start-3 lg:col-span-1 lg:row-start-3 lg:row-span-3',
     'lg:col-start-4 lg:col-span-1 lg:row-start-3 lg:row-span-3',
   ],
+  /* Two entries since the teaching assistantships folded into Davidson. */
   education: [
-    'lg:col-start-1 lg:col-span-2 lg:row-start-1 lg:row-span-3',
-    'lg:col-start-3 lg:col-span-2 lg:row-start-1 lg:row-span-3',
-    'lg:col-start-1 lg:col-span-2 lg:row-start-4 lg:row-span-2',
-    'lg:col-start-3 lg:col-span-2 lg:row-start-4 lg:row-span-2',
+    'lg:col-start-1 lg:col-span-2 lg:row-start-1 lg:row-span-5',
+    'lg:col-start-3 lg:col-span-2 lg:row-start-1 lg:row-span-5',
   ],
 };
 
@@ -861,8 +869,8 @@ function ProofLink({ proof }: { proof: Proof }) {
  * already has.
  */
 function WorkSection({ items, onOpen }: { items: Item[]; onOpen: (i: number) => void }) {
-  /* The run of entries at the head sharing one organisation — five Prophet
-     roles today, computed so a sixth joins the band by itself. */
+  /* The run of entries at the head sharing one organisation. Prophet's five
+     roles are one entry now, so today the run is one card. */
   const lead = items[0]?.subtitle;
   let leadRun = 1;
   while (leadRun < items.length && items[leadRun].subtitle === lead) leadRun++;
@@ -1062,6 +1070,93 @@ function Article({ item }: { item: Item }) {
 }
 
 /**
+ * What an entry says below its name: summary, context, the piece itself where
+ * it has one, actions, outcomes with their proof, and the rest. A folded entry
+ * draws this once per role.
+ */
+function EntryDetails({ item }: { item: Item }) {
+  return (
+    <>
+      {item.summary && <p className="t-body-md mt-4 text-foreground/90">{item.summary}</p>}
+      {item.context && <p className="t-body-sm mt-3 text-muted-foreground">{item.context}</p>}
+      {/* The piece itself. Headings carry the one weight above body
+          text on Verde's ladder rather than a second size, and a
+          point's lead sentence is set in the foreground with the rest
+          of it following on — which is how it was written. */}
+      {!!item.essay?.length && (
+        <div className="mt-6 space-y-6">
+          {item.essay.map((section, i) => (
+            <section key={i}>
+              {section.heading && <h3 className="t-title-lg">{section.heading}</h3>}
+              {section.text && (
+                <p className="t-body-md mt-2 text-foreground/90"><Prose text={section.text} link={section.link} /></p>
+              )}
+              {!!section.points?.length && (
+                <ul className="mt-3 space-y-3">
+                  {section.points.map((point, j) => (
+                    <li key={j} className="t-body-md border-l-2 border-border pl-4 text-muted-foreground">
+                      {point.lead && <span className="text-foreground">{point.lead} </span>}
+                      {point.text}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          ))}
+        </div>
+      )}
+      {!!item.actions?.length && (
+        <ul className="t-body-sm mt-4 list-disc space-y-1 pl-5">
+          {item.actions.map((a, i) => <li key={i}>{a}</li>)}
+        </ul>
+      )}
+      {/* A claim and what backs it. The evidence was in the content all
+          along — nine outcomes cite it — and was being thrown away one
+          line above this, which left the claims looking unsupported. */}
+      {!!item.outcomes?.length && (
+        <ul className="t-body-sm mt-4 space-y-2">
+          {item.outcomes.map((o, i) => (
+            <li key={i} className="rounded-md bg-muted px-3 py-2">
+              {o.claim}
+              {!!o.proof.length && (
+                <span className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
+                  {o.proof.map((pr) => <ProofLink key={pr.id} proof={pr} />)}
+                </span>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
+      {!!item.extraProof?.length && (
+        <div className="mt-4">
+          <p className="t-caption text-muted-foreground">Also on file</p>
+          <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1">
+            {item.extraProof.map((pr) => <ProofLink key={pr.id} proof={pr} />)}
+          </div>
+        </div>
+      )}
+      {!!item.meta?.length && (
+        <dl className="t-body-sm mt-4 grid grid-cols-[auto_1fr] gap-x-6 gap-y-1">
+          {item.meta.map((m) => (
+            <React.Fragment key={m.label}>
+              <dt className="text-muted-foreground">{m.label}</dt>
+              <dd>{m.value}</dd>
+            </React.Fragment>
+          ))}
+        </dl>
+      )}
+      {!!item.skills?.length && (
+        <div className="mt-4 flex flex-wrap gap-1.5">
+          {item.skills.map((s) => (
+            <span key={s} className="t-caption rounded-full bg-secondary px-2.5 py-1 text-secondary-foreground">{s}</span>
+          ))}
+        </div>
+      )}
+    </>
+  );
+}
+
+/**
  * Modelled on the gallery's own modal — full backdrop, the art enlarged, a close
  * control, and the draggable strip of siblings along the bottom with its tilt
  * and scale.
@@ -1090,6 +1185,12 @@ function EntryOverlay({
   const [autoStart] = React.useState(() => PLAY_ON_OPEN.current);
   const [openedAt] = React.useState(index);
   React.useEffect(() => { PLAY_ON_OPEN.current = false; }, []);
+  /* An old address for a role arrives as #<role id>: open at that role. */
+  React.useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (!id || !item.roles?.some((r) => r.id === id)) return;
+    requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ block: 'start' }));
+  }, [item.roles]);
 
   /* Focus goes back where it came from. Whatever held focus when the panel
      opened (the card, the tile, the nav link) gets it again on close, so a
@@ -1202,84 +1303,26 @@ function EntryOverlay({
                 <TileArt item={item} size="large" />
               </div>
               <div className="min-w-0">
-                <p className="t-body-sm text-muted-foreground">{item.subtitle}</p>
-                <h2 className="t-headline-md mt-1">{item.title}</h2>
+                <p className="t-body-sm text-muted-foreground">{item.roles?.length ? `${item.roles.length} roles` : item.subtitle}</p>
+                <h2 className="t-headline-md mt-1">{item.roles?.length ? item.subtitle : item.title}</h2>
                 {item.dates && <p className="t-caption mt-1 tabular-nums text-muted-foreground">{item.dates}</p>}
-                {item.summary && <p className="t-body-md mt-4 text-foreground/90">{item.summary}</p>}
-                {item.context && <p className="t-body-sm mt-3 text-muted-foreground">{item.context}</p>}
-                {/* The piece itself. Headings carry the one weight above body
-                    text on Verde's ladder rather than a second size, and a
-                    point's lead sentence is set in the foreground with the rest
-                    of it following on — which is how it was written. */}
-                {!!item.essay?.length && (
-                  <div className="mt-6 space-y-6">
-                    {item.essay.map((section, i) => (
-                      <section key={i}>
-                        {section.heading && <h3 className="t-title-lg">{section.heading}</h3>}
-                        {section.text && (
-                          <p className="t-body-md mt-2 text-foreground/90"><Prose text={section.text} link={section.link} /></p>
-                        )}
-                        {!!section.points?.length && (
-                          <ul className="mt-3 space-y-3">
-                            {section.points.map((point, j) => (
-                              <li key={j} className="t-body-md border-l-2 border-border pl-4 text-muted-foreground">
-                                {point.lead && <span className="text-foreground">{point.lead} </span>}
-                                {point.text}
-                              </li>
-                            ))}
-                          </ul>
-                        )}
+                {item.roles?.length ? (
+                  <>
+                    {item.summary && <p className="t-body-md mt-4 text-foreground/90">{item.summary}</p>}
+                    {/* One section per role, newest first. An old address for a
+                        role (/work/prophet-ai-foundry/) arrives here with the
+                        role's id as the #fragment, and the panel scrolls to it. */}
+                    {item.roles.map((role) => (
+                      <section key={role.id} id={role.id} className="mt-8 scroll-mt-8 border-t pt-6">
+                        <h3 className="t-title-lg">{role.title}</h3>
+                        <p className="t-caption mt-1 tabular-nums text-muted-foreground">
+                          {role.dates}{role.dateRange && span(role.dateRange.start, role.dateRange.end) ? ` · ${span(role.dateRange.start, role.dateRange.end)}` : ''}
+                        </p>
+                        <EntryDetails item={role} />
                       </section>
                     ))}
-                  </div>
-                )}
-                {!!item.actions?.length && (
-                  <ul className="t-body-sm mt-4 list-disc space-y-1 pl-5">
-                    {item.actions.map((a, i) => <li key={i}>{a}</li>)}
-                  </ul>
-                )}
-                {/* A claim and what backs it. The evidence was in the content all
-                    along — nine outcomes cite it — and was being thrown away one
-                    line above this, which left the claims looking unsupported. */}
-                {!!item.outcomes?.length && (
-                  <ul className="t-body-sm mt-4 space-y-2">
-                    {item.outcomes.map((o, i) => (
-                      <li key={i} className="rounded-md bg-muted px-3 py-2">
-                        {o.claim}
-                        {!!o.proof.length && (
-                          <span className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
-                            {o.proof.map((pr) => <ProofLink key={pr.id} proof={pr} />)}
-                          </span>
-                        )}
-                      </li>
-                    ))}
-                  </ul>
-                )}
-                {!!item.extraProof?.length && (
-                  <div className="mt-4">
-                    <p className="t-caption text-muted-foreground">Also on file</p>
-                    <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1">
-                      {item.extraProof.map((pr) => <ProofLink key={pr.id} proof={pr} />)}
-                    </div>
-                  </div>
-                )}
-                {!!item.meta?.length && (
-                  <dl className="t-body-sm mt-4 grid grid-cols-[auto_1fr] gap-x-6 gap-y-1">
-                    {item.meta.map((m) => (
-                      <React.Fragment key={m.label}>
-                        <dt className="text-muted-foreground">{m.label}</dt>
-                        <dd>{m.value}</dd>
-                      </React.Fragment>
-                    ))}
-                  </dl>
-                )}
-                {!!item.skills?.length && (
-                  <div className="mt-4 flex flex-wrap gap-1.5">
-                    {item.skills.map((s) => (
-                      <span key={s} className="t-caption rounded-full bg-secondary px-2.5 py-1 text-secondary-foreground">{s}</span>
-                    ))}
-                  </div>
-                )}
+                  </>
+                ) : <EntryDetails item={item} />}
                 {/* No generic "Open" button here. It pointed at the first
                     non-restricted piece of evidence, which the proof list above
                     already renders under its own claim and under its real title
@@ -1332,8 +1375,11 @@ const TABS = ['home', 'work', 'education', 'built', 'writing'];
  * a folder's index.html without a redirect.
  */
 type Route = { tab: string | null; open: number | null; about: boolean };
-/* Old addresses of renamed entries, so a link shared before the rename still opens the piece. */
-const RENAMED: Record<string, string> = { 'company-brain': 'institutional-memory' };
+/* Old ids of renamed or folded entries, so a link shared before still opens the
+   piece (src/content/redirects.json; prerender.mjs writes a redirect page at
+   each old address too). A role folded into an employer's entry keeps its own
+   id as a section of it, so /work/prophet-ai-foundry/ opens Prophet at that role. */
+const RENAMED: Record<string, string> = redirects;
 const pathOf = (tab: string, id?: string) => (tab === 'home' ? '/' : `/${tab}/${id ? `${id}/` : ''}`);
 function readRoute(): Route {
   /* A link from before real addresses (/#writing/many-heads) still works. #intro
@@ -1343,15 +1389,17 @@ function readRoute(): Route {
   const parts = decodeURIComponent(legacy ? hash : window.location.pathname).split('/').filter(Boolean);
   const t = parts[0] ?? 'home';
   let id = parts[1];
-  if (id && RENAMED[id]) id = RENAMED[id];
+  let focus = '';
+  if (id && RENAMED[id]) { focus = id; id = RENAMED[id]; }
   const about = t === 'about';
   const tab = TABS.includes(t) ? t : 'home';
   const i = !about && id && ITEMS[tab] ? ITEMS[tab].findIndex((x) => x.id === id) : -1;
   /* The address bar always shows the canonical address: an old #link, a renamed
      id, a missing slash or an unknown path is rewritten in place. */
   const canonical = about ? '/about/' : pathOf(tab, i >= 0 ? ITEMS[tab][i].id : undefined);
+  const role = focus && i >= 0 && ITEMS[tab][i].roles?.some((r) => r.id === focus) ? `#${focus}` : '';
   if (canonical !== window.location.pathname || legacy) {
-    window.history.replaceState(window.history.state, '', canonical + (hash === 'intro' ? '#intro' : ''));
+    window.history.replaceState(window.history.state, '', canonical + (hash === 'intro' ? '#intro' : role));
   }
   if (about) return { tab: null, open: null, about: true };
   return { tab, open: i >= 0 ? i : null, about: false };
@@ -1484,7 +1532,7 @@ export default function App() {
   /* The tab names what is open, so a bookmark or a shared tab says what it is. */
   React.useEffect(() => {
     const name = about ? 'About'
-      : open !== null && tab !== 'home' ? ITEMS[tab][open]?.title
+      : open !== null && tab !== 'home' ? (ITEMS[tab][open]?.roles?.length ? ITEMS[tab][open].subtitle : ITEMS[tab][open]?.title)
       : tab === 'home' ? null : tab[0].toUpperCase() + tab.slice(1);
     document.title = name ? `${name} · Dean Dowling` : 'Dean Dowling';
   }, [tab, open, about]);

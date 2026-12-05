@@ -104,6 +104,16 @@ for (const rel of fetchable) {
 }
 if (!read('llms.txt').startsWith('# Dean Dowling')) fail('llms.txt', 'does not open with "# Dean Dowling"');
 
+/* Every old address in redirects.json has a page that sends the reader to a page that exists. */
+for (const [from, to] of Object.entries(content('redirects'))) {
+  const sec = routes.map(([r]) => r).find((r) => r.endsWith(`/${to}/`))?.split('/')[1];
+  if (!sec) { fail('redirects.json', `${from} points at ${to}, which has no page`); continue; }
+  const file = path.join(sec, from, 'index.html');
+  if (!exists(file)) { fail(`/${sec}/${from}/`, 'no redirect page'); continue; }
+  const dest = read(file).match(/http-equiv="refresh" content="0; url=([^"#]+)/)?.[1];
+  if (dest !== `/${sec}/${to}/`) fail(`/${sec}/${from}/`, `redirects to ${dest}, expected /${sec}/${to}/`);
+}
+
 /* The sitemap lists every canonical address here, and only those. */
 const locs = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 const expected = routes.map(([r]) => r).filter((r) => !prophet.has(r)).map((r) => `${SITE}${r}`);

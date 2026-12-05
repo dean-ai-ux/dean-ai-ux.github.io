@@ -1,215 +1,216 @@
 [
   {
-    "id": "prophet-senior-associate",
+    "id": "prophet",
     "org": "Prophet",
     "role": "Senior Associate",
     "location": "New York, NY",
-    "start": "2026-10",
-    "end": null,
-    "summary": "Product builder on AI engagements, managing the Foundry’s contractors and building end-to-end tools that augment and reimagine client workflows.",
-    "context": "On AI engagements the title is product builder rather than a consulting grade. The deliverable is a working tool, not a recommendation about one. That changes the unit of work: scoping what to build, directing the contractors who build it and owning whether it survives contact with how the client actually works.",
-    "actions": [
-      "Carry the product builder title on AI engagements, where what ships is a working tool.",
-      "Manage the Foundry’s contractors: scoping the work, briefing it and reviewing what comes back.",
-      "Build end-to-end AI tools that augment and reimagine how client teams work, from first scoping through deployment.",
-      "Facilitate the monthly all-hands for the Digital practice as a member of its people team."
-    ],
-    "outcomes": [],
-    "evidence": [],
-    "attestations": [],
-    "skills": [
-      "AI product development",
-      "End-to-end tooling",
-      "Contractor management",
-      "Workflow design",
-      "Client delivery"
-    ]
-  },
-  {
-    "id": "prophet-ai-foundry",
-    "org": "Prophet",
-    "role": "Associate, AI Foundry",
-    "location": "New York, NY",
-    "start": "2025-12",
-    "end": "2026-10",
-    "summary": "Founding member of the AI Foundry, owning internal AI product development and the deployment pipeline behind it.",
-    "context": "The Foundry develops applied AI systems for Prophet's Digital and Strategy practices. Its flagship platform, MAIA, connects specialized tools, data sources and reasoning systems through a single interface. Building it is largely an exercise in translation, between what the technology can do and what consulting teams actually need.",
-    "actions": [
-      "Owned internal AI product development: multi-agent, multi-interface tools and the deployment pipeline behind them.",
-      "Served as North America customer success lead for an AI partner, covering the relationship and internal enablement.",
-      "Shaped the strategic approach and built the tooling for an AI engagement with a large asset manager.",
-      "Managed four engineering interns as their day-to-day manager, running standups and weekly demos."
-    ],
-    "outcomes": [
-      {
-        "claim": "The methodology built for that engagement is now standard across multiple accounts.",
-        "evidence": [
-          "aum-engagement"
-        ]
-      },
-      {
-        "claim": "The AI partner relationship became a new source of pipeline for Prophet in its first year.",
-        "evidence": [
-          "partner-pipeline"
-        ]
-      },
-      {
-        "claim": "Supported adoption of the firm's AI platform through launch.",
-        "evidence": []
-      },
-      {
-        "claim": "Managed four engineering interns through standups and weekly demos.",
-        "evidence": []
-      }
-    ],
-    "evidence": [
-      {
-        "id": "aum-engagement",
-        "type": "doc",
-        "title": "AI engagement, large asset manager",
-        "restricted": {
-          "reason": "Client confidential; the firm is deliberately unnamed."
-        },
-        "note": ""
-      },
-      {
-        "id": "partner-pipeline",
-        "type": "doc",
-        "title": "AI partner pipeline figures",
-        "restricted": {
-          "reason": "Internal commercial figures."
-        },
-        "note": ""
-      }
-    ],
-    "attestations": [],
-    "skills": [
-      "Multi-agent systems",
-      "AI product development",
-      "Client delivery",
-      "Partner management",
-      "People management"
-    ]
-  },
-  {
-    "id": "prophet-digital-transformation",
-    "org": "Prophet",
-    "role": "Associate, Digital Transformation",
-    "location": "New York, NY",
-    "start": "2025-07",
-    "end": "2025-12",
-    "summary": "Client delivery across the Digital practice, including the engagement that became Prophet's published digital twin method.",
-    "context": "Prophet's Digital discipline runs Uncommon Growth Labs, a four-week sprint format for businesses facing disruption, alongside longer client engagements.",
-    "actions": [
-      "Delivered five Uncommon Growth Lab sprints across different industries.",
-      "Developed the firm's digital twin method on a heritage footwear engagement, turning tariff-driven brand switching into an acquisition playbook.",
-      "Staffed fully to the Supply Wisdom engagement, pairing Prophet craft with Aaru's AI simulations across roughly 20,000 agentic respondents to decode a niche B2B buyer set.",
-      "Built a multi-agent synthetic survey tool that fields persona-configurable questions to hundreds of respondents."
-    ],
-    "outcomes": [
-      {
-        "claim": "The heritage footwear engagement was published by Prophet as a case study.",
-        "evidence": [
-          "footwear-case"
-        ]
-      },
-      {
-        "claim": "The Supply Wisdom engagement was published by Prophet as a case study.",
-        "evidence": [
-          "supply-wisdom-case"
-        ]
-      },
-      {
-        "claim": "Delivered five Uncommon Growth Lab sprints across different industries.",
-        "evidence": [
-          "ugl-sprints"
-        ]
-      },
-      {
-        "claim": "Won Prophet's internal AI build competition with the synthetic survey tool.",
-        "evidence": []
-      }
-    ],
-    "evidence": [
-      {
-        "id": "footwear-case",
-        "type": "link",
-        "title": "Prophet case study: men's and boys' footwear client",
-        "url": "https://prophet.com/case-studies/men-boys-footwear-client/",
-        "note": "Published by Prophet."
-      },
-      {
-        "id": "supply-wisdom-case",
-        "type": "link",
-        "title": "Prophet case study: Supply Wisdom",
-        "url": "https://prophet.com/case-studies/supply-wisdom/",
-        "note": "Published by Prophet."
-      },
-      {
-        "id": "ugl-sprints",
-        "type": "doc",
-        "title": "Uncommon Growth Lab sprint deliverables",
-        "restricted": {
-          "reason": "Client confidential across five engagements."
-        },
-        "note": ""
-      }
-    ],
-    "attestations": [],
-    "skills": [
-      "Digital transformation",
-      "Digital twins",
-      "Synthetic research",
-      "Workshop facilitation",
-      "B2B strategy"
-    ]
-  },
-  {
-    "id": "prophet-ai-strategy-intern",
-    "org": "Prophet",
-    "role": "AI Strategy Intern",
-    "location": "Remote",
-    "start": "2024-08",
-    "end": "2025-07",
-    "summary": "Part-time AI strategy work alongside senior year at Davidson, bridging the summer internship and the full-time role.",
-    "context": "Retained part-time after the summer associate internship, through to graduation and the start of the full-time associate role.",
-    "actions": [
-      "Supported AI strategy work part-time through the academic year."
-    ],
-    "outcomes": [
-      {
-        "claim": "Retained part-time for a year following the summer internship, then converted to a full-time offer.",
-        "evidence": []
-      }
-    ],
-    "evidence": [],
-    "attestations": [],
-    "skills": [
-      "AI strategy"
-    ]
-  },
-  {
-    "id": "prophet-associate-intern",
-    "org": "Prophet",
-    "role": "Associate Intern",
-    "location": "New York, NY",
     "start": "2024-06",
-    "end": "2024-08",
-    "summary": "Summer associate internship in the New York office, which converted to a full-time offer.",
-    "context": "Prophet's summer associate program in New York.",
-    "actions": [
-      "Completed the summer associate program in the New York office."
-    ],
-    "outcomes": [
+    "end": null,
+    "summary": "Five roles since 2024, from summer associate intern to Senior Associate, and a founding member of the AI Foundry.",
+    "roles": [
       {
-        "claim": "Received and accepted a full-time associate offer following the internship.",
-        "evidence": []
+        "id": "prophet-senior-associate",
+        "role": "Senior Associate",
+        "start": "2026-10",
+        "end": null,
+        "summary": "Product builder on AI engagements, managing the Foundry’s contractors and building end-to-end tools that augment and reimagine client workflows.",
+        "context": "On AI engagements the title is product builder rather than a consulting grade. The deliverable is a working tool, not a recommendation about one. That changes the unit of work: scoping what to build, directing the contractors who build it and owning whether it survives contact with how the client actually works.",
+        "actions": [
+          "Carry the product builder title on AI engagements, where what ships is a working tool.",
+          "Manage the Foundry’s contractors: scoping the work, briefing it and reviewing what comes back.",
+          "Build end-to-end AI tools that augment and reimagine how client teams work, from first scoping through deployment.",
+          "Facilitate the monthly all-hands for the Digital practice as a member of its people team."
+        ],
+        "outcomes": [],
+        "evidence": [],
+        "attestations": [],
+        "skills": [
+          "AI product development",
+          "End-to-end tooling",
+          "Contractor management",
+          "Workflow design",
+          "Client delivery"
+        ]
+      },
+      {
+        "id": "prophet-ai-foundry",
+        "role": "Associate, AI Foundry",
+        "start": "2025-12",
+        "end": "2026-10",
+        "summary": "Founding member of the AI Foundry, owning internal AI product development and the deployment pipeline behind it.",
+        "context": "The Foundry develops applied AI systems for Prophet's Digital and Strategy practices. Its flagship platform, MAIA, connects specialized tools, data sources and reasoning systems through a single interface. Building it is largely an exercise in translation, between what the technology can do and what consulting teams actually need.",
+        "actions": [
+          "Owned internal AI product development: multi-agent, multi-interface tools and the deployment pipeline behind them.",
+          "Served as North America customer success lead for an AI partner, covering the relationship and internal enablement.",
+          "Shaped the strategic approach and built the tooling for an AI engagement with a large asset manager.",
+          "Managed four engineering interns as their day-to-day manager, running standups and weekly demos."
+        ],
+        "outcomes": [
+          {
+            "claim": "The methodology built for that engagement is now standard across multiple accounts.",
+            "evidence": [
+              "aum-engagement"
+            ]
+          },
+          {
+            "claim": "The AI partner relationship became a new source of pipeline for Prophet in its first year.",
+            "evidence": [
+              "partner-pipeline"
+            ]
+          },
+          {
+            "claim": "Supported adoption of the firm's AI platform through launch.",
+            "evidence": []
+          },
+          {
+            "claim": "Managed four engineering interns through standups and weekly demos.",
+            "evidence": []
+          }
+        ],
+        "evidence": [
+          {
+            "id": "aum-engagement",
+            "type": "doc",
+            "title": "AI engagement, large asset manager",
+            "restricted": {
+              "reason": "Client confidential; the firm is deliberately unnamed."
+            },
+            "note": ""
+          },
+          {
+            "id": "partner-pipeline",
+            "type": "doc",
+            "title": "AI partner pipeline figures",
+            "restricted": {
+              "reason": "Internal commercial figures."
+            },
+            "note": ""
+          }
+        ],
+        "attestations": [],
+        "skills": [
+          "Multi-agent systems",
+          "AI product development",
+          "Client delivery",
+          "Partner management",
+          "People management"
+        ]
+      },
+      {
+        "id": "prophet-digital-transformation",
+        "role": "Associate, Digital Transformation",
+        "start": "2025-07",
+        "end": "2025-12",
+        "summary": "Client delivery across the Digital practice, including the engagement that became Prophet's published digital twin method.",
+        "context": "Prophet's Digital discipline runs Uncommon Growth Labs, a four-week sprint format for businesses facing disruption, alongside longer client engagements.",
+        "actions": [
+          "Delivered five Uncommon Growth Lab sprints across different industries.",
+          "Developed the firm's digital twin method on a heritage footwear engagement, turning tariff-driven brand switching into an acquisition playbook.",
+          "Staffed fully to the Supply Wisdom engagement, pairing Prophet craft with Aaru's AI simulations across roughly 20,000 agentic respondents to decode a niche B2B buyer set.",
+          "Built a multi-agent synthetic survey tool that fields persona-configurable questions to hundreds of respondents."
+        ],
+        "outcomes": [
+          {
+            "claim": "The heritage footwear engagement was published by Prophet as a case study.",
+            "evidence": [
+              "footwear-case"
+            ]
+          },
+          {
+            "claim": "The Supply Wisdom engagement was published by Prophet as a case study.",
+            "evidence": [
+              "supply-wisdom-case"
+            ]
+          },
+          {
+            "claim": "Delivered five Uncommon Growth Lab sprints across different industries.",
+            "evidence": [
+              "ugl-sprints"
+            ]
+          },
+          {
+            "claim": "Won Prophet's internal AI build competition with the synthetic survey tool.",
+            "evidence": []
+          }
+        ],
+        "evidence": [
+          {
+            "id": "footwear-case",
+            "type": "link",
+            "title": "Prophet case study: men's and boys' footwear client",
+            "url": "https://prophet.com/case-studies/men-boys-footwear-client/",
+            "note": "Published by Prophet."
+          },
+          {
+            "id": "supply-wisdom-case",
+            "type": "link",
+            "title": "Prophet case study: Supply Wisdom",
+            "url": "https://prophet.com/case-studies/supply-wisdom/",
+            "note": "Published by Prophet."
+          },
+          {
+            "id": "ugl-sprints",
+            "type": "doc",
+            "title": "Uncommon Growth Lab sprint deliverables",
+            "restricted": {
+              "reason": "Client confidential across five engagements."
+            },
+            "note": ""
+          }
+        ],
+        "attestations": [],
+        "skills": [
+          "Digital transformation",
+          "Digital twins",
+          "Synthetic research",
+          "Workshop facilitation",
+          "B2B strategy"
+        ]
+      },
+      {
+        "id": "prophet-ai-strategy-intern",
+        "role": "AI Strategy Intern",
+        "start": "2024-08",
+        "end": "2025-07",
+        "summary": "Part-time AI strategy work alongside senior year at Davidson, bridging the summer internship and the full-time role.",
+        "context": "Retained part-time after the summer associate internship, through to graduation and the start of the full-time associate role.",
+        "actions": [
+          "Supported AI strategy work part-time through the academic year."
+        ],
+        "outcomes": [
+          {
+            "claim": "Retained part-time for a year following the summer internship, then converted to a full-time offer.",
+            "evidence": []
+          }
+        ],
+        "evidence": [],
+        "attestations": [],
+        "skills": [
+          "AI strategy"
+        ]
+      },
+      {
+        "id": "prophet-associate-intern",
+        "role": "Associate Intern",
+        "start": "2024-06",
+        "end": "2024-08",
+        "summary": "Summer associate internship in the New York office, which converted to a full-time offer.",
+        "context": "Prophet's summer associate program in New York.",
+        "actions": [
+          "Completed the summer associate program in the New York office."
+        ],
+        "outcomes": [
+          {
+            "claim": "Received and accepted a full-time associate offer following the internship.",
+            "evidence": []
+          }
+        ],
+        "evidence": [],
+        "attestations": [],
+        "skills": [
+          "Consulting"
+        ]
       }
-    ],
-    "evidence": [],
-    "attestations": [],
-    "skills": [
-      "Consulting"
     ]
   },
   {

@@ -96,6 +96,16 @@ Prophet's page and they are left out of the sitemap. The home page opens with
 `bio` from `profile.json`, the plain sentence an answer engine is most likely
 to quote. Keep it current.
 
+Share previews are 1200 by 630. `node scripts/gen-share-images.mjs` draws Dean's
+card (home and About) and a card per section into `public/media/share/`, and
+the output is committed. A piece uses its film poster or its picture in
+`src/content/entry-art.json`, else its section's card.
+
+Old addresses live in `src/content/redirects.json` (old id to new id). The app
+opens the new entry, and the build writes a redirect page at each old address.
+An employer's entry can hold its roles (`roles` in `work.json`, as Prophet
+does); a folded role's old address opens the employer at that role.
+
 `npm run check:crawl` reads the build without JavaScript and fails on a page
 with no title, description, heading or text, a broken internal link, broken
 structured data, or a hidden draft, withheld link or email address anywhere a

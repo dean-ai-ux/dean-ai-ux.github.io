@@ -11,7 +11,8 @@
     "actions": [
       "Co-authored a paper on adapting rules-based monetary policy to crisis intervention for ECO 495, What's Wrong With Economics?, under Dr. Jaya Jha.",
       "Founded and organized the college's first Fed Challenge team as an independent study with Prof. Caleb Stroup.",
-      "Served as a macroeconomics teaching assistant."
+      "Served as a macroeconomics teaching assistant for a semester.",
+      "Served as a Spanish teaching assistant for a semester."
     ],
     "outcomes": [
       {
@@ -97,56 +98,6 @@
       "Program design",
       "Team building",
       "Public speaking"
-    ]
-  },
-  {
-    "id": "davidson-macro-ta",
-    "org": "Davidson College",
-    "role": "Macroeconomics Teaching Assistant",
-    "location": "Davidson, NC",
-    "start": "2024-07",
-    "end": "2024-12",
-    "summary": "Teaching assistant for macroeconomics.",
-    "context": "Supported the macroeconomics course alongside founding the Fed Challenge team in the same period.",
-    "actions": [
-      "Assisted teaching and student support for macroeconomics."
-    ],
-    "outcomes": [
-      {
-        "claim": "Served as macroeconomics teaching assistant for a semester.",
-        "evidence": []
-      }
-    ],
-    "evidence": [],
-    "attestations": [],
-    "skills": [
-      "Macroeconomics",
-      "Teaching"
-    ]
-  },
-  {
-    "id": "davidson-spanish-ta",
-    "org": "Davidson College",
-    "role": "Spanish Teaching Assistant",
-    "location": "Davidson, NC",
-    "start": "2024-07",
-    "end": "2024-12",
-    "summary": "Teaching assistant for Spanish.",
-    "context": "Supported the Spanish course in the same semester as the macroeconomics assistantship.",
-    "actions": [
-      "Assisted teaching and student support for Spanish."
-    ],
-    "outcomes": [
-      {
-        "claim": "Served as Spanish teaching assistant for a semester.",
-        "evidence": []
-      }
-    ],
-    "evidence": [],
-    "attestations": [],
-    "skills": [
-      "Spanish",
-      "Teaching"
     ]
   }
 ]

@@ -185,7 +185,7 @@ try {
 
   /* panel */
   await p.goto(at('education')); await settle(p);
-  await p.getByText('Spanish Teaching Assistant').first().tap(); await settle(p);
+  await p.locator('button:visible').filter({ hasText: 'Fed Challenge' }).first().tap(); await settle(p);
   if (!(await p.$('[role=dialog]'))) fail('panel', 'did not open');
   const behind = await p.evaluate(() => { const y = scrollY; scrollTo(0, y + 300); return [y, scrollY, document.body.style.overflow]; });
   if (behind[2] !== 'hidden') fail('panel', 'page behind is not locked');
@@ -235,6 +235,15 @@ try {
   await p.goto(`${U}#writing/many-heads`); await settle(p);
   const old = await p.evaluate(() => ({ open: !!document.querySelector('[role=dialog]'), path: location.pathname, hash: location.hash }));
   if (!old.open || old.path !== '/writing/many-heads/' || old.hash) fail('links', `old #writing/many-heads gave ${old.path}${old.hash}, open ${old.open}`);
+
+  /* links: an old address for a folded role opens Prophet at that role */
+  await p.goto(`${U}work/prophet-ai-foundry/`); await settle(p, 1200);
+  const folded = await p.evaluate(() => {
+    const role = document.getElementById('prophet-ai-foundry');
+    const b = role?.getBoundingClientRect();
+    return { path: location.pathname, open: !!document.querySelector('[role=dialog]'), inView: !!b && b.top >= 0 && b.top < innerHeight };
+  });
+  if (folded.path !== '/work/prophet/' || !folded.open || !folded.inView) fail('links', `old /work/prophet-ai-foundry/ gave ${folded.path}, open ${folded.open}, role in view ${folded.inView}`);
 
   /* links: an unknown address shows the landing at / */
   await p.goto(`${U}no-such-page/`); await settle(p);

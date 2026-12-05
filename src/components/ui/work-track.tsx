@@ -104,7 +104,7 @@ export function WorkTrack({
             stopped wherever the finger left off, cards cut in half. */}
         <div className="flex w-max gap-6 pb-3">
           {entries.map((entry, i) => (
-            <div key={entry.id} data-track-card className="flex w-[clamp(240px,19vw,320px)] shrink-0 snap-start flex-col">
+            <div key={entry.id} data-track-card data-tour={`work:${entry.id}`} className="flex w-[clamp(240px,19vw,320px)] shrink-0 snap-start flex-col">
               <button
                 type="button"
                 onClick={() => onOpen(i)}

@@ -68,8 +68,12 @@ const fromEntry = (e, section, lead) => {
     summary: e.summary, context: e.context, actions: e.actions ?? [], skills: e.skills ?? [],
     outcomes: (e.outcomes ?? []).map((o) => ({ claim: o.claim, proof: (o.evidence ?? []).map((id) => pub(byId.get(id))).filter(Boolean) })),
     extraProof: (e.evidence ?? []).filter((ev) => !cited.has(ev.id)).map(pub).filter(Boolean),
+    /* An employer's entry with its roles inside (Prophet). */
+    roles: e.roles?.map((r) => fromEntry({ ...r, org: e.org }, section, 'role')),
   };
 };
+/* A folded entry is named for the employer; any other entry for itself. */
+const nameOf = (x) => (x.roles?.length ? x.subtitle : x.title);
 
 const SECTIONS = {
   work: content('work').map((e) => fromEntry(e, 'work', 'role')),
@@ -145,17 +149,35 @@ ${essayHtml(x.essay ?? [])}
 ${credit}
 </article>`;
   }
+  if (x.roles?.length) {
+    return `<article>
+<p>${a(pathOf(x.section), s.title)}</p>
+<h1>${esc(x.subtitle)}</h1>
+<p>${esc([x.location, x.dates].filter(Boolean).join(' · '))}</p>
+${p(x.summary)}
+${x.roles.map((r) => `<section id="${esc(r.id)}">
+<h2>${esc(r.title)}</h2>
+<p>${esc(r.dates)}</p>
+${details(r, 'h3')}
+</section>`).join('\n')}
+</article>`;
+  }
   const facts = [x.subtitle, x.location, x.dates].filter(Boolean).join(' · ');
   return `<article>
 <p>${a(pathOf(x.section), s.title)}</p>
 <h1>${esc(x.title)}</h1>
 <p>${esc(facts)}</p>
-${p(x.summary)}${p(x.context)}
-${x.actions.length ? `<h2>What I did</h2><ul>${x.actions.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
-${x.outcomes.length ? `<h2>Outcomes</h2><ul>${x.outcomes.map((o) => `<li>${esc(o.claim)}${o.proof.length ? ` (${proofList(o.proof)})` : ''}</li>`).join('')}</ul>` : ''}
-${x.extraProof.length ? `<h2>Also on file</h2><ul>${x.extraProof.map((pr) => `<li>${ext(pr.url, pr.title)}</li>`).join('')}</ul>` : ''}
-${x.skills.length ? `<h2>Skills</h2><p>${esc(x.skills.join(', '))}</p>` : ''}
+${details(x, 'h2')}
 </article>`;
+}
+
+/** Summary, context, actions, outcomes, evidence and skills, under headings of level h. */
+function details(x, h) {
+  return `${p(x.summary)}${p(x.context)}
+${x.actions.length ? `<${h}>What I did</${h}><ul>${x.actions.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
+${x.outcomes.length ? `<${h}>Outcomes</${h}><ul>${x.outcomes.map((o) => `<li>${esc(o.claim)}${o.proof.length ? ` (${proofList(o.proof)})` : ''}</li>`).join('')}</ul>` : ''}
+${x.extraProof.length ? `<${h}>Also on file</${h}><ul>${x.extraProof.map((pr) => `<li>${ext(pr.url, pr.title)}</li>`).join('')}</ul>` : ''}
+${x.skills.length ? `<${h}>Skills</${h}><p>${esc(x.skills.join(', '))}</p>` : ''}`;
 }
 
 const sectionBody = (sec) => `<section>
@@ -232,12 +254,12 @@ for (const sec of SECTION_ORDER) {
     const url = `${SITE}${pathOf(sec, x.id)}`;
     const firstText = x.summary ?? x.essay?.find((b) => b.text)?.text;
     const page = {
-      path: pathOf(sec, x.id), title: `${x.title} · Dean Dowling`,
+      path: pathOf(sec, x.id), title: `${nameOf(x)} · Dean Dowling`,
       description: describe(firstText ?? [x.subtitle, x.dates].filter(Boolean).join(', ')),
       type: sec === 'writing' ? 'article' : 'website',
       image: x.film?.poster ?? entryArt[x.id] ?? sectionCard(sec),
       body: entryBody(x),
-      ld: [crumbs([['Dean Dowling', `${SITE}/`], [s.title, `${SITE}${pathOf(sec)}`], [x.title, url]])],
+      ld: [crumbs([['Dean Dowling', `${SITE}/`], [s.title, `${SITE}${pathOf(sec)}`], [nameOf(x), url]])],
     };
     if (sec === 'writing') {
       const prophet = isProphet(x);
@@ -297,6 +319,26 @@ for (const pg of pages) {
   fs.writeFileSync(path.join(dir, 'index.html'), render(pg));
 }
 
+/* Old addresses (src/content/redirects.json): a page that sends the reader on,
+   at once, to the entry it became, and tells a crawler where it went. A role
+   folded into an employer's entry goes to that role's section. */
+for (const [from, to] of Object.entries(content('redirects'))) {
+  const sec = allIds.get(to);
+  if (!sec) throw new Error(`redirects.json: ${from} points at ${to}, which is not an entry`);
+  const target = SECTIONS[sec].find((x) => x.id === to);
+  const dest = pathOf(sec, to) + (target.roles?.some((r) => r.id === from) ? `#${from}` : '');
+  const dir = path.join(DIST, pathOf(sec, from));
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, 'index.html'), `<!doctype html>
+<html lang="en"><head><meta charset="UTF-8" />
+<title>${esc(nameOf(target))} · Dean Dowling</title>
+<link rel="canonical" href="${SITE}${pathOf(sec, to)}" />
+<meta name="robots" content="noindex" />
+<meta http-equiv="refresh" content="0; url=${esc(dest)}" />
+</head><body><p>This page moved to <a href="${esc(dest)}">${esc(nameOf(target))}</a>.</p></body></html>
+`);
+}
+
 /* Unknown addresses: the app loads and shows the landing. Not indexed. */
 fs.writeFileSync(path.join(DIST, '404.html'), template
   .replace('<title>Dean Dowling</title>', '<title>Not found · Dean Dowling</title>\n    <meta name="robots" content="noindex" />'));
@@ -326,10 +368,15 @@ const entryMd = (x) => {
       x.film ? `Film: ${x.film.title}, ${x.film.duration} (${abs(x.film.src)})` : '', md(x.essay ?? []),
       isProphet(x) ? `Published by Prophet. The original is at ${x.href}.` : ''].filter(Boolean).join('\n\n');
   }
-  return [`# ${x.title}, ${x.subtitle}`, url, [x.location, x.dates].filter(Boolean).join(' · '), x.summary, x.context,
-    x.actions.length ? x.actions.map((t) => `- ${t}`).join('\n') : '',
-    x.outcomes.length ? `Outcomes:\n${x.outcomes.map((o) => `- ${o.claim}${o.proof.length ? ` (${o.proof.map((pr) => abs(pr.url)).join(', ')})` : ''}`).join('\n')}` : '',
-    x.skills.length ? `Skills: ${x.skills.join(', ')}` : ''].filter(Boolean).join('\n\n');
+  const body = (r) => [r.summary, r.context,
+    r.actions.length ? r.actions.map((t) => `- ${t}`).join('\n') : '',
+    r.outcomes.length ? `Outcomes:\n${r.outcomes.map((o) => `- ${o.claim}${o.proof.length ? ` (${o.proof.map((pr) => abs(pr.url)).join(', ')})` : ''}`).join('\n')}` : '',
+    r.skills.length ? `Skills: ${r.skills.join(', ')}` : ''];
+  if (x.roles?.length) {
+    return [`# ${x.subtitle}`, url, [x.location, x.dates].filter(Boolean).join(' · '), x.summary,
+      ...x.roles.map((r) => [`## ${r.title}`, r.dates, ...body(r)].filter(Boolean).join('\n\n'))].filter(Boolean).join('\n\n');
+  }
+  return [`# ${x.title}, ${x.subtitle}`, url, [x.location, x.dates].filter(Boolean).join(' · '), ...body(x)].filter(Boolean).join('\n\n');
 };
 
 fs.writeFileSync(path.join(DIST, 'llms.txt'), `# Dean Dowling
