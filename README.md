@@ -165,7 +165,8 @@ toolkit names its latest cut:
 
 | On the site | Toolkit render | Stills and poster, at |
 |---|---|---|
-| `vista-intro-v5.mp4`, `many-heads-v5.mp4` | `many-heads/renders/Vista-Many-Heads-v5.mp4` (relit, direction A) | intro poster 0.3s, film poster 7.5s |
+| `vista-intro-v5.mp4` | `many-heads/renders/Vista-Many-Heads-v5.mp4` (relit, direction A; v6's opening is the same frame for frame) | intro poster 0.3s |
+| `many-heads-v6.mp4` | `many-heads/renders/Vista-Many-Heads-v6.mp4` (the Option 1 colors) | film poster 7.5s |
 | `many-heads-sizzle-v6.mp4` | `many-heads-sizzle/renders/Vista-Many-Heads-Sizzle-v6.mp4` (v4's 39s cut, relit) | poster 7s, figures 21.6s, 27s, 34s |
 | `institutional-memory-sizzle-v5.mp4` | `company-brain/renders/Vista-Context-Isn-t-a-Prompt-sizzle-v5.mp4` (relit) | poster 6.93s, figures 20s, 26.5s |
 | `rules-in-a-crisis-v3.mp4` | `rules-in-a-crisis/renders/Vista-Rules-in-a-Crisis-v3.mp4` (relit) | poster 16.03s, figures 39.77s, 55.43s, 96s |

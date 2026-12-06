@@ -6,19 +6,22 @@
     "start": "2026-10",
     "end": null,
     "summary": "The design system behind my films: ink and bone, Lato Light, spaced capitals and hairlines, written down as tokens so every film shares one look.",
+    "context": "A film, a page and a tool should look like they came from the same hand. Vista writes that look down once as tokens, and every film is built on it.",
     "actions": [
       "Made one file the source of truth. tokens.json generates the CSS and the video kit's tokens, so the site, the films and the tools cannot drift apart.",
       "Set a floor for text at 60% bone. At 50%, text measures 4.42:1 on ink, just under AA.",
-      "Added two accents, a cool haze and a warm ember.",
+      "Lifted every line that carries meaning to at least 3:1 on its field, after the first films' diagrams nearly disappeared on screen.",
+      "Gave the two accents, a cool haze and a warm ember, enough saturation to read as color in a film, and lifted the chapter fields so a change of act shows.",
+      "Gave each film one light moment, on paper, for the line it turns on.",
       "Shipped Lato Light and Regular in the repo under the SIL Open Font License, declared under a name of its own so a renderer uses the files beside the page instead of downloading a copy."
     ],
     "outcomes": [
       {
-        "claim": "Every text pair is contrast checked on every build, and the check fails the build when anything drops under AA or falls out of step with tokens.json.",
+        "claim": "Every text pair and every line that carries meaning is contrast checked on every build, and the check fails the build when anything drops below its floor or falls out of step with tokens.json.",
         "evidence": []
       },
       {
-        "claim": "The Many Heads films on this site, the sizzle at the head of the article and the full film, are built on it.",
+        "claim": "Every film on this site is built on it.",
         "evidence": [
           "many-heads-film-ds"
         ]
@@ -44,7 +47,7 @@
       "Typography"
     ],
     "icon": {
-      "file": "assets/icon-vista-design-system-v5.jpg",
+      "file": "assets/icon-vista-design-system-v6.jpg",
       "alt": "The Vista specimen page, showing the color tokens from ink and bone to the haze and ember accents."
     }
   },
@@ -82,10 +85,10 @@
         "id": "many-heads-film",
         "type": "video",
         "title": "Watch Vista: Many Heads",
-        "url": "assets/many-heads-v5.mp4",
+        "url": "assets/many-heads-v6.mp4",
         "note": "Made with the tool. Plays here.",
         "label": "Watch the film · 1:33",
-        "poster": "assets/many-heads-v5-poster.jpg",
+        "poster": "assets/many-heads-v6-poster.jpg",
         "duration": "1:33"
       },
       {

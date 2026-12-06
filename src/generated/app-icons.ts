@@ -13,7 +13,7 @@
 
 export const APP_PHOTOS: Record<string, { src: string; alt: string }> = {
   "vista-design-system": {
-    "src": "media/icon-vista-design-system-v5.jpg",
+    "src": "media/icon-vista-design-system-v6.jpg",
     "alt": "The Vista specimen page, showing the color tokens from ink and bone to the haze and ember accents."
   },
   "vista-video-toolkit": {
