@@ -13,8 +13,8 @@
         "role": "Senior Associate",
         "start": "2026-10",
         "end": null,
-        "summary": "Product builder on AI engagements, managing the Foundry’s contractors and building end-to-end tools that augment and reimagine client workflows.",
-        "context": "On AI engagements the title is product builder rather than a consulting grade. The deliverable is a working tool, not a recommendation about one. That changes the unit of work: scoping what to build, directing the contractors who build it and owning whether it survives contact with how the client actually works.",
+        "summary": "Product builder on AI engagements. I build AI tools for client teams from first scoping through deployment, and manage the Foundry’s contractors.",
+        "context": "On AI engagements my title is product builder, because what we hand the client is a working tool. My job is to scope what to build, direct the contractors who build it and make sure it fits how the client’s team works.",
         "actions": [
           "Carry the product builder title on AI engagements, where what ships is a working tool.",
           "Manage the Foundry’s contractors: scoping the work, briefing it and reviewing what comes back.",
@@ -61,10 +61,6 @@
           {
             "claim": "Supported adoption of the firm's AI platform through launch.",
             "evidence": []
-          },
-          {
-            "claim": "Managed four engineering interns through standups and weekly demos.",
-            "evidence": []
           }
         ],
         "evidence": [
@@ -106,7 +102,7 @@
         "actions": [
           "Delivered five Uncommon Growth Lab sprints across different industries.",
           "Developed the firm's digital twin method on a heritage footwear engagement, turning tariff-driven brand switching into an acquisition playbook.",
-          "Staffed fully to the Supply Wisdom engagement, pairing Prophet craft with Aaru's AI simulations across roughly 20,000 agentic respondents to decode a niche B2B buyer set.",
+          "Worked full time on the Supply Wisdom engagement, where we paired Prophet’s research with Aaru’s AI simulations: roughly 20,000 simulated respondents, to understand a hard-to-reach group of B2B buyers.",
           "Built a multi-agent synthetic survey tool that fields persona-configurable questions to hundreds of respondents."
         ],
         "outcomes": [
@@ -120,12 +116,6 @@
             "claim": "The Supply Wisdom engagement was published by Prophet as a case study.",
             "evidence": [
               "supply-wisdom-case"
-            ]
-          },
-          {
-            "claim": "Delivered five Uncommon Growth Lab sprints across different industries.",
-            "evidence": [
-              "ugl-sprints"
             ]
           },
           {
@@ -223,7 +213,7 @@
     "summary": "Student housing operations in Madrid, hired through the study abroad program and retained past its end.",
     "context": "Joined as part of the study abroad program and was retained for six additional weeks beyond it.",
     "actions": [
-      "Built relationships with Ukrainian exiles, which generated referrals.",
+      "Got to know Ukrainians who had come to Madrid, and several of them referred others to us.",
       "Showed apartments and provided clerical support.",
       "Built two Excel spreadsheets with macros to handle tasks the company's SaaS provider did not cover."
     ],
@@ -330,7 +320,7 @@
     "start": "2019-05",
     "end": "2019-08",
     "summary": "Youngest teacher on a team of 65 at Breakthrough's flagship program, on the UT Austin campus, a 60-hour week teaching 8th grade history.",
-    "context": "The 2019 program ran on the main campus of the University of Texas and is Breakthrough's flagship for middle schoolers. The fellowship is a full teaching load, not an assistantship: fellows write their own lessons and carry pastoral responsibility for named students.",
+    "context": "The 2019 program ran on the main campus of the University of Texas and is Breakthrough's flagship for middle schoolers. Fellows carry a full teaching load. They write their own lessons and are each responsible for a group of students.",
     "actions": [
       "Designed lesson plans and taught two sections of 8th grade history.",
       "Led the physical education program.",
@@ -340,23 +330,11 @@
     ],
     "outcomes": [
       {
-        "claim": "Was the youngest teacher on a team of 65.",
-        "evidence": []
-      },
-      {
         "claim": "Carried a 60-hour week across teaching, PE, supervision and advising.",
         "evidence": []
       },
       {
-        "claim": "Wrote and taught two sections of 8th grade history, rather than assisting someone else's course.",
-        "evidence": []
-      },
-      {
         "claim": "Advised four students directly and ran their parent conferences.",
-        "evidence": []
-      },
-      {
-        "claim": "Went back to my old high school to speak about the program and recruit the next intake, so its pipeline did not rest only on staff.",
         "evidence": []
       }
     ],

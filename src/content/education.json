@@ -7,7 +7,7 @@
     "start": "2021-08",
     "end": "2025-05",
     "summary": "Economics and data science, with monetary policy as the throughline: coursework, a co-authored paper and founding the college's Fed Challenge team.",
-    "context": "Davidson is a liberal arts college, and the economics work here was deliberately paired with that. The Fed Challenge team argued that an economics education is stronger read through a liberal arts perspective, not narrower.",
+    "context": "Davidson is a liberal arts college, and our Fed Challenge team made that its argument: an economics education is stronger with a liberal arts perspective.",
     "actions": [
       "Co-authored a paper on adapting rules-based monetary policy to crisis intervention for ECO 495, What's Wrong With Economics?, under Dr. Jaya Jha.",
       "Founded and organized the college's first Fed Challenge team as an independent study with Prof. Caleb Stroup.",
@@ -52,7 +52,7 @@
     "start": "2024-07",
     "end": "2024-12",
     "summary": "Founded Davidson's first Fed Challenge team as a student-led independent study. It placed in the top 15% nationally and is now a permanent economics course.",
-    "context": "The College Fed Challenge is a national competition in which undergraduate teams simulate an FOMC meeting: analyzing conditions, forecasting, identifying risks and recommending policy. Davidson had never entered. There was no team, no syllabus and no precedent.",
+    "context": "The College Fed Challenge is a national competition in which undergraduate teams simulate an FOMC meeting: analyzing conditions, forecasting, identifying risks and recommending policy. Davidson had never entered, so we had no team and no syllabus to start from.",
     "actions": [
       "Founded the team as a student-led independent study with Will Bacdayan and Bilal Razzak, under Prof. Caleb Stroup.",
       "Wrote a syllabus and recruited a team to represent Davidson for the first time.",
@@ -67,7 +67,7 @@
         ]
       },
       {
-        "claim": "Prof. Stroup formalized the effort as ECO 386, a permanent economics department course, so it outlived the team that started it.",
+        "claim": "Prof. Stroup formalized it as ECO 386, a permanent course in the economics department.",
         "evidence": [
           "davidson-article"
         ]
@@ -79,7 +79,7 @@
         ]
       },
       {
-        "claim": "I was invited to dine with Federal Reserve Vice Chair Philip Jefferson during his visit to Davidson, at the president’s house.",
+        "claim": "Joined a small dinner with Federal Reserve Vice Chair Philip Jefferson during his visit to Davidson.",
         "evidence": []
       }
     ],

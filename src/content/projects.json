@@ -116,9 +116,9 @@
     "start": "2025-08",
     "end": null,
     "summary": "A single-file browser game that puts you on the FOMC for a year: set the policy rate, watch inflation, unemployment and the Sahm Rule respond.",
-    "context": "Monetary policy is taught as a set of rules and explained as a set of tradeoffs. Neither conveys what it feels like to make the call with incomplete data and a lag before anything responds. A simulator does.",
+    "context": "Monetary policy is taught as rules and explained as tradeoffs. I built a simulator to show what it feels like to make the call with incomplete data and a lag before anything responds.",
     "actions": [
-      "Built the whole thing as one self-contained HTML file: no build step, no dependencies and no external requests, so it runs from a file:// URL forever.",
+      "Built the whole thing as one self-contained HTML file: no build step, no dependencies and no external requests. It runs from a saved file with no connection.",
       "Modeled headline PCE, U3 unemployment, the Sahm Rule and the policy rate midpoint, with a news and events feed driving shocks.",
       "Drew the charts on canvas and kept a history panel so a player can see how their own path compares with where they started."
     ],
@@ -180,20 +180,8 @@
         ]
       },
       {
-        "claim": "Built the multi-agent orchestrations tailored to Prophet's frameworks, prototyped the interface and worked the bug and feature queue from concept through firm-wide launch.",
-        "evidence": [
-          "maia-post"
-        ]
-      },
-      {
-        "claim": "Reached roughly 80% adoption within 30 days across a global consultancy.",
+        "claim": "Reached roughly 80% adoption across the firm within 30 days.",
         "evidence": []
-      },
-      {
-        "claim": "The work was largely translation: between what the technology could do and what teams actually needed, between models that could strengthen each other and between “agentic AI” as an abstraction and concrete everyday tools.",
-        "evidence": [
-          "maia-post"
-        ]
       }
     ],
     "evidence": [
@@ -236,12 +224,6 @@
     "outcomes": [
       {
         "claim": "Won Prophet's internal AI build competition.",
-        "evidence": [
-          "survey-tool"
-        ]
-      },
-      {
-        "claim": "Fields persona-configurable questions to hundreds of synthetic respondents.",
         "evidence": [
           "survey-tool"
         ]

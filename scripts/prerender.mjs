@@ -144,6 +144,7 @@ function entryBody(x) {
 <h1>${esc(x.title)}</h1>
 ${p(x.subtitle)}${facts ? `<p>${esc(facts)}</p>` : ''}${top}
 ${p(x.summary)}
+${x.contribution ? `<p>My part: ${esc(x.contribution)}</p>` : ''}
 ${film}
 ${essayHtml(x.essay ?? [])}
 ${credit}
@@ -364,7 +365,7 @@ const entryMd = (x) => {
   const url = `${SITE}${pathOf(x.section, x.id)}`;
   if (x.section === 'writing') {
     const facts = (x.meta ?? []).map((m) => `${m.label}: ${m.value}`).join(' · ');
-    return [`# ${x.title}`, `${url}`, facts, x.href ? `Original: ${abs(x.href)}` : '', x.summary ?? '',
+    return [`# ${x.title}`, `${url}`, facts, x.href ? `Original: ${abs(x.href)}` : '', x.summary ?? '', x.contribution ? `My part: ${x.contribution}` : '',
       x.film ? `Film: ${x.film.title}, ${x.film.duration} (${abs(x.film.src)})` : '', md(x.essay ?? []),
       isProphet(x) ? `Published by Prophet. The original is at ${x.href}.` : ''].filter(Boolean).join('\n\n');
   }

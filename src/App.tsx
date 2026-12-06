@@ -197,6 +197,8 @@ type Item = {
   film?: { src: string; poster: string; title: string; duration: string };
   /** What the link at the top of an article says. Defaults from the address. */
   hrefLabel?: string;
+  /** What Dean did on a piece published by someone else (a Prophet case study), shown as "My part". */
+  contribution?: string;
   /** The roles inside a folded entry (Prophet), newest first. */
   roles?: Item[];
 };
@@ -979,6 +981,12 @@ function Article({ item }: { item: Item }) {
           <p className="t-body-md text-muted-foreground">{item.subtitle}</p>
           <h2 className="t-headline-lg sm:t-display-md mt-2 text-balance">{item.title}</h2>
           {item.summary && <p className="mt-4 text-[20px] leading-[30px] text-muted-foreground sm:text-[24px] sm:leading-[34px]">{item.summary}</p>}
+          {/* A Prophet case study is Prophet's text; this is the line that says what Dean did on it. */}
+          {item.contribution && (
+            <p className="mt-5 border-l-2 border-border pl-4 text-[18px] leading-[28px] sm:text-[20px] sm:leading-[30px]">
+              <span className="t-label mr-2 text-muted-foreground">My part</span>{item.contribution}
+            </p>
+          )}
           {/* The facts line, without what the label above already says: "Article"
               over "Article", "Draft" over "Draft". */}
           {(() => {

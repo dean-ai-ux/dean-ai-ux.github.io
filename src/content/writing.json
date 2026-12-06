@@ -91,7 +91,10 @@
       },
       {
         "text": "Through MAIA’s development, I’ve learned that an AI platform is an exercise in translation: between what the technology can do and what a team actually needs. A head is that translation, made for one person at one moment.",
-        "link": { "phrase": "MAIA", "to": "maia" }
+        "link": {
+          "phrase": "MAIA",
+          "to": "maia"
+        }
       },
       {
         "text": "The obvious objection is that generated interfaces will scatter the work. If everyone sees something different, what keeps the methodology intact? The answer is where the guardrails live. In a fixed head, they live in the screen, so following the method means following the path. In many-headed software, they live in the engine, with the frameworks and the quality bar. The method holds whatever the screen looks like, and the interface can be as flexible as the work requires. That flexibility is what makes creativity possible."
@@ -393,23 +396,23 @@
       },
       {
         "heading": "What worked",
-        "text": "The Federal Reserve’s response to the COVID-19 pandemic reflected a direct application of monetary policy tools designed to stabilize financial markets and support recovery. Following a sharp contraction in spending and a surge in unemployment early in 2020, the Fed implemented expansionary policies to prevent a prolonged recession. During this period, the FOMC relied on three primary tools: adjusting the federal funds rate, balance sheet policies, and forward guidance."
+        "text": "The combination of low interest rates, quantitative easing, forward guidance, and targeted liquidity programs prevented financial market collapse. The Fed’s response highlights the effectiveness of expansionary monetary policy in mitigating economic downturns and underscores the importance of proactive central banking during crises."
       },
       {
         "heading": "What went wrong",
-        "text": "These insights highlight critical refinements necessary for future monetary policy: prudent interpretation of traditional economic indicators, reliance on thoroughly revised economic data, and the provision of detailed and transparent forward guidance.",
+        "text": "While economic theory is invaluable in guiding monetary policy, it inherently grapples with uncertainty and should never be interpreted as an exact science. Economic models, essential to policy making, rely on assumptions that rarely encompass anomalous scenarios, making monetary policy decisions vulnerable when these theories are applied rigidly without considering unique economic circumstances. The COVID-19 era effectively demonstrated this vulnerability.",
         "points": [
           {
             "lead": "Indicators.",
-            "text": "One notable limitation was the Fed’s dependence on conventional economic indicators, specifically the Sahm Rule, which typically identifies recessions by observing a 0.5 percentage-point increase or greater in the three-month moving average of the unemployment rate from its recent low. During the pandemic, unusual labor-market dynamics, characterized by large numbers of workers rapidly re-entering rather than leaving employment, compromised the reliability of this indicator."
+            "text": "Historically reliable due to simplicity and accuracy, the Sahm Rule correctly signaled all nine recessions since 1960. However, when triggered in July of 2024 by a weaker-than-expected July jobs report and rising unemployment, a recession did not follow."
           },
           {
             "lead": "Data.",
-            "text": "Moreover, preliminary economic data significantly hindered effective policy formulation. Initial metrics regarding employment growth and consumer savings underwent notable subsequent revisions, substantially altering policymakers’ initial perceptions of economic conditions. For example, the personal saving rate, initially reported at 2.9%, was later revised upward to 4.9%, demonstrating how reliance on early, incomplete data can misguide essential monetary policy decisions."
+            "text": "Initial metrics regarding employment growth and consumer savings underwent notable subsequent revisions, substantially altering policymakers' initial perceptions of economic conditions. For example, the personal saving rate, initially reported at 2.9%, was later revised upward to 4.9%, demonstrating how reliance on early, incomplete data can misguide essential monetary policy decisions."
           },
           {
             "lead": "Forward guidance.",
-            "text": "Additionally, forward guidance faced challenges. Forward guidance generally aims to shape market expectations by providing clarity on future policy intentions. However, empirical analysis revealed that forward guidance during the pandemic was only effective in influencing market behavior when accompanied by explicit numerical projections, such as those provided in the SEP."
+            "text": "Forward guidance generally aims to shape market expectations by providing clarity on future policy intentions. However, empirical analysis revealed that forward guidance during the pandemic was only effective in influencing market behavior when accompanied by explicit numerical projections, such as those provided in the SEP."
           }
         ],
         "figure": {
@@ -474,6 +477,7 @@
       }
     ],
     "summary": "How Prophet paired AI digital twins with rapid creative testing to help a heritage footwear brand win new customers as tariffs pushed prices up.",
+    "contribution": "I developed the digital twin method this engagement was built on, turning tariff-driven brand switching into an acquisition playbook.",
     "essay": [
       {
         "heading": "Challenge",
@@ -507,6 +511,7 @@
     "title": "Driving TPRM revenue by decoding a niche audience at speed",
     "subtitle": "Case study · Prophet",
     "summary": "How Prophet used about 20,000 simulated survey respondents to understand hard-to-reach risk buyers and give Supply Wisdom one message for marketing, sales and product.",
+    "contribution": "I worked on this engagement full time, where we paired Prophet’s research with Aaru’s AI simulations to understand a hard-to-reach group of B2B buyers.",
     "href": "https://prophet.com/case-studies/supply-wisdom/",
     "meta": [
       {
