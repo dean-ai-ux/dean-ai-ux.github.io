@@ -1,5 +1,6 @@
 {
   "id": "about",
+  "hidden": true,
   "title": "About",
   "subtitle": "Dean Dowling",
   "essay": [

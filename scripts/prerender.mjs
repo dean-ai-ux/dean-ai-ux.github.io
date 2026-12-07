@@ -35,6 +35,8 @@ const content = (f) => JSON.parse(fs.readFileSync(path.join(here, '..', 'src', '
 
 const profile = content('profile');
 const about = content('about');
+/* About is left out while about.json says hidden: no page, no links to it, nothing in llms.txt. */
+const ABOUT = !about.hidden;
 const screens = content('screens');
 const LINKEDIN = profile.contact.links[0].url;
 const entryArt = content('entry-art');
@@ -112,7 +114,7 @@ const linked = (text, link) => {
 const nav = () => `<header><nav aria-label="Site"><ul>
 <li>${a('/', 'Dean Dowling')}</li>
 ${SECTION_ORDER.map((s) => `<li>${a(pathOf(s), screen(s).nav)}</li>`).join('\n')}
-<li>${a('/about/', 'About')}</li>
+${ABOUT ? `<li>${a('/about/', 'About')}</li>` : ''}
 <li><a href="${esc(LINKEDIN)}" rel="me noopener">LinkedIn</a></li>
 </ul></nav></header>`;
 
@@ -191,7 +193,7 @@ const homeBody = () => `<section>
 <h1>Dean Dowling</h1>
 ${profile.bio.map(p).join('')}
 ${p(profile.statement)}
-<p>${a('/about/', 'More about Dean')} · <a href="${esc(LINKEDIN)}" rel="me noopener">LinkedIn</a></p>
+<p>${ABOUT ? `${a('/about/', 'More about Dean')} · ` : ''}<a href="${esc(LINKEDIN)}" rel="me noopener">LinkedIn</a></p>
 </section>
 ${SECTION_ORDER.map((sec) => `<section>
 <h2>${a(pathOf(sec), screen(sec).title)}</h2>
@@ -239,7 +241,7 @@ pages.push({
   body: homeBody(),
   ld: [{ '@type': 'ProfilePage', url: `${SITE}/`, mainEntity: person }],
 });
-pages.push({
+if (ABOUT) pages.push({
   path: '/about/', title: 'About · Dean Dowling', description: describe(about.essay[0].text), type: 'profile', image: DEAN_CARD,
   body: aboutBody(),
   ld: [{ '@type': 'ProfilePage', url: `${SITE}/about/`, mainEntity: person }],
@@ -386,8 +388,7 @@ fs.writeFileSync(path.join(DIST, 'llms.txt'), `# Dean Dowling
 
 ${profile.statement}
 
-- [About Dean](${SITE}/about/): ${describe(about.essay[0].text)}
-- [LinkedIn](${LINKEDIN}): the way to get in touch
+${ABOUT ? `- [About Dean](${SITE}/about/): ${describe(about.essay[0].text)}\n` : ''}- [LinkedIn](${LINKEDIN}): the way to get in touch
 - [All of the text below, in one file](${SITE}/llms-full.txt)
 
 ${SECTION_ORDER.map((sec) => `## ${screen(sec).title}
@@ -397,7 +398,7 @@ ${SECTIONS[sec].map((x) => `- [${x.title}${x.subtitle && sec !== 'writing' ? `, 
 
 fs.writeFileSync(path.join(DIST, 'llms-full.txt'), [
   `# Dean Dowling\n\n${SITE}/\n\n${profile.bio.join(' ')}\n\n${profile.statement}\n\nContact: ${LINKEDIN}`,
-  `# About\n\n${SITE}/about/\n\n${md(about.essay)}`,
+  ...(ABOUT ? [`# About\n\n${SITE}/about/\n\n${md(about.essay)}`] : []),
   ...SECTION_ORDER.flatMap((sec) => SECTIONS[sec].map(entryMd)),
 ].join('\n\n---\n\n') + '\n');
 

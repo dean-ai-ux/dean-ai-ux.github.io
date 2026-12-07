@@ -326,6 +326,9 @@ const WRITING = (writing as (Item & { hidden?: boolean })[]).filter((w) => !w.hi
    already opens. Its first paragraph is also the statement on the home page
    (profile.statement). */
 const ABOUT: Item = about as Item;
+/* About is off the site while about.json says hidden (Dean, 2026-12-06: "I just want to remove the about section for
+   now"): no link in the bar or the menu, and /about/ falls back to the landing. The text stays in about.json. */
+const ABOUT_SHOWN = !(about as { hidden?: boolean }).hidden;
 
 const ITEMS: Record<string, Item[]> = {
   work: (work as Entry[]).map((e) => fromEntry(e, 'role')),
@@ -605,7 +608,11 @@ function SectionGrid({ section, onOpen }: { section: string; onOpen: (i: number)
         </motion.div>
       </section>
 
-      <section className="px-4 pb-[280px] sm:px-6 lg:pb-28">
+      {/* 280px under the content at every width: the range stands 260px tall once it has risen, and it rises over
+          the last of the scroll. Desktop had 112px, from when every section fit on one screen and the spare
+          height did the work; the Writing list and Built run past the bottom, and the range covered their last
+          row (Dean, 2026-12-06). A short section is unchanged: its minimum height already leaves the room. */}
+      <section className="px-4 pb-[280px] sm:px-6">
         {section === 'work' ? (
           <WorkSection items={items} onOpen={onOpen} />
         ) : section === 'built' ? (
@@ -1383,7 +1390,7 @@ function readRoute(): Route {
   let id = parts[1];
   let focus = '';
   if (id && RENAMED[id]) { focus = id; id = RENAMED[id]; }
-  const about = t === 'about';
+  const about = t === 'about' && ABOUT_SHOWN;
   const tab = TABS.includes(t) ? t : 'home';
   const i = !about && id && ITEMS[tab] ? ITEMS[tab].findIndex((x) => x.id === id) : -1;
   /* The address bar always shows the canonical address: an old #link, a renamed
@@ -1575,7 +1582,7 @@ export default function App() {
         contact={(profile.contact.links || [])[0]}
         dark={dark}
         onToggleTheme={toggleTheme}
-        onAbout={openAbout}
+        onAbout={ABOUT_SHOWN ? openAbout : undefined}
       />
       {/* Mounted once, outside the tab switch: the range is the ground the whole
           site stands on, so it must not remount as you move between screens. */}

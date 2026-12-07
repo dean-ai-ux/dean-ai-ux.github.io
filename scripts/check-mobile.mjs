@@ -25,6 +25,9 @@
  *   theme       a phone set to dark opens the site dark, and one set to
  *               light opens it light.
  *   static      the app replaces each page's prerendered text when it loads.
+ *   ridge       at the foot of every section, on two phones' and two desktops' screens, the lowest content sits
+ *               above the risen range (260px). Desktop reserved too little once Writing and Built grew past
+ *               one screen, and the range covered their last row.
  *   links       every entry has an address. Opening one writes it, loading it
  *               opens that entry, and closing a linked entry leaves the section.
  *               A link to a writing piece used to open Writing and stop there.
@@ -123,6 +126,24 @@ try {
     await ctx.close();
   }
 
+  /* ridge: the risen range never covers the last of a section */
+  for (const [w, h, mobile] of [[390, 844, true], [430, 932, true], [1280, 800, false], [1440, 900, false]]) {
+    const c = await browser.newContext(mobile ? phone(w, h) : { viewport: { width: w, height: h }, reducedMotion: 'reduce' });
+    const q = await c.newPage();
+    for (const s of SECTIONS) {
+      await q.goto(at(s)); await settle(q, 500);
+      await q.evaluate(() => scrollTo(0, document.documentElement.scrollHeight)); await settle(q, 700);
+      const over = await q.evaluate(() => {
+        // content, not containers: elements with nothing inside them, and pictures (a page's wrapper always reaches the foot)
+        const leaf = (e) => e.children.length === 0 || ['IMG', 'svg', 'CANVAS', 'VIDEO'].includes(e.tagName);
+        const els = [...document.querySelectorAll('#root *')].filter((e) => { const b = e.getBoundingClientRect(); return leaf(e) && b.width > 0 && b.height > 0 && !e.closest('.ridge') && getComputedStyle(e).visibility !== 'hidden'; });
+        return Math.round(Math.max(...els.map((e) => e.getBoundingClientRect().bottom)) - (innerHeight - 260));
+      });
+      if (over > 0) fail(`ridge ${w}x${h} #${s}`, `the range covers the last ${over}px of content`);
+    }
+    await c.close();
+  }
+
   const ctx = await browser.newContext(phone(390, 844));
   const p = await ctx.newPage();
 
@@ -208,7 +229,7 @@ try {
     ...content('education.json').map((e) => `education/${e.id}/`),
     ...content('projects.json').filter((e) => !e.placeholder).map((e) => `built/${e.id}/`),
     ...content('writing.json').filter((e) => !e.hidden).map((e) => `writing/${e.id}/`),
-    'about/',
+    ...(content('about.json').hidden ? [] : ['about/']),
   ];
   for (const hash of links) {
     await p.goto(`${U}${hash}`); await settle(p, 500);
@@ -267,4 +288,4 @@ if (failures.length) {
   for (const f of failures) console.error(`  ${f}`);
   process.exit(1);
 }
-console.log('check:mobile passed: layout at 4 sizes, landing, back, swipe, panel, theme, links, static');
+console.log('check:mobile passed: layout at 4 sizes, landing, back, swipe, panel, theme, links, static, ridge');

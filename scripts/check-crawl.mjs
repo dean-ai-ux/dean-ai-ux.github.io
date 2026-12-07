@@ -37,7 +37,7 @@ if (!exists('sitemap.xml')) {
 /* Every address that should exist, from the content. */
 const writing = content('writing');
 const routes = [
-  ['/', 150], ['/about/', 150],
+  ['/', 150], ...(content('about').hidden ? [] : [['/about/', 150]]),
   ...['work', 'education', 'built', 'writing'].map((s) => [`/${s}/`, 40]),
   ...content('work').map((e) => [`/work/${e.id}/`, 25]),
   ...content('education').map((e) => [`/education/${e.id}/`, 25]),
