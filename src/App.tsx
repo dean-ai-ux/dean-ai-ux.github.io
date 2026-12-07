@@ -437,8 +437,8 @@ function LandingTile({
  * because the click is a user gesture the browser lets it play with sound.
  */
 function FilmTile({
-  src = 'media/many-heads-sizzle-v6.mp4',
-  poster = 'media/many-heads-sizzle-v6-poster.jpg',
+  src = 'media/many-heads-sizzle-v7.mp4',
+  poster = 'media/many-heads-sizzle-v7-poster.jpg',
   title = "Software isn't losing its head, the sizzle",
   duration = '0:39',
   className = 'rounded-2xl max-h-[75svh] lg:max-h-none',

@@ -13,6 +13,8 @@
       "Lifted every line that carries meaning to at least 3:1 on its field, after the first films' diagrams nearly disappeared on screen.",
       "Gave the two accents, a cool haze and a warm ember, enough saturation to read as color in a film, and lifted the chapter fields so a change of act shows.",
       "Gave each film one light moment, on paper, for the line it turns on.",
+      "Made the particles the signature: a field of them drifts under every scene, and the thing a frame turns on can be made of them.",
+      "Set a rule that a scene's main object fills at least half the frame, and a check that measures every film against it.",
       "Shipped Lato Light and Regular in the repo under the SIL Open Font License, declared under a name of its own so a renderer uses the files beside the page instead of downloading a copy."
     ],
     "outcomes": [
@@ -32,10 +34,10 @@
         "id": "many-heads-film-ds",
         "type": "video",
         "title": "Watch the sizzle",
-        "url": "assets/many-heads-sizzle-v6.mp4",
+        "url": "assets/many-heads-sizzle-v7.mp4",
         "note": "A 39 second sizzle set entirely in Vista. Plays here.",
         "label": "Watch the sizzle · 0:39",
-        "poster": "assets/many-heads-sizzle-v6-poster.jpg",
+        "poster": "assets/many-heads-sizzle-v7-poster.jpg",
         "duration": "0:39"
       }
     ],
@@ -85,10 +87,10 @@
         "id": "many-heads-film",
         "type": "video",
         "title": "Watch Vista: Many Heads",
-        "url": "assets/many-heads-v6.mp4",
+        "url": "assets/many-heads-v7.mp4",
         "note": "Made with the tool. Plays here.",
         "label": "Watch the film · 1:33",
-        "poster": "assets/many-heads-v6-poster.jpg",
+        "poster": "assets/many-heads-v7-poster.jpg",
         "duration": "1:33"
       },
       {

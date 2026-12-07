@@ -151,8 +151,8 @@ export function Intro() {
     >
       <video
         ref={videoRef}
-        src="media/vista-intro-v5.mp4"
-        poster="media/vista-intro-v5-poster.jpg"
+        src="media/vista-intro-v7.mp4"
+        poster="media/vista-intro-v7-poster.jpg"
         muted
         autoPlay
         playsInline

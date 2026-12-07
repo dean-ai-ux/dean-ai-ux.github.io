@@ -5,8 +5,8 @@
     "subtitle": "Article · with film",
     "summary": "Why AI finally lets strategy firms codify the method and keep the thinking personal.",
     "film": {
-      "src": "media/many-heads-sizzle-v6.mp4",
-      "poster": "media/many-heads-sizzle-v6-poster.jpg",
+      "src": "media/many-heads-sizzle-v7.mp4",
+      "poster": "media/many-heads-sizzle-v7-poster.jpg",
       "title": "Vista: Many Heads, the sizzle",
       "duration": "0:39"
     },
@@ -56,7 +56,7 @@
       {
         "text": "Strategy isn’t retrieval. Nobody walks into a growth problem knowing the answer and needing a faster way to type it. You find the answer by working through it: framing the question, weighing the trade-offs and making the call. Clients don’t pay for the data. They pay for what an experienced person decides it means.",
         "figure": {
-          "src": "media/sizzle-v6-fig-1.jpg",
+          "src": "media/sizzle-v7-fig-1.jpg",
           "alt": "Three hairline diagrams: points gathered inside a frame, a balance weighing two options and many lines converging on one point.",
           "caption": "Strategy isn’t retrieval: frame the question, weigh the trade-offs, make the call."
         }
@@ -74,7 +74,7 @@
       {
         "text": "Many-headed software keeps a single engine underneath, built on the firm’s institutional memory: its data, frameworks, quality bar and point of view. On top, it grows a new head for each person and each moment. The form follows the thinking. Every option stays open until the strategist decides what the work needs, and the head takes shape around that decision.",
         "figure": {
-          "src": "media/sizzle-v6-fig-2.jpg",
+          "src": "media/sizzle-v7-fig-2.jpg",
           "alt": "One engine at the center, labeled frameworks, quality bar and point of view, with windows growing from it on drawn lines.",
           "caption": "Codify the engine. Keep the head personal. One engine, a new head for every person and every moment."
         },
@@ -104,7 +104,7 @@
       },
       {
         "figure": {
-          "src": "media/sizzle-v6-fig-3.jpg",
+          "src": "media/sizzle-v7-fig-3.jpg",
           "alt": "Two curves over time: tools rise and then fall away, while methodology keeps climbing.",
           "caption": "Tools expire. Methodology compounds. An illustration, not data."
         }
@@ -117,8 +117,8 @@
     "subtitle": "Article · with film",
     "summary": "Why the next step after context engineering is a firm that remembers what it learns, and keeps it up to date.",
     "film": {
-      "src": "media/institutional-memory-sizzle-v5.mp4",
-      "poster": "media/institutional-memory-v5-poster.jpg",
+      "src": "media/institutional-memory-sizzle-v6.mp4",
+      "poster": "media/institutional-memory-v6-poster.jpg",
       "title": "Institutional Memory Is King, the sizzle",
       "duration": "0:47"
     },
@@ -175,7 +175,7 @@
       {
         "text": "So in most firms, each new project starts from whatever one person happens to remember. The next step is institutional memory: what a firm learns, kept up to date and carried from one person and one project to the next.",
         "figure": {
-          "src": "media/memory-v5-fig-1.jpg",
+          "src": "media/memory-v6-fig-1.jpg",
           "alt": "Three steps side by side: a single request; the same request with three pieces of context wired into it; institutional memory, a network of connections read by several people.",
           "caption": "Prompt engineering improves the question. Context engineering briefs the task. Institutional memory carries what the firm learns to everyone."
         }
@@ -210,7 +210,7 @@
       {
         "text": "Software can now grow a new interface for each person, each one running on the same engine of the firm’s knowledge. The company brain is what that engine knows. Second brains feed it. They also let each person shape the work to how they think, and that creativity inside the firm is what leads to innovation.",
         "figure": {
-          "src": "media/memory-v5-fig-2.jpg",
+          "src": "media/memory-v6-fig-2.jpg",
           "alt": "Hub and spoke: the company brain, a ring holding the firm’s connections, with six second brains around it on spokes, passing information both ways: dots travel up each spoke into the hub and back out.",
           "caption": "Many second brains, one company brain. What proves its value moves up. The firm’s context flows down."
         },
@@ -265,8 +265,8 @@
     "href": "https://www.anthropic.com/research/working-with-ai",
     "hrefLabel": "Read Anthropic’s study",
     "film": {
-      "src": "media/reorganize-the-knowledge-sizzle-v1.mp4",
-      "poster": "media/reorganize-the-knowledge-v1-poster.jpg",
+      "src": "media/reorganize-the-knowledge-sizzle-v2.mp4",
+      "poster": "media/reorganize-the-knowledge-v2-poster.jpg",
       "title": "Reorganize the Knowledge, the sizzle",
       "duration": "0:51"
     },
@@ -379,7 +379,7 @@
         "heading": "Abstract",
         "text": "The paper investigates the Federal Reserve’s response to COVID-19, tracing how rapid rate reductions, aggressive quantitative easing, and special credit facilities kept markets afloat but cultivated the most resilient inflation since the early 1980s. Drawing on empirical evidence, we highlight the challenges of adapting a rules based monetary policy approach to crisis intervention. In contrast to the Great Recession’s slower pace of stimulus, the pandemic response overshot toward excess. The analysis concludes with a feasible three-pronged crisis playbook: deliver liquidity quickly, coordinate with fiscal policy, and tie every intervention to transparent, data-linked exit criteria. The findings emphasize that there is no need to reinvent the wheel, rather the Federal Reserve needs to maintain public trust and limit mission creep.",
         "figure": {
-          "src": "media/rules-v3-fig-1.jpg",
+          "src": "media/rules-v4-fig-1.jpg",
           "alt": "Two seesaws, after 2008 and after 2020, with slow growth and inflation at the ends. After 2008 the stimulus is too light to level the beam; after 2020 it is so heavy the beam tips the other way.",
           "caption": "How much stimulus, and what it did: too little, too slowly after 2008; too much, too fast after 2020. The aim is a level beam."
         }
@@ -406,7 +406,7 @@
           }
         ],
         "figure": {
-          "src": "media/rules-v3-fig-2.jpg",
+          "src": "media/rules-v4-fig-2.jpg",
           "alt": "A timeline of recessions from 1960 to 2020, each marked as called by the Sahm Rule, with an open mark at 2024 where it fired and no recession came.",
           "caption": "The Sahm Rule called every recession since 1960. In 2024 it fired, and no recession came. Recessions: NBER. The Sahm Rule: Congressional Research Service."
         }
@@ -426,7 +426,7 @@
           }
         ],
         "figure": {
-          "src": "media/rules-v3-fig-3.jpg",
+          "src": "media/rules-v4-fig-3.jpg",
           "alt": "Three panels: liquidity with an end date, fiscal and monetary policy moving together and an intervention tied to an exit threshold.",
           "caption": "The playbook: deliver liquidity fast with clear end dates, coordinate with fiscal policy and tie every intervention to its exit."
         }
@@ -440,8 +440,8 @@
       }
     ],
     "film": {
-      "src": "media/rules-in-a-crisis-v3.mp4",
-      "poster": "media/rules-in-a-crisis-v3-poster.jpg",
+      "src": "media/rules-in-a-crisis-v4.mp4",
+      "poster": "media/rules-in-a-crisis-v4-poster.jpg",
       "title": "Rules in a Crisis",
       "duration": "1:46"
     }

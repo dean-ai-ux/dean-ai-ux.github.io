@@ -165,41 +165,41 @@ toolkit names its latest cut:
 
 | On the site | Toolkit render | Stills and poster, at |
 |---|---|---|
-| `vista-intro-v5.mp4` | `many-heads/renders/Vista-Many-Heads-v5.mp4` (relit, direction A; v6's opening is the same frame for frame) | intro poster 0.3s |
-| `many-heads-v6.mp4` | `many-heads/renders/Vista-Many-Heads-v6.mp4` (the Option 1 colors) | film poster 7.5s |
-| `many-heads-sizzle-v6.mp4` | `many-heads-sizzle/renders/Vista-Many-Heads-Sizzle-v6.mp4` (v4's 39s cut, relit) | poster 7s, figures 21.6s, 27s, 34s |
-| `institutional-memory-sizzle-v5.mp4` | `company-brain/renders/Vista-Context-Isn-t-a-Prompt-sizzle-v5.mp4` (relit) | poster 6.93s, figures 20s, 26.5s |
-| `rules-in-a-crisis-v3.mp4` | `rules-in-a-crisis/renders/Vista-Rules-in-a-Crisis-v3.mp4` (relit) | poster 16.03s, figures 39.77s, 55.43s, 96s |
-| `reorganize-the-knowledge-sizzle-v1.mp4` | `reorganize-the-knowledge/renders/Vista-Reorganize-the-Knowledge-sizzle-v1.mp4` | poster 6.6s (its one figure is Dean's own diagram, no stills) |
+| `vista-intro-v7.mp4`, `many-heads-v7.mp4` | `many-heads/renders/Vista-Many-Heads-v7.mp4` | intro poster 0.3s, film poster 7.5s |
+| `many-heads-sizzle-v7.mp4` | `many-heads-sizzle/renders/Vista-Many-Heads-Sizzle-v7.mp4` (v4's 39s cut) | poster 7s, figures 21.6s, 27s, 34s |
+| `institutional-memory-sizzle-v6.mp4` | `company-brain/renders/Vista-Context-Isn-t-a-Prompt-sizzle-v6.mp4` | poster 6.93s, figures 20s, 26.5s |
+| `rules-in-a-crisis-v4.mp4` | `rules-in-a-crisis/renders/Vista-Rules-in-a-Crisis-v4.mp4` | poster 16.03s, figures 39.77s, 55.43s, 96s |
+| `reorganize-the-knowledge-sizzle-v2.mp4` | `reorganize-the-knowledge/renders/Vista-Reorganize-the-Knowledge-sizzle-v2.mp4` | poster 6.6s (its one figure is Dean's own diagram, no stills) |
 
-Relit cuts keep their film's timing, so a still is taken again at the same
-time. Posters are 960 wide except Institutional Memory's and Reorganize the
+Every film is on the system as of 2026-12-06 (the Option 1 colors and the particle field;
+Many Heads also has its restyled engine scene). Re-renders keep their film's timing, so a still is taken again
+at the same time. Posters are 960 wide except Institutional Memory's and Reorganize the
 Knowledge's (1600); figures are 1600 wide. The Many Heads sizzle on the site
-is v6, v4's cut relit while its voiceover cut (v7) waits on Dean's recording.
+is v7, v4's cut on the current system, while its voiceover cut (v8) waits on Dean's recording.
 
 Each file carries its version in its name. GitHub Pages lets browsers cache
 media for 10 minutes, so a new cut gets a new name, never the old one.
 
 ```
 # the intro, from the full film
-ffmpeg -i Vista-Many-Heads-v5.mp4 -filter_complex \
+ffmpeg -i Vista-Many-Heads-v7.mp4 -filter_complex \
   "[0:v]trim=0:0.9,setpts=0.5*(PTS-STARTPTS)[a];[0:v]trim=0.9:2.45,setpts=PTS-STARTPTS[b];[a][b]concat=n=2:v=1,fps=30[v]" \
-  -map "[v]" -an -c:v libx264 -preset slow -crf 24 -pix_fmt yuv420p -movflags +faststart public/media/vista-intro-v5.mp4
-ffmpeg -ss 0.3 -i Vista-Many-Heads-v5.mp4 -frames:v 1 -q:v 3 public/media/vista-intro-v5-poster.jpg
-ffmpeg -i Vista-Many-Heads-v5.mp4 -c:v libx264 -preset slow -crf 26 -pix_fmt yuv420p \
+  -map "[v]" -an -c:v libx264 -preset slow -crf 24 -pix_fmt yuv420p -movflags +faststart public/media/vista-intro-v7.mp4
+ffmpeg -ss 0.3 -i Vista-Many-Heads-v7.mp4 -frames:v 1 -q:v 3 public/media/vista-intro-v7-poster.jpg
+ffmpeg -i Vista-Many-Heads-v7.mp4 -c:v libx264 -preset slow -crf 26 -pix_fmt yuv420p \
   -c:a aac -b:a 128k -movflags +faststart public/media/many-heads-v5.mp4
 
 # the sizzle, its poster and the article's three stills (21.6s, 27s, 34s)
-ffmpeg -i Vista-Many-Heads-Sizzle-v6.mp4 -c:v libx264 -preset slow -crf 26 -pix_fmt yuv420p \
-  -c:a aac -b:a 128k -movflags +faststart public/media/many-heads-sizzle-v6.mp4
-ffmpeg -ss 7 -i Vista-Many-Heads-Sizzle-v6.mp4 -frames:v 1 -vf scale=960:-1 -q:v 3 public/media/many-heads-sizzle-v6-poster.jpg
-ffmpeg -ss 21.6 -i Vista-Many-Heads-Sizzle-v6.mp4 -frames:v 1 -vf scale=1600:-1 -q:v 3 public/media/sizzle-v6-fig-1.jpg
+ffmpeg -i Vista-Many-Heads-Sizzle-v7.mp4 -c:v libx264 -preset slow -crf 26 -pix_fmt yuv420p \
+  -c:a aac -b:a 128k -movflags +faststart public/media/many-heads-sizzle-v7.mp4
+ffmpeg -ss 7 -i Vista-Many-Heads-Sizzle-v7.mp4 -frames:v 1 -vf scale=960:-1 -q:v 3 public/media/many-heads-sizzle-v7-poster.jpg
+ffmpeg -ss 21.6 -i Vista-Many-Heads-Sizzle-v7.mp4 -frames:v 1 -vf scale=1600:-1 -q:v 3 public/media/sizzle-v7-fig-1.jpg
 ```
 
 The films pass the toolkit's music level check (no drop of more than 8 LU in
 0.6 seconds, no jump of more than 6 LU in 0.3 seconds) as published here; the
-relit cuts kept their scores. Sizzle v5 used a cloned voice; v7 will use Dean's
-own recording and replaces v6 once he approves it.
+relit cuts kept their scores. Sizzle v5 used a cloned voice; v8 will use Dean's
+own recording and replaces v7 once he approves it.
 
 ### The Remotion film (not in use)
 
