@@ -49,8 +49,8 @@
       "Typography"
     ],
     "icon": {
-      "file": "assets/icon-vista-design-system-v6.jpg",
-      "alt": "The Vista specimen page, showing the color tokens from ink and bone to the haze and ember accents."
+      "file": "assets/icon-vista-design-system-v7.jpg",
+      "alt": "Vista's mark: a sphere of particles, bone at its core and haze at its rim, above the name in spaced capitals."
     }
   },
   {
@@ -169,6 +169,10 @@
     "role": "Agentic AI platform, contributor",
     "start": "2024-08",
     "end": null,
+    "icon": {
+      "file": "assets/icon-maia.jpg",
+      "alt": "The Prophet logo: a white P on black."
+    },
     "summary": "Prophet's agentic AI platform, now live firm-wide. I built multi-agent orchestrations, prototyped the UI and worked the bug and feature queue from concept to launch.",
     "context": "MAIA combines multiple LLMs and delivers Prophet's proprietary methods through a growing library of AI agents. Building it was mostly an exercise in translation. It meant translating between what the technology could do and what teams actually needed, between models that could strengthen each other and between 'agentic AI' as an abstraction and concrete everyday tools.",
     "actions": [
