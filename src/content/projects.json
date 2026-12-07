@@ -308,43 +308,6 @@
     }
   },
   {
-    "id": "rusk-cowboyai",
-    "org": "Rusk CowboyAI",
-    "role": "Custom GPT for a Davidson eating house",
-    "start": "2024-09",
-    "end": "2024-09",
-    "summary": "An AI assistant for Rusk Eating House that answers on the bylaws, the handbook, the weekly menu and the cleanup rota, with a touch of southern charm.",
-    "context": "Rusk is a Davidson eating house, established 1977. Everything it runs on lives in four separate documents: a bylaws file, a handbook, a weekly menu and a cleanup schedule. Answering an ordinary question (whose week is it, what is the rule on this, what is for dinner) means knowing which of the four to open. Mostly nobody bothered, and the same questions got asked out loud.",
-    "actions": [
-      "Grounded the assistant in the house's own documents: the bylaws, the handbook, the weekly menu and the cleanup schedule.",
-      "Gave it a voice that fits the house rather than a neutral corporate one, so people would actually use it.",
-      "Added event poster generation, so a house event could go from idea to something postable without a designer.",
-      "Pointed it at the cleanup rota, so accountability came from a shared source rather than from whoever felt like nagging."
-    ],
-    "outcomes": [
-      {
-        "claim": "Collapsed four scattered house documents into one place anyone can ask.",
-        "evidence": []
-      },
-      {
-        "claim": "Turned the cleanup schedule into something enforceable, by making whose turn it is a question with an answer.",
-        "evidence": []
-      },
-      {
-        "claim": "Generates posters for house events through image generation, so publicity did not depend on finding someone who could design.",
-        "evidence": []
-      }
-    ],
-    "evidence": [],
-    "attestations": [],
-    "skills": [
-      "Custom GPTs",
-      "Retrieval and grounding",
-      "Image generation",
-      "Operations"
-    ]
-  },
-  {
     "id": "macro-health-tracker",
     "placeholder": true,
     "org": "EXAMPLE: macroeconomic health tracker",
