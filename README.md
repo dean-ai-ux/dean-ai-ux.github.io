@@ -170,7 +170,7 @@ toolkit names its latest cut:
 | `many-heads-sizzle-v6.mp4` | `many-heads-sizzle/renders/Vista-Many-Heads-Sizzle-v6.mp4` (v4's 39s cut, relit) | poster 7s, figures 21.6s, 27s, 34s |
 | `institutional-memory-sizzle-v5.mp4` | `company-brain/renders/Vista-Context-Isn-t-a-Prompt-sizzle-v5.mp4` (relit) | poster 6.93s, figures 20s, 26.5s |
 | `rules-in-a-crisis-v3.mp4` | `rules-in-a-crisis/renders/Vista-Rules-in-a-Crisis-v3.mp4` (relit) | poster 16.03s, figures 39.77s, 55.43s, 96s |
-| `reorganize-the-knowledge-sizzle-v1.mp4` | `reorganize-the-knowledge/renders/Vista-Reorganize-the-Knowledge-sizzle-v1.mp4` | poster 6.6s, figures 28.6s, 41.6s (the third figure is Dean's own diagram) |
+| `reorganize-the-knowledge-sizzle-v1.mp4` | `reorganize-the-knowledge/renders/Vista-Reorganize-the-Knowledge-sizzle-v1.mp4` | poster 6.6s (its one figure is Dean's own diagram, no stills) |
 
 Relit cuts keep their film's timing, so a still is taken again at the same
 time. Posters are 960 wide except Institutional Memory's and Reorganize the

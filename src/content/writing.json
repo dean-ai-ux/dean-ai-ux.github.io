@@ -309,12 +309,7 @@
         "pull": true
       },
       {
-        "text": "Top-down reaches everyone, and bottom-up comes from the people doing the work. A firm needs both. The alternative Anthropic researchers describe is a third strategy, reorganizing. It has three parts: broadening roles so one person owns a whole piece of work, shifting employees toward the work AI can’t do yet and building shared infrastructure that everyone can use. I don’t think a strategy firm should go that far. Its business is human judgment.",
-        "figure": {
-          "src": "media/reorganize-v1-fig-1.jpg",
-          "alt": "From the film: two arcs, top-down and bottom-up, close into one ring labeled reach and invention.",
-          "caption": "Two halves of one problem. A firm needs both."
-        }
+        "text": "Top-down reaches everyone, and bottom-up comes from the people doing the work. A firm needs both. The alternative Anthropic researchers describe is a third strategy, reorganizing. It has three parts: broadening roles so one person owns a whole piece of work, shifting employees toward the work AI can’t do yet and building shared infrastructure that everyone can use. I don’t think a strategy firm should go that far. Its business is human judgment."
       },
       {
         "text": "The part a strategy firm does need is the shared infrastructure: one system with the reach of top-down and the invention of bottom-up. I’ve seen a version of both limits while helping build one. For one, people build. They fill an agent library with tools made for their own work. However, those agents rarely become how most of the firm works. For another, each agent is its own tool, so switching between them loses the context of the work."
@@ -335,12 +330,7 @@
         "text": "This is meant to answer both limits. The firm still sets the standard, because the methods and the knowledge come from its engine. Each person then builds their own way of working from it, so the tool is partly theirs. That gives people a reason to buy in."
       },
       {
-        "text": "What they build can also become the standard. Take a consultant who works out a better way to size a market. Today that method would live in her own files, or at best in a standalone agent. Within the engine, it is reviewed, refined and becomes the firm’s method for the next consultant.",
-        "figure": {
-          "src": "media/reorganize-v1-fig-2.jpg",
-          "alt": "From the film: one person’s better way goes down into the firm’s engine and back out to everyone, who each take it up.",
-          "caption": "One person finds a better way. It becomes the firm’s method."
-        }
+        "text": "What they build can also become the standard. Take a consultant who works out a better way to size a market. Today that method would live in her own files, or at best in a standalone agent. Within the engine, it is reviewed, refined and becomes the firm’s method for the next consultant."
       },
       {
         "text": "Knowledge management programs have promised this before. They asked busy people to stop and write down what they knew, and most never did. Now an AI that works beside a person can record the method as the work happens, and that is how work starts to compound. Every AI tool has to be part of a strategy to improve how the firm operates. Otherwise each one becomes its own standalone tool. Kept in one shared space, what people learn becomes institutional memory, carried from one person and one project to the next.",
